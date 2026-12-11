@@ -1,0 +1,44 @@
+---
+title: "Practical Commercial Data Cleaning & Exploratory Analysis with Excel, Python & Power BI"
+excerpt: "A step-by-step field guide to turning messy real-world retail spreadsheets into trustworthy, analysis-ready commercial insights."
+date: "2026-08-22"
+category: "Data Science"
+tags: ["Data Cleaning", "EDA", "Power BI", "Python", "Excel", "Jupyter Notebook"]
+language: "en"
+featured: true
+author: "Thangavel Thaparithan"
+---
+
+## Why 70% of Good Analytics Happens Before the First Chart
+
+Visual dashboards look impressive, yet every chart is only as truthful as the table underneath it. In real-world commercial datasets — such as hardware retail records or e-commerce transaction sheets — raw exports routinely contain:
+
+- Mixed date formats (`DD/MM/YYYY` alongside `MM-DD-YY`)
+- Trailing spaces in product names (`"Cement 50kg "` vs `"Cement 50kg"`)
+- Duplicate invoice lines or missing category labels
+- Text values stored inside numeric price columns
+
+## A Repeatable 4-Stage Cleaning Workflow
+
+### Stage 1: Immutable Raw Snapshot
+Never overwrite the original source workbook. Preserve a read-only raw file so every downstream transformation can be audited back to source totals.
+
+### Stage 2: Schema & Type Profiling in Jupyter Notebook
+Using Python and pandas inside Jupyter Notebook lets you profile every column systematically in seconds:
+
+```python
+import pandas as pd
+
+df = pd.read_csv("raw_sales.csv")
+print(df.info())
+print(df.isna().sum())
+print("Duplicate rows:", df.duplicated().sum())
+```
+
+### Stage 3: Standardization & Integrity Reconciliation
+Normalize strings (`strip()`, consistent casing), parse dates explicitly, and verify that total revenue or unit sums **before** and **after** cleaning match (accounting transparently for removed duplicates or void entries).
+
+### Stage 4: Exploratory Data Analysis (EDA) & Power BI
+Once the dataset passes reconciliation checks, exploratory summaries reveal seasonal patterns, category concentration, and outlier transactions that guide clean Power BI data modeling.
+
+> Preparing for my planned Data Science Top-Up journey in 2027, practicing disciplined data hygiene on real commercial datasets has been one of the highest-leverage skills to build early.

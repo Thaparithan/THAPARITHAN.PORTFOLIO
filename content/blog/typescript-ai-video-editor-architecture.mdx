@@ -1,0 +1,46 @@
+---
+title: "Building Multi-Track Browser Video Workflows with TypeScript & Gemini AI"
+excerpt: "How deterministic timeline state modeling, layered compositing, and decoupled AI assistance power modern offline-first creative tools like Z-editz."
+date: "2026-10-08"
+category: "AI"
+tags: ["TypeScript", "Gemini AI", "Video Editing", "Web Architecture", "Z-editz"]
+language: "en"
+featured: true
+author: "Thangavel Thaparithan"
+---
+
+## Rethinking Non-Linear Video Editing on the Web
+
+Non-linear video editing (NLE) is one of the most demanding UI and systems engineering challenges you can take on. Unlike static CRUD apps, an NLE must coordinate continuous playback time, multiple synchronized media tracks, interactive timeline scrubbing, real-time compositing, audio mixing, and reliable export — all without dropping frames.
+
+While designing **Z-editz**, an offline-first AI non-linear video editor in TypeScript, three architectural decisions proved essential.
+
+## 1. Separate Timeline State from Frame Rendering
+
+A common mistake when building creative editors in React or TypeScript is triggering full component tree re-renders on every animation frame (`requestAnimationFrame`). Instead:
+
+- Keep **structural edits** (adding clips, trimming boundaries, moving tracks, adjusting mix levels) in strongly typed immutable state so undo/redo stays simple.
+- Keep **high-frequency playback time** (`currentTimeMs`) in a mutable clock ref that drives the compositing canvas and playhead indicator directly.
+
+```ts
+export interface TimelineClip {
+  id: string;
+  trackId: string;
+  mediaKind: "video" | "audio" | "overlay";
+  startMs: number;
+  durationMs: number;
+  trimInMs: number;
+  gain?: number;
+}
+```
+
+## 2. Keeping Core Editing Offline-First
+
+AI capabilities should elevate creative speed without holding the user's workspace hostage to constant network connectivity. By isolating **Gemini AI** calls behind clean async service boundaries:
+
+- Cutting, layering, compositing, audio mixing, and exporting remain 100% functional offline.
+- When online, Gemini AI workflows can assist with structured editing tasks while respecting explicit user confirmation before mutating the timeline.
+
+## 3. Clean Export Pipelines
+
+Real-time preview quality and final export fidelity serve different goals. Preview prioritizes responsiveness; export prioritizes deterministic frame stepping and audio synchronization. Treating preview and export as two consumers of the same timeline data model keeps both maintainable as features grow.

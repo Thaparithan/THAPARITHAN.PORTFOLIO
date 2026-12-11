@@ -1,0 +1,59 @@
+---
+title: "Designing Offline-First Android Document Scanners with Kotlin, Jetpack Compose & CameraX"
+excerpt: "Architectural lessons on camera lifecycle safety, bitmap memory control, and local multi-page PDF generation from building offline-first Android document workflows."
+date: "2026-09-14"
+category: "Android Development"
+tags: ["Kotlin", "Jetpack Compose", "CameraX", "Android", "Offline-First"]
+language: "en"
+featured: true
+author: "Thangavel Thaparithan"
+---
+
+## Why Offline-First Matters for Everyday Mobile Tools
+
+When students or professionals need to scan notes, assignments, or identity documents into a clean multi-page PDF, waiting on cloud servers or dealing with unreliable mobile data breaks the workflow immediately. An **offline-first Android architecture** guarantees speed, predictability, and privacy because captured pages stay on the user's device.
+
+In my Z-Series Android builds such as **Z Scan: PDF Maker** and **ZView**, keeping the entire capture-to-PDF pipeline local meant carefully coordinating three layers:
+
+1. **CameraX capture lifecycle**
+2. **Jetpack Compose reactive state management**
+3. **Memory-safe multi-page PDF assembly**
+
+## 1. Lifecycle-Aware Capture with CameraX
+
+Before CameraX, managing Camera2 across diverse Android devices required heavy boilerplate for aspect ratios, rotation metadata, and device-specific quirks. CameraX binds preview and `ImageCapture` directly to the Compose `LifecycleOwner`, releasing camera hardware safely whenever the user backgrounds the app.
+
+```kotlin
+val cameraProviderFuture = ProcessCameraProvider.getInstance(context)
+cameraProviderFuture.addListener({
+    val cameraProvider = cameraProviderFuture.get()
+    val preview = Preview.Builder().build()
+    val imageCapture = ImageCapture.Builder()
+        .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+        .build()
+
+    cameraProvider.unbindAll()
+    cameraProvider.bindToLifecycle(
+        lifecycleOwner,
+        CameraSelector.DEFAULT_BACK_CAMERA,
+        preview,
+        imageCapture
+    )
+}, ContextCompat.getMainExecutor(context))
+```
+
+## 2. Preventing Out-Of-Memory Crashes During Multi-Page PDF Export
+
+High-megapixel phone cameras produce huge bitmaps. Loading 15 full-resolution bitmaps simultaneously into RAM when assembling a PDF will quickly crash budget Android handsets.
+
+The cleaner pattern is **streaming page-by-page**:
+
+- Store captured page URIs on local app cache storage rather than holding raw `Bitmap` objects in UI state.
+- During PDF export via `android.graphics.pdf.PdfDocument`, decode one image at a time using `BitmapFactory.Options.inSampleSize` sized to A4 page dimensions.
+- Draw the scaled bitmap onto the `PdfDocument.Page` canvas, finish the page, and immediately recycle/release references before processing the next page.
+
+## 3. Declarative State in Jetpack Compose
+
+Jetpack Compose makes multi-page reordering, preview grids, and scan retakes far cleaner than imperative RecyclerView adapters. By modeling the scan session as an immutable list of page metadata objects inside a `ViewModel`, state changes remain deterministic and easy to debug.
+
+> Good engineering on mobile is rarely about flashy abstractions — it is about respecting hardware limits, battery life, and the user's offline reality.
