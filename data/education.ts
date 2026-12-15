@@ -21,22 +21,18 @@ export const EDUCATION_TIMELINE: EducationItem[] = [
       ta: "வழங்கும் அமைப்பு: Pearson UK",
     },
     period: {
-      en: "All 16 Modules & Examinations Completed",
-      ta: "அனைத்து 16 பாடத்தொகுதிகள் & தேர்வுகள் நிறைவு",
+      en: "HND Completed · Waiting for Final Results",
+      ta: "HND நிறைவடைந்தது · இறுதி முடிவுகள் எதிர்பார்ப்பு",
     },
     statusBadge: {
-      en: "16/16 MODULES COMPLETED — FINAL RESULTS AWAITED",
-      ta: "16/16 பாடத்தொகுதிகள் நிறைவடைந்தன — இறுதி முடிவுகள் எதிர்பார்க்கப்படுகின்றன",
+      en: "HND COMPLETED — WAITING FOR FINAL RESULTS",
+      ta: "HND நிறைவடைந்தது — இறுதி முடிவுகள் எதிர்பார்க்கப்படுகின்றன",
     },
     statusType: "completed-awaited",
     details: [
       {
-        en: "Successfully completed all 16 academic modules, coursework assessments, and examinations required under the Pearson UK HND in Software Engineering curriculum.",
-        ta: "Pearson UK மென்பொருள் பொறியியல் HND பாடத்திட்டத்தின் அனைத்து 16 பாடத்தொகுதிகள், செயல்திட்ட மதிப்பீடுகள் மற்றும் தேர்வுகள் முழுமையாக நிறைவடைந்துள்ளன.",
-      },
-      {
-        en: "All academic requirements have been fulfilled; currently awaiting release of final official results.",
-        ta: "அனைத்து கல்வித் தேவைகளும் பூர்த்தி செய்யப்பட்டு, இறுதி அதிகாரப்பூர்வ முடிவுகள் எதிர்பார்க்கப்படுகின்றன.",
+        en: "Completed the Pearson UK Higher National Diploma in Software Engineering at ESOFT Metro Campus, currently awaiting final official results.",
+        ta: "ESOFT Metro Campus-இல் Pearson UK மென்பொருள் பொறியியல் HND பாடநெறியை நிறைவு செய்து, தற்போது இறுதி அதிகாரப்பூர்வ முடிவுகளுக்காகக் காத்திருக்கிறேன்.",
       },
     ],
   },
@@ -55,14 +51,14 @@ export const EDUCATION_TIMELINE: EducationItem[] = [
       ta: "எதிர்பார்க்கப்படும் தொடக்கம்: பிப்ரவரி 2027",
     },
     statusBadge: {
-      en: "UPCOMING ACADEMIC JOURNEY · EXPECTED FEB 2027",
-      ta: "வரவிருக்கும் கல்விப் பயணம் · பிப்ரவரி 2027",
+      en: "NEXT STEP · EXPECTED FEB 2027",
+      ta: "அடுத்த கட்டம் · பிப்ரவரி 2027",
     },
     statusType: "upcoming",
     details: [
       {
-        en: "Planned progression into an undergraduate Data Science top-up degree to deepen statistical modeling, analytics, and intelligent systems expertise.",
-        ta: "புள்ளியியல் மாதிரியாக்கம், தரவுப் பகுப்பாய்வு மற்றும் நுண்ணறிவு அமைப்புகளில் ஆழமான நிபுணத்துவம் பெற Data Science Top-Up பட்டத்தைப் பயிலத் திட்டமிட்டுள்ளேன்.",
+        en: "Next academic step: progressing into a Data Science Top-Up degree to deepen statistical thinking, analytics, machine learning, and intelligent systems expertise before moving abroad for postgraduate studies.",
+        ta: "அடுத்த கல்விப் படி: வெளிநாட்டில் முதுகலைப் பட்டத்திற்குச் செல்வதற்கு முன் Data Science Top-Up பட்டத்தின் மூலம் தரவுப் பகுப்பாய்வு மற்றும் இயந்திரக் கற்றல் நிபுணத்துவத்தை ஆழப்படுத்துதல்.",
       },
     ],
     highlights: [
@@ -183,23 +179,23 @@ export const EDUCATION_TIMELINE: EducationItem[] = [
 export const ACADEMIC_VISION_STEPS: { step: string; label: LocalizedText; note: LocalizedText }[] = [
   {
     step: "01",
-    label: { en: "Data Science Top-Up", ta: "Data Science Top-Up பட்டம்" },
+    label: { en: "Data Science Top-Up", ta: "Data Science Top-Up" },
     note: { en: "Expected Feb 2027 (Planned)", ta: "பிப்ரவரி 2027 (திட்டமிடல்)" },
   },
   {
     step: "02",
-    label: { en: "Further Postgraduate Education", ta: "மேற்படிப்பு & ஆராய்ச்சி" },
-    note: { en: "Future Academic Goal", ta: "எதிர்கால கல்வி இலக்கு" },
+    label: { en: "Master's in Dubai", ta: "துபாயில் முதுகலைப் பட்டம் (Master's)" },
+    note: { en: "International Postgraduate Goal", ta: "சர்வதேச உயர்கல்வி இலக்கு" },
   },
   {
     step: "03",
-    label: { en: "Master's Degree", ta: "முதுகலைப் பட்டம் (Master's)" },
-    note: { en: "International Study Ambition", ta: "சர்வதேச உயர்கல்வி கனவு" },
+    label: { en: "PhD", ta: "முனைவர் பட்டம் (PhD)" },
+    note: { en: "Ultimate Doctoral Aspiration", ta: "உச்ச ஆராய்ச்சி இலக்கு" },
   },
   {
     step: "04",
-    label: { en: "PhD", ta: "முனைவர் பட்டம் (PhD)" },
-    note: { en: "Ultimate Research Aspiration", ta: "உச்ச ஆராய்ச்சி இலக்கு" },
+    label: { en: "ZYNOR TECH", ta: "ZYNOR TECH" },
+    note: { en: "Global Tech Company · Dubai HQ", ta: "உலகளாவிய தொழில்நுட்ப நிறுவனம் · துபாய்" },
   },
 ];
 

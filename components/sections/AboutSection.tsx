@@ -19,6 +19,7 @@ import { PROFILE } from "@/data/profile";
 import { useLocale } from "@/hooks/useLocale";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltSpotlightCard } from "@/components/ui/TiltSpotlightCard";
+import { ZynorLogo } from "@/components/ui/ZynorLogo";
 
 export function AboutSection() {
   const { ui, tr } = useLocale();
@@ -34,7 +35,7 @@ export function AboutSection() {
 
         {/* Bento Grid */}
         <div className="grid gap-5 lg:grid-cols-12">
-          {/* Portrait Card */}
+          {/* Real Editorial Portrait Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -42,33 +43,35 @@ export function AboutSection() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-4 lg:row-span-2"
           >
-            <TiltSpotlightCard accent="cyan" className="flex h-full flex-col p-4">
+            <TiltSpotlightCard accent="cyan" className="studio-card-rim flex h-full flex-col p-4">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[#050814]">
                 <Image
                   src={PROFILE.profileImage}
                   alt={PROFILE.fullName}
                   fill
                   sizes="(max-width: 1024px) 100vw, 33vw"
-                  className="object-cover"
+                  className="object-cover object-top transition duration-700 hover:scale-[1.03]"
                   priority
                 />
-              </div>
-              <div className="mt-4 flex items-center justify-between gap-2 px-1">
-                <div>
-                  <p className="font-display text-base font-bold text-[var(--text-heading)]">
-                    {PROFILE.fullName}
-                  </p>
-                  <p className="font-mono text-[11px] text-[#0095B3] dark:text-[#00E5FF]">
-                    {PROFILE.personalIdentity}
-                  </p>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050814]/85 via-[#050814]/30 to-transparent" />
+                <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between">
+                  <div>
+                    <p className="font-display text-base font-bold text-white">
+                      {PROFILE.fullName}
+                    </p>
+                    <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#00E5FF]">
+                      {PROFILE.personalIdentity.toUpperCase()}
+                    </p>
+                  </div>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/40 bg-[#050814]/80 p-1.5 backdrop-blur-md">
+                    <ZynorLogo variant="mark" forceDark className="h-5 w-5" />
+                  </span>
                 </div>
-                <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
-                  TT.
-                </span>
               </div>
-              <p className="mt-2 px-1 font-mono text-[10px] text-[var(--text-muted)]">
-                {ui.about.portraitCaption}
-              </p>
+              <div className="mt-3 flex items-center justify-between px-1 font-mono text-[11px] text-[var(--text-muted)]">
+                <span>{tr(PROFILE.location)}</span>
+                <span className="text-[#10B981]">● {PROFILE.personalIdentity}</span>
+              </div>
             </TiltSpotlightCard>
           </motion.div>
 
@@ -168,7 +171,7 @@ export function AboutSection() {
             </TiltSpotlightCard>
           </motion.div>
 
-          {/* Z-Series Builder Identity & Interests */}
+          {/* Technical Interests */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -184,7 +187,7 @@ export function AboutSection() {
                     {ui.about.interestsTitle}
                   </span>
                 </div>
-                <span className="font-mono text-xs text-[var(--text-muted)]">
+                <span className="font-mono text-xs font-semibold tracking-wider text-[var(--text-muted)]">
                   {ui.about.builderCardTitle}: {PROFILE.personalIdentity}
                 </span>
               </div>
@@ -216,7 +219,7 @@ export function AboutSection() {
             <TiltSpotlightCard accent="cyan" className="p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-500/35 bg-cyan-500/10 text-[#00E5FF]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/35 bg-cyan-500/10 text-[#00E5FF]">
                     <Layers className="h-5 w-5" />
                   </span>
                   <div>
@@ -271,19 +274,20 @@ export function AboutSection() {
             <TiltSpotlightCard accent="violet" className="p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-500/35 bg-violet-500/10 text-[#A78BFA]">
-                    <Rocket className="h-5 w-5" />
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-500/35 bg-violet-500/10 p-2">
+                    <ZynorLogo variant="mark" className="h-6 w-6" />
                   </span>
                   <div>
                     <h4 className="font-display text-xl font-bold text-[var(--text-heading)]">
                       {PROFILE.brands.zynorTech.name}
                     </h4>
                     <p className="font-mono text-[11px] uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
-                      {tr(PROFILE.brands.zynorTech.status)}
+                      {tr(PROFILE.brands.zynorTech.tagline)}
                     </p>
                   </div>
                 </div>
-                <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-violet-700 dark:text-violet-300">
+                <span className="inline-flex items-center gap-1 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-violet-700 dark:text-violet-300">
+                  <Rocket className="h-3 w-3" />
                   {ui.about.futureVision}
                 </span>
               </div>
@@ -308,7 +312,7 @@ export function AboutSection() {
                   href="/#journey"
                   className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#6D28D9] hover:underline dark:text-[#A78BFA]"
                 >
-                  {ui.journey.heading} →
+                  {tr(PROFILE.brands.zynorTech.vision)} →
                 </Link>
               </div>
             </TiltSpotlightCard>

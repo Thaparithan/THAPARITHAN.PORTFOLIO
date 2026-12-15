@@ -15,7 +15,7 @@ import {
   Star,
   Users,
 } from "lucide-react";
-import { PROJECT_CATEGORIES } from "@/data/projects";
+import { PROJECT_CATEGORIES, TOP_THREE_SLUGS } from "@/data/projects";
 import { useLocale } from "@/hooks/useLocale";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltSpotlightCard } from "@/components/ui/TiltSpotlightCard";
@@ -32,30 +32,25 @@ export function ProjectsSection({ projects, liveSynced, syncedAt }: ProjectsSect
   const { locale, ui, tr } = useLocale();
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>("All Projects");
 
-  const featuredSpotlight = useMemo(
-    () => projects.find((p) => p.slug === "z-editz"),
-    [projects]
-  );
-
-  const filteredProjects = useMemo(() => {
-    const base =
-      selectedCategory === "All Projects"
-        ? projects
-        : projects.filter((p) => p.category === selectedCategory);
-
-    // Avoid duplicating Z-editz when it is already shown as the hero spotlight above
-    if (
-      featuredSpotlight &&
-      (selectedCategory === "All Projects" || selectedCategory === featuredSpotlight.category)
-    ) {
-      return base.filter((p) => p.slug !== featuredSpotlight.slug);
+  // Top 3 front-and-center signature highlights: Z-EXAM, Z Scan: PDF Maker, Scholar Desk
+  const topThreeProjects = useMemo(() => {
+    const ordered: Project[] = [];
+    for (const slug of TOP_THREE_SLUGS) {
+      const found = projects.find((p) => p.slug === slug);
+      if (found) ordered.push(found);
     }
-    return base;
-  }, [projects, selectedCategory, featuredSpotlight]);
+    return ordered;
+  }, [projects]);
 
-  const showSpotlight =
-    featuredSpotlight &&
-    (selectedCategory === "All Projects" || selectedCategory === featuredSpotlight.category);
+  const showTopThreeShowcase = selectedCategory === "All Projects" && topThreeProjects.length > 0;
+
+  const gridProjects = useMemo(() => {
+    if (selectedCategory === "All Projects") {
+      const topSet = new Set<string>(TOP_THREE_SLUGS);
+      return projects.filter((p) => !topSet.has(p.slug));
+    }
+    return projects.filter((p) => p.category === selectedCategory);
+  }, [projects, selectedCategory]);
 
   return (
     <section id="projects" className="relative py-24 sm:py-28">
@@ -68,7 +63,7 @@ export function ProjectsSection({ projects, liveSynced, syncedAt }: ProjectsSect
             className="mb-6 lg:mb-10"
           />
 
-          {/* Transparent Automatic + Manual GitHub Sync Indicator */}
+          {/* Automatic + Manual GitHub Sync Indicator */}
           <div className="mb-8 inline-flex items-center gap-2 self-start rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 font-mono text-[11px] text-[var(--text-body)] lg:mb-12">
             <span
               className={cn(
@@ -87,7 +82,7 @@ export function ProjectsSection({ projects, liveSynced, syncedAt }: ProjectsSect
           </div>
         </div>
 
-        {/* Filter Bar */}
+        {/* Category Filter Tabs */}
         <div
           role="tablist"
           aria-label="Project categories"
@@ -128,117 +123,160 @@ export function ProjectsSection({ projects, liveSynced, syncedAt }: ProjectsSect
           })}
         </div>
 
-        {/* Featured Flagship Spotlight: Z-editz */}
-        {showSpotlight && featuredSpotlight && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55 }}
-            className="mb-10"
-          >
-            <TiltSpotlightCard accent="cyan" maxTilt={3.5} className="overflow-hidden">
-              <div className="grid items-center lg:grid-cols-12">
-                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] lg:col-span-6 lg:aspect-auto lg:h-full lg:border-r lg:border-b-0">
-                  <Image
-                    src={featuredSpotlight.screenshot}
-                    alt={featuredSpotlight.title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover transition duration-700 hover:scale-[1.03]"
-                  />
-                </div>
+        {/* TOP 3 PRIMARY FLAGSHIP VENTURE SHOWCASE: 01 Z-EXAM · 02 Z Scan · 03 Scholar Desk */}
+        {showTopThreeShowcase && (
+          <div className="mb-14">
+            <div className="mb-5 flex items-center gap-2.5">
+              <Sparkles className="h-4 w-4 text-[#00E5FF]" />
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#0095B3] dark:text-[#00E5FF]">
+                {ui.projects.topThreeTitle}
+              </span>
+            </div>
 
-                <div className="p-6 sm:p-8 lg:col-span-6 lg:p-10">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/40 bg-cyan-500/15 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0095B3] dark:text-[#00E5FF]">
-                      <Sparkles className="h-3.5 w-3.5" />
-                      {ui.projects.featuredBadge}
-                    </span>
-                    <span className="rounded-full border border-violet-500/35 bg-violet-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#6D28D9] dark:text-[#A78BFA]">
-                      {ui.projects.categories[featuredSpotlight.category]}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 font-syne text-3xl font-extrabold tracking-tight text-[var(--text-heading)] sm:text-4xl">
-                    {featuredSpotlight.title}
-                  </h3>
-                  <p className="mt-1.5 font-display text-base font-semibold text-[#0095B3] dark:text-[#00E5FF]">
-                    {tr(featuredSpotlight.tagline)}
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed text-[var(--text-body)] sm:text-base">
-                    {tr(featuredSpotlight.description)}
-                  </p>
-
-                  {/* Tech Stack */}
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {featuredSpotlight.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)]/55 px-3 py-1 font-mono text-xs text-[var(--text-heading)]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Verified Live GitHub Meta (if fetched) */}
-                  {featuredSpotlight.githubMeta && (
-                    <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-[var(--border-subtle)] pt-4 font-mono text-xs text-[var(--text-muted)]">
-                      {featuredSpotlight.githubMeta.language && (
-                        <span className="inline-flex items-center gap-1.5">
-                          <GitBranch className="h-3.5 w-3.5 text-[#00E5FF]" />
-                          {featuredSpotlight.githubMeta.language}
+            <div className="grid gap-6 lg:grid-cols-3">
+              {topThreeProjects.map((project, idx) => (
+                <motion.div
+                  key={project.slug}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                >
+                  <TiltSpotlightCard
+                    accent={idx === 0 ? "cyan" : idx === 1 ? "emerald" : "violet"}
+                    maxTilt={4.5}
+                    className="studio-card-rim group flex h-full flex-col overflow-hidden"
+                  >
+                    {/* Visual Header with Numbered Venture Badge */}
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#050814]">
+                      <Image
+                        src={project.screenshot}
+                        alt={project.title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 33vw"
+                        className="object-cover transition duration-700 group-hover:scale-105"
+                        priority={idx === 0}
+                      />
+                      <div className="absolute top-3 left-3 flex items-center gap-2">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-cyan-400/50 bg-[#050814]/85 font-mono text-xs font-bold text-[#00E5FF] backdrop-blur-md">
+                          0{idx + 1}
                         </span>
-                      )}
-                      <span className="inline-flex items-center gap-1.5">
-                        <Star className="h-3.5 w-3.5 text-amber-400" />
-                        {featuredSpotlight.githubMeta.stars} {ui.projects.starsLabel}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5 text-[#10B981]" />
-                        {ui.projects.updatedLabel}:{" "}
-                        {formatDate(featuredSpotlight.githubMeta.updatedAt, locale)}
-                      </span>
+                        <span className="rounded-full border border-white/15 bg-[#050814]/80 px-2.5 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-md">
+                          {project.isCollaborative
+                            ? ui.projects.collaborativeBadge
+                            : ui.projects.featuredBadge}
+                        </span>
+                      </div>
                     </div>
-                  )}
 
-                  {/* Actions */}
-                  <div className="mt-7 flex flex-wrap items-center gap-3">
-                    <Link
-                      href={`/projects/${featuredSpotlight.slug}`}
-                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00E5FF] to-[#7C3AED] px-5 py-2.5 text-xs font-semibold text-[#050814] transition hover:brightness-110"
-                    >
-                      <span>{ui.projects.viewDetails}</span>
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Link>
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                          {ui.projects.categories[project.category]}
+                        </span>
+                        <h3 className="mt-1.5 font-syne text-2xl font-extrabold tracking-tight text-[var(--text-heading)] transition group-hover:text-[#00E5FF]">
+                          {project.title}
+                        </h3>
+                        <p className="mt-1 font-mono text-xs font-medium text-[#0095B3] dark:text-[#00E5FF]">
+                          {tr(project.tagline)}
+                        </p>
+                        <p className="mt-3 text-sm leading-relaxed text-[var(--text-body)]">
+                          {tr(project.description)}
+                        </p>
 
-                    {featuredSpotlight.githubUrl && (
-                      <a
-                        href={featuredSpotlight.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 px-5 py-2.5 text-xs font-semibold text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
-                      >
-                        <Github className="h-4 w-4" />
-                        <span>{ui.projects.githubRepo}</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </TiltSpotlightCard>
-          </motion.div>
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {project.technologies.slice(0, 5).map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)]/55 px-2.5 py-1 font-mono text-[10px] text-[var(--text-heading)]"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-6">
+                        {project.githubMeta && (
+                          <div className="mb-4 flex flex-wrap items-center gap-3 border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px] text-[var(--text-muted)]">
+                            {project.githubMeta.language && (
+                              <span className="inline-flex items-center gap-1">
+                                <GitBranch className="h-3 w-3 text-[#00E5FF]" />
+                                {project.githubMeta.language}
+                              </span>
+                            )}
+                            <span className="inline-flex items-center gap-1">
+                              <Star className="h-3 w-3 text-amber-400" />
+                              {project.githubMeta.stars}
+                            </span>
+                            <span className="inline-flex items-center gap-1">
+                              <Clock className="h-3 w-3" />
+                              {formatDate(project.githubMeta.updatedAt, locale)}
+                            </span>
+                          </div>
+                        )}
+
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4">
+                          <Link
+                            href={`/projects/${project.slug}`}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#00E5FF] to-[#7C3AED] px-4 py-2 font-mono text-[11px] font-bold text-[#050814] transition hover:brightness-110"
+                          >
+                            <span>{ui.projects.viewDetails}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </Link>
+
+                          <div className="flex items-center gap-2">
+                            {project.githubUrl && (
+                              <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] px-3 py-1.5 font-mono text-[11px] text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
+                              >
+                                <Github className="h-3.5 w-3.5" />
+                                <span>GitHub</span>
+                              </a>
+                            )}
+                            {project.liveUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 font-mono text-[11px] font-semibold text-emerald-700 transition hover:bg-emerald-500/25 dark:text-emerald-300"
+                              >
+                                <span>{ui.projects.liveDemo}</span>
+                                <ExternalLink className="h-3 w-3" />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </TiltSpotlightCard>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         )}
 
-        {/* Project Cards Grid */}
-        {filteredProjects.length === 0 ? (
+        {/* Secondary Label when viewing All Projects */}
+        {showTopThreeShowcase && gridProjects.length > 0 && (
+          <div className="mb-5 flex items-center gap-2.5 border-t border-[var(--border-subtle)] pt-10">
+            <Layers className="h-4 w-4 text-[#A78BFA]" />
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[var(--text-muted)]">
+              {ui.projects.moreProjectsTitle}
+            </span>
+          </div>
+        )}
+
+        {/* Remaining Projects Grid */}
+        {gridProjects.length === 0 ? (
           <div className="glass-panel rounded-2xl p-10 text-center text-sm text-[var(--text-muted)]">
             {ui.projects.noProjectsFound}
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project, idx) => (
+            {gridProjects.map((project, idx) => (
               <motion.div
                 key={project.slug}
                 initial={{ opacity: 0, y: 18 }}
@@ -256,7 +294,6 @@ export function ProjectsSection({ projects, liveSynced, syncedAt }: ProjectsSect
                   }
                   className="group flex h-full flex-col overflow-hidden"
                 >
-                  {/* Screenshot */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#050814]">
                     <Image
                       src={project.screenshot}
@@ -289,7 +326,6 @@ export function ProjectsSection({ projects, liveSynced, syncedAt }: ProjectsSect
                     </div>
                   </div>
 
-                  {/* Card Body */}
                   <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                     <div>
                       <h3 className="font-display text-lg font-bold text-[var(--text-heading)] transition group-hover:text-[#00E5FF]">
@@ -302,7 +338,6 @@ export function ProjectsSection({ projects, liveSynced, syncedAt }: ProjectsSect
                         {tr(project.description)}
                       </p>
 
-                      {/* Tech Pills */}
                       <div className="mt-4 flex flex-wrap gap-1.5">
                         {project.technologies.slice(0, 5).map((tech) => (
                           <span
@@ -316,12 +351,9 @@ export function ProjectsSection({ projects, liveSynced, syncedAt }: ProjectsSect
                     </div>
 
                     <div className="mt-5">
-                      {/* Verified GitHub live telemetry if present */}
                       {project.githubMeta && (
                         <div className="mb-4 flex flex-wrap items-center gap-3 border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px] text-[var(--text-muted)]">
-                          {project.githubMeta.language && (
-                            <span>{project.githubMeta.language}</span>
-                          )}
+                          {project.githubMeta.language && <span>{project.githubMeta.language}</span>}
                           <span className="inline-flex items-center gap-1">
                             <Star className="h-3 w-3 text-amber-400" />
                             {project.githubMeta.stars}
@@ -333,7 +365,6 @@ export function ProjectsSection({ projects, liveSynced, syncedAt }: ProjectsSect
                         </div>
                       )}
 
-                      {/* Links */}
                       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4">
                         <Link
                           href={`/projects/${project.slug}`}

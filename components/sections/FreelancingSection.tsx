@@ -9,10 +9,13 @@ import {
   CheckCircle2,
   ExternalLink,
   FileText,
+  Mail,
+  MessageCircle,
   ShieldCheck,
   Sparkles,
   Users,
 } from "lucide-react";
+import { PROFILE } from "@/data/profile";
 import { FREELANCING_SECTION } from "@/data/experience";
 import { useLocale } from "@/hooks/useLocale";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -30,6 +33,37 @@ export function FreelancingSection() {
           subtitle={tr(FREELANCING_SECTION.subtitle)}
           accent="cyan"
         />
+
+        {/* Dedicated Freelancing Contact Banner */}
+        <div className="glass-panel mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4 sm:px-6">
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            <span className="font-mono font-semibold uppercase tracking-[0.18em] text-[#059669] dark:text-[#10B981]">
+              {ui.freelance.directContactLabel}:
+            </span>
+            <a
+              href={PROFILE.contacts.freelance.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1.5 font-mono font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              WhatsApp: {PROFILE.contacts.freelance.whatsappDisplay}
+            </a>
+            <a
+              href={`mailto:${PROFILE.contacts.freelance.email}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 px-3.5 py-1.5 font-mono text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
+            >
+              <Mail className="h-3.5 w-3.5 text-[#00E5FF]" />
+              {PROFILE.contacts.freelance.email}
+            </a>
+          </div>
+          <Link
+            href="/booking/freelance"
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#0095B3] hover:underline dark:text-[#00E5FF]"
+          >
+            {ui.freelance.requestServiceCta} →
+          </Link>
+        </div>
 
         {/* Top Dual Service Cards: AI Digital Services + Academic Support */}
         <div className="grid gap-6 lg:grid-cols-2">
@@ -108,7 +142,7 @@ export function FreelancingSection() {
           transition={{ duration: 0.5 }}
           className="mt-8"
         >
-          <TiltSpotlightCard accent="violet" maxTilt={3} className="overflow-hidden">
+          <TiltSpotlightCard accent="violet" maxTilt={3} className="studio-card-rim overflow-hidden">
             <div className="grid items-center lg:grid-cols-12">
               <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#050814] lg:col-span-5 lg:aspect-auto lg:h-full lg:border-r lg:border-b-0">
                 <Image

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Mail, MessageCircle } from "lucide-react";
+import { PROFILE } from "@/data/profile";
 import { getSiteUrl } from "@/lib/utils";
 import { FreelanceRequestForm } from "@/components/booking/BookingForms";
 import { BilingualSubpageHeader } from "@/components/ui/BilingualSubpageHeader";
@@ -38,6 +40,26 @@ export default function FreelanceBookingPage() {
         accent="emerald"
         icon="freelance"
       />
+
+      {/* Dedicated Freelance Direct Contact Strip */}
+      <div className="glass-panel mb-6 flex flex-wrap items-center gap-3 rounded-2xl p-4 sm:px-6 text-xs">
+        <a
+          href={PROFILE.contacts.freelance.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-2 font-mono font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
+        >
+          <MessageCircle className="h-4 w-4 text-[#10B981]" />
+          WhatsApp: {PROFILE.contacts.freelance.whatsappDisplay}
+        </a>
+        <a
+          href={`mailto:${PROFILE.contacts.freelance.email}`}
+          className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 px-4 py-2 font-mono text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
+        >
+          <Mail className="h-4 w-4 text-[#00E5FF]" />
+          {PROFILE.contacts.freelance.email}
+        </a>
+      </div>
 
       <div className="glass-panel rounded-2xl p-6 sm:p-8">
         <FreelanceRequestForm />

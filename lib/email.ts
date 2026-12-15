@@ -8,6 +8,7 @@ export interface EmailPayload {
   subject: string;
   replyTo: string;
   senderName: string;
+  toEmails?: string[];
   fields: Record<string, string>;
 }
 
@@ -43,6 +44,32 @@ export function escapeHtml(input: string): string {
     .replace(/'/g, "&#39;");
 }
 
+function resolveRecipients(payload: EmailPayload): string[] {
+  if (payload.toEmails && payload.toEmails.length > 0) {
+    return payload.toEmails;
+  }
+  if (payload.kind === "teaching-inquiry") {
+    const raw =
+      process.env.TEACHING_TO_EMAILS || "thaparithan2004r@gmail.com,thaparithan29@gmail.com";
+    return raw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+  if (payload.kind === "freelance-inquiry") {
+    const raw = process.env.FREELANCE_TO_EMAIL || "zynor.tta29@gmail.com";
+    return raw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+  const raw = process.env.CONTACT_TO_EMAIL || "thaparithan29@gmail.com";
+  return raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 function buildHtmlBody(payload: EmailPayload, referenceId: string): string {
   const rows = Object.entries(payload.fields)
     .map(
@@ -63,7 +90,7 @@ function buildHtmlBody(payload: EmailPayload, referenceId: string): string {
       <div style="max-width:640px;margin:0 auto;background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:14px;overflow:hidden;">
         <div style="padding:22px 24px;border-bottom:1px solid rgba(255,255,255,0.08);background:linear-gradient(135deg,rgba(0,229,255,0.12),rgba(124,58,237,0.14));">
           <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#00e5ff;font-weight:700;">
-            THAPARITHAN.COM · ${escapeHtml(payload.kind.toUpperCase())}
+            ZYNOR · THAPARITHAN.COM · ${escapeHtml(payload.kind.toUpperCase())}
           </div>
           <h2 style="margin:8px 0 0;font-size:20px;color:#f8fafc;">${escapeHtml(payload.subject)}</h2>
           <p style="margin:6px 0 0;font-size:12px;color:#94a3b8;">Reference ID: ${escapeHtml(referenceId)}</p>
@@ -90,7 +117,11 @@ function buildTextBody(payload: EmailPayload, referenceId: string): string {
   return lines.join("\n");
 }
 
-function recordLocalInquiry(payload: EmailPayload, referenceId: string): boolean {
+function recordLocalInquiry(
+  payload: EmailPayload,
+  referenceId: string,
+  recipients: string[]
+): boolean {
   try {
     const filePath = path.join(process.cwd(), "data", "inquiries-local.json");
     let existing: unknown[] = [];
@@ -101,6 +132,7 @@ function recordLocalInquiry(payload: EmailPayload, referenceId: string): boolean
     existing.unshift({
       referenceId,
       kind: payload.kind,
+      recipients,
       subject: payload.subject,
       senderName: payload.senderName,
       replyTo: payload.replyTo,
@@ -121,13 +153,12 @@ export async function deliverInquiryEmail(payload: EmailPayload): Promise<EmailD
     .slice(2, 6)
     .toUpperCase()}`;
 
-  const toEmail = process.env.CONTACT_TO_EMAIL || "thaparithan29@gmail.com";
-  const fromEmail = process.env.CONTACT_FROM_EMAIL || "Portfolio <onboarding@resend.dev>";
+  const recipients = resolveRecipients(payload);
+  const fromEmail = process.env.CONTACT_FROM_EMAIL || "Zynor Portfolio <onboarding@resend.dev>";
   const html = buildHtmlBody(payload, referenceId);
   const text = buildTextBody(payload, referenceId);
 
-  // Persist locally when in writable dev environments for inquiry management
-  const storedLocally = recordLocalInquiry(payload, referenceId);
+  const storedLocally = recordLocalInquiry(payload, referenceId, recipients);
 
   // Option A: Resend
   const resendApiKey = process.env.RESEND_API_KEY?.trim();
@@ -136,7 +167,7 @@ export async function deliverInquiryEmail(payload: EmailPayload): Promise<EmailD
       const resend = new Resend(resendApiKey);
       const result = await resend.emails.send({
         from: fromEmail,
-        to: [toEmail],
+        to: recipients,
         replyTo: payload.replyTo,
         subject: payload.subject,
         html,
@@ -153,7 +184,7 @@ export async function deliverInquiryEmail(payload: EmailPayload): Promise<EmailD
         };
       }
     } catch {
-      // Fall through to SMTP or local recording
+      // Fall through
     }
   }
 
@@ -176,7 +207,7 @@ export async function deliverInquiryEmail(payload: EmailPayload): Promise<EmailD
 
       await transporter.sendMail({
         from: fromEmail,
-        to: toEmail,
+        to: recipients.join(", "),
         replyTo: payload.replyTo,
         subject: payload.subject,
         html,
@@ -195,14 +226,19 @@ export async function deliverInquiryEmail(payload: EmailPayload): Promise<EmailD
     }
   }
 
-  // Honest handling when email credentials have not been configured in environment yet
+  const fallbackChannel =
+    payload.kind === "freelance-inquiry"
+      ? "zynor.tta29@gmail.com or WhatsApp (0759596420)"
+      : payload.kind === "teaching-inquiry"
+        ? "thaparithan2004r@gmail.com / thaparithan29@gmail.com or WhatsApp (0762000458)"
+        : "thaparithan29@gmail.com or WhatsApp (0762000458)";
+
   if (storedLocally) {
     return {
       ok: true,
       deliveredVia: "recorded-locally",
       referenceId,
-      message:
-        "Your inquiry has been validated and logged in the inquiry queue (configure RESEND_API_KEY or SMTP in .env.local for instant email forwarding). You may also reach out directly via thaparithan29@gmail.com or WhatsApp.",
+      message: `Your inquiry has been validated and logged for review. For immediate replies, you can also message directly via ${fallbackChannel}.`,
     };
   }
 
@@ -210,7 +246,6 @@ export async function deliverInquiryEmail(payload: EmailPayload): Promise<EmailD
     ok: false,
     deliveredVia: "unconfigured",
     referenceId,
-    message:
-      "Email delivery provider is not configured on this server yet. Please contact Thangavel directly at thaparithan29@gmail.com or via WhatsApp (+94 76 200 0458).",
+    message: `Email delivery provider is not configured on this server yet. Please contact directly via ${fallbackChannel}.`,
   };
 }

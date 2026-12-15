@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Thangavel Thaparithan — Interactive 3D Developer Portfolio";
+export const alt = "Thangavel Thaparithan (Zynor) — Interactive 3D Developer Portfolio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -46,18 +46,19 @@ export default function OpenGraphImage() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "24px",
+                fontSize: "26px",
                 fontWeight: 800,
+                color: "#00E5FF",
               }}
             >
-              TT.
+              Z
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "16px", letterSpacing: "4px", color: "#00E5FF" }}>
-                ZYNOR CREATION
+              <span style={{ fontSize: "18px", letterSpacing: "5px", color: "#00E5FF", fontWeight: 700 }}>
+                ZYNOR
               </span>
               <span style={{ fontSize: "13px", color: "#94A3B8" }}>
-                Z-Series Builder · Batticaloa, Sri Lanka
+                Zenith · Yielding · Next-Gen · Optimization · Revolution
               </span>
             </div>
           </div>
@@ -73,7 +74,7 @@ export default function OpenGraphImage() {
               fontWeight: 600,
             }}
           >
-            16/16 HND Modules Completed
+            HND Completed · Waiting for Final Results
           </div>
         </div>
 
@@ -89,11 +90,10 @@ export default function OpenGraphImage() {
             THANGAVEL THAPARITHAN
           </div>
           <div style={{ fontSize: "28px", color: "#00E5FF", fontWeight: 600 }}>
-            &ldquo;Building Technology. Creating Possibilities.&rdquo;
+            &ldquo;Beyond Technology. Towards Tomorrow.&rdquo;
           </div>
           <div style={{ fontSize: "21px", color: "#94A3B8", maxWidth: "940px" }}>
-            Software Engineering Graduate-Level HND Candidate · Full-Stack Web, Android &amp; AI
-            Tool Developer
+            Full-Stack Web, Android &amp; AI Tool Developer · Z-EXAM · Z Scan · Scholar Desk
           </div>
         </div>
 

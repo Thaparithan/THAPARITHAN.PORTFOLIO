@@ -7,14 +7,17 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  FileText,
   Globe2,
   GraduationCap,
   Info,
   Lightbulb,
+  Mail,
+  MessageCircle,
   Quote,
   School,
-  Search,
 } from "lucide-react";
+import { PROFILE } from "@/data/profile";
 import { TEACHING_SECTION } from "@/data/experience";
 import { useLocale } from "@/hooks/useLocale";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -24,7 +27,7 @@ const CARD_ICON = {
   "school-education": School,
   "university-education": GraduationCap,
   "international-tamil": Globe2,
-  "multidisciplinary-learning": Search,
+  "multidisciplinary-learning": FileText,
 } as const;
 
 export function TeachingSection() {
@@ -101,7 +104,7 @@ export function TeachingSection() {
           })}
         </div>
 
-        {/* 5-Step Research-Based Teaching Method */}
+        {/* 5-Step Student-Notes-First Teaching Method */}
         <div className="glass-panel mt-10 rounded-2xl p-6 sm:p-8">
           <div className="flex items-center gap-2 text-[#0095B3] dark:text-[#00E5FF]">
             <Lightbulb className="h-4 w-4" />
@@ -111,7 +114,7 @@ export function TeachingSection() {
           </div>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {TEACHING_SECTION.researchProcess.map((item) => (
+            {TEACHING_SECTION.notesProcess.map((item) => (
               <div
                 key={item.step}
                 className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/45 p-4"
@@ -128,19 +131,46 @@ export function TeachingSection() {
           </div>
         </div>
 
-        {/* Philosophy Quote + Strengths */}
+        {/* Philosophy Quote + Direct Teaching Contact + Strengths */}
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
           <div className="rounded-2xl border border-violet-500/35 bg-gradient-to-br from-violet-500/12 via-cyan-500/[0.06] to-transparent p-6 backdrop-blur-xl sm:p-8 lg:col-span-7">
             <Quote className="h-6 w-6 text-[#A78BFA]" />
             <blockquote className="mt-4 font-display text-lg font-semibold leading-relaxed text-[var(--text-heading)] sm:text-xl">
               &ldquo;{tr(TEACHING_SECTION.philosophyQuote)}&rdquo;
             </blockquote>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-5">
-              <div>
-                <p className="text-xs font-semibold text-[var(--text-heading)]">
-                  {ui.teaching.bookCtaSub}
-                </p>
+
+            {/* Direct Teaching Channels */}
+            <div className="mt-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 p-4">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6D28D9] dark:text-[#A78BFA]">
+                {ui.teaching.directContactLabel}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2.5 text-xs">
+                <a
+                  href={PROFILE.contacts.teaching.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1.5 font-mono font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  WhatsApp: {PROFILE.contacts.teaching.whatsappDisplay}
+                </a>
+                {PROFILE.contacts.teaching.emails.map((email) => (
+                  <a
+                    key={email}
+                    href={`mailto:${email}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-[#00E5FF]" />
+                    {email}
+                  </a>
+                ))}
               </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-5">
+              <p className="text-xs font-semibold text-[var(--text-heading)]">
+                {ui.teaching.bookCtaSub}
+              </p>
               <Link
                 href="/booking/teaching"
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00E5FF] to-[#7C3AED] px-5 py-2.5 text-xs font-semibold text-[#050814] transition hover:brightness-110"

@@ -20,6 +20,8 @@ import {
 import { PROFILE } from "@/data/profile";
 import { useLocale } from "@/hooks/useLocale";
 import { useTheme } from "@/hooks/useTheme";
+import { ZynorLogo } from "@/components/ui/ZynorLogo";
+import { FacebookIcon, InstagramIcon, XSocialIcon } from "@/components/ui/SocialIcons";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -76,41 +78,46 @@ export function Navbar() {
       <header
         className={cn(
           "fixed top-0 right-0 left-0 z-50 transition-all duration-300",
-          scrolled
-            ? "border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/85 py-3 backdrop-blur-xl shadow-sm"
-            : "bg-transparent py-4"
+          scrolled ? "px-3 pt-3 sm:px-6" : "pt-4"
         )}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          {/* Logo */}
+        <div
+          className={cn(
+            "mx-auto flex max-w-7xl items-center justify-between gap-3 transition-all duration-300",
+            scrolled
+              ? "rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/85 px-4 py-2.5 shadow-[0_14px_40px_-14px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+              : "px-4 py-1 sm:px-6 lg:px-8"
+          )}
+        >
+          {/* ZYNOR Brand Logo */}
           <Link
             href="/#home"
             className="group flex items-center gap-2.5 rounded-xl focus-visible:outline-none"
-            aria-label="Thangavel Thaparithan Home"
+            aria-label="Thangavel Thaparithan — Zynor Home"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-500/35 bg-gradient-to-br from-cyan-500/15 via-violet-500/15 to-emerald-500/10 font-display text-sm font-bold text-[var(--text-heading)] transition group-hover:border-cyan-400/70">
-              TT<span className="text-[#00E5FF]">.</span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-500/35 bg-gradient-to-br from-cyan-500/15 via-violet-500/15 to-emerald-500/10 p-1.5 transition group-hover:border-cyan-400/75 group-hover:shadow-[0_0_20px_rgba(0,229,255,0.22)]">
+              <ZynorLogo variant="mark" priority className="h-6 w-6" />
             </span>
             <div className="hidden flex-col sm:flex">
               <span className="font-display text-sm font-bold tracking-wide text-[var(--text-heading)]">
                 T. THAPARITHAN
               </span>
-              <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--text-muted)]">
-                ZYNOR CREATION
+              <span className="font-mono text-[10px] font-semibold tracking-[0.26em] text-[#0095B3] dark:text-[#00E5FF]">
+                ZYNOR
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation Pill */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 backdrop-blur-xl xl:flex"
+            className="hidden items-center gap-0.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 backdrop-blur-xl xl:flex"
           >
             {primaryLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-3 py-1.5 text-xs font-medium text-[var(--text-body)] transition hover:bg-white/5 hover:text-[var(--text-heading)]"
+                className="rounded-full px-3 py-1.5 text-xs font-medium text-[var(--text-body)] transition hover:bg-cyan-500/10 hover:text-[var(--text-heading)]"
               >
                 {link.label}
               </Link>
@@ -125,7 +132,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => setExploreOpen((prev) => !prev)}
                 aria-expanded={exploreOpen}
-                className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-[#0095B3] transition hover:bg-cyan-500/10 dark:text-[#00E5FF]"
+                className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-[#0095B3] transition hover:bg-cyan-500/10 dark:text-[#00E5FF]"
               >
                 {ui.nav.more}
                 <ChevronDown className={cn("h-3.5 w-3.5 transition", exploreOpen && "rotate-180")} />
@@ -212,7 +219,7 @@ export function Navbar() {
 
             {/* GitHub Icon */}
             <a
-              href={PROFILE.githubUrl}
+              href={PROFILE.socials.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={ui.nav.github}
@@ -262,7 +269,7 @@ export function Navbar() {
               transition={{ type: "spring", damping: 28, stiffness: 280 }}
               onClick={(e) => e.stopPropagation()}
               aria-label="Mobile Navigation"
-              className="glass-panel-strong absolute top-0 right-0 flex h-full w-full max-w-sm flex-col justify-between overflow-y-auto p-6 pt-20"
+              className="glass-panel-strong absolute top-0 right-0 flex h-full w-full max-w-sm flex-col justify-between overflow-y-auto p-6 pt-24"
             >
               <div className="space-y-6">
                 <div>
@@ -306,7 +313,7 @@ export function Navbar() {
                 </div>
               </div>
 
-              <div className="mt-8 space-y-3 border-t border-[var(--border-subtle)] pt-5">
+              <div className="mt-8 space-y-4 border-t border-[var(--border-subtle)] pt-5">
                 <a
                   href={PROFILE.cvPath}
                   download="Thangavel-Thaparithan-CV.pdf"
@@ -315,15 +322,25 @@ export function Navbar() {
                   <Download className="h-4 w-4" />
                   {ui.nav.downloadCv}
                 </a>
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] px-4 py-2.5 text-sm font-medium text-[var(--text-heading)]"
-                >
-                  <Github className="h-4 w-4" />
-                  {ui.nav.github}
-                </a>
+                <div className="flex items-center justify-center gap-2">
+                  {[
+                    { href: PROFILE.socials.github, label: "GitHub", icon: <Github className="h-4 w-4" /> },
+                    { href: PROFILE.socials.instagram, label: "Instagram", icon: <InstagramIcon className="h-4 w-4" /> },
+                    { href: PROFILE.socials.x, label: "X", icon: <XSocialIcon className="h-4 w-4" /> },
+                    { href: PROFILE.socials.facebook, label: "Facebook", icon: <FacebookIcon className="h-4 w-4" /> },
+                  ].map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={s.label}
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
+                    >
+                      {s.icon}
+                    </a>
+                  ))}
+                </div>
               </div>
             </motion.nav>
           </motion.div>

@@ -519,7 +519,7 @@ async function generateVerifiedCvPdf() {
   );
 
   page.drawText(
-    "Identity: Zynor / Z-Series Builder (ZYNOR CREATION)  |  Languages: Tamil (Native), English (Good Working Proficiency)",
+    "Identity: Zynor (ZYNOR CREATION)  |  Languages: Tamil (Native), English (Good Working Proficiency)",
     {
       x: margin,
       y: pageHeight - 104,
@@ -534,7 +534,7 @@ async function generateVerifiedCvPdf() {
   // Profile
   sectionHeader("Professional Profile");
   drawWrapped(
-    "Aspiring software engineer and independent technology builder passionate about developing practical software solutions across Android, web development, AI-powered applications, and data-driven technologies. Through ZYNOR CREATION, I build applications, software tools, and digital products published openly on GitHub. Open to Software Engineering Internships, Junior Developer Roles, Freelance Projects, and Professional Collaborations.",
+    "Aspiring software engineer and independent technology builder (Zynor) passionate about developing practical software solutions across Android, web development, AI-powered applications, and data-driven technologies. Through ZYNOR CREATION, I build applications and digital products published openly on GitHub, while working step by step towards a Data Science Top-Up, Master's in Dubai, PhD, and ZYNOR TECH.",
     9.5,
     fontRegular,
     slateText
@@ -545,11 +545,11 @@ async function generateVerifiedCvPdf() {
   const eduEntries = [
     [
       "HND in Software Engineering — ESOFT Metro Campus (Awarding Body: Pearson UK)",
-      "16/16 Modules Completed — Final Official Results Awaited. All module examinations and academic requirements completed.",
+      "HND Completed — Waiting for Final Results.",
     ],
     [
-      "Upcoming Data Science Top-Up Degree (Planned — Expected Start: February 2027)",
-      "Planned academic progression focusing on Data Science, Data Analytics, Statistical Thinking, Machine Learning, and Intelligent Technology Systems.",
+      "Planned Academic Pathway: Data Science Top-Up (Expected Feb 2027) -> Master's in Dubai -> PhD -> ZYNOR TECH",
+      "Focusing on Data Science, Data Analytics, Statistical Thinking, Machine Learning, and Intelligent Technology Systems.",
     ],
     [
       "Diploma in ICT & Diploma in English — IDM Achievers International Campus",
@@ -583,15 +583,14 @@ async function generateVerifiedCvPdf() {
     drawWrapped(`• ${s}`, 9.0, fontRegular, slateText, 4, 4);
   }
 
-  // Key Projects
+  // Key Projects (Z-EXAM, Z Scan, Scholar Desk first)
   sectionHeader("Selected Software & Data Projects (ZYNOR CREATION & Academic)");
   const projectLines = [
-    ["Z-editz (Featured)", "Offline-First AI Non-Linear Video Editor — TypeScript, Gemini AI, Multi-Track Timeline, Real-Time Compositing, Audio Mixing, Video Export. github.com/Thaparithan/Z-editz"],
-    ["Z Scan: PDF Maker", "Offline Android document scanner and multi-page PDF creator — Kotlin, Jetpack Compose, CameraX. github.com/Thaparithan/z-scan-pdf-maker"],
-    ["ZView", "Android document scanner and PDF workflow application with companion feedback portal. github.com/Thaparithan/ZView-android"],
-    ["Z-EXAM", "Examination Paper Management Portal. github.com/Thaparithan/Z-EXAM"],
-    ["ZYNOR-humanize & Z-CLIPING", "JavaScript web application (ZYNOR-humanize) and Python-based utility tool (Z-CLIPING) on GitHub."],
-    ["Scholar Desk (Collaborative)", "Academic & digital services platform developed and co-managed with a friend — scholar-desk-alpha.vercel.app"],
+    ["Z-EXAM (Featured)", "Examination Paper Management Portal — structured academic past-paper organization. github.com/Thaparithan/Z-EXAM"],
+    ["Z Scan: PDF Maker (Featured)", "Offline Android document scanner and multi-page PDF creator — Kotlin, Jetpack Compose, CameraX. github.com/Thaparithan/z-scan-pdf-maker"],
+    ["Scholar Desk (Featured · Collaborative)", "Academic & digital services platform developed and co-managed with a friend — scholar-desk-alpha.vercel.app"],
+    ["Z-editz", "Offline-First AI Non-Linear Video Editor — TypeScript, Gemini AI, Multi-Track Timeline, Real-Time Compositing, Audio Mixing, Video Export. github.com/Thaparithan/Z-editz"],
+    ["ZView, ZYNOR-humanize & Z-CLIPING", "Android PDF workflow app with companion feedback portal (ZView), JavaScript web app (ZYNOR-humanize), and Python utility tool (Z-CLIPING) on GitHub."],
     ["Data & Academic Systems", "Thurai Hardware Commercial Data Cleaning & Analysis, Daraz Sri Lanka Research, FoodHub Delivery Management System, KICK Judo Management System, Velvet for Vogue, Enomy Finance, Fresh Grocers."],
   ];
   for (const [title, desc] of projectLines) {
@@ -599,11 +598,10 @@ async function generateVerifiedCvPdf() {
   }
 
   // Experience & Teaching
-  sectionHeader("Experience, Teaching & Independent Practice");
+  sectionHeader("Experience, Teaching & Direct Channels");
   const expLines = [
-    ["Freelance Web Developer & Technical Support (Independent / Project-Based)", "Responsive website development, client requirements analysis, UI implementation, testing, debugging, and technical support."],
-    ["ICT Instructor & Technical Tutor (Independent | Feb 2024 – Present)", "Independent tutoring in ICT (Grade 6–A/L), Mathematics (Grade 6–11), State University & Open University ICT subjects, and Tamil-medium ICT instruction for international learners; research-based multidisciplinary teaching."],
-    ["Freelance Document & Visual Content Creator (Fiverr / Remote | Mar 2023 – Present)", "AI-assisted digital services, logos, posters, presentations, MS Word/Excel/PowerPoint preparation, and ethical academic formatting & learning guidance."],
+    ["ICT Instructor & Technical Tutor (Independent | Feb 2024 – Present)", "Independent tutoring in ICT (Grade 6–A/L), Mathematics (Grade 6–11), State University & Open University ICT, and Tamil-medium ICT for international learners — studying each student's full notes thoroughly and teaching in a style tailored to them. Teaching WhatsApp: 0762000458 | Emails: thaparithan2004r@gmail.com, thaparithan29@gmail.com."],
+    ["Freelance Web Developer, Document & Visual Content Creator (Independent / Fiverr | Mar 2023 – Present)", "Responsive websites, AI-assisted projects, logos, posters, presentations, MS Word/Excel/PowerPoint formatting, and ethical academic support. Freelance WhatsApp: 0759596420 | Email: zynor.tta29@gmail.com."],
     ["Amazon KDP — Independent Publishing (Author: zynor kids)", "Independent digital publishing exploration creating children's educational books, activity workbooks, interiors, and covers."],
   ];
   for (const [title, desc] of expLines) {
@@ -775,8 +773,13 @@ async function generateDubaiVisionImage() {
 }
 
 async function main() {
-  console.log("Generating profile image...");
-  await generateProfileImage();
+  const profilePath = path.join(ASSETS_DIR, "profile.jpg");
+  if (!fs.existsSync(profilePath)) {
+    console.log("Generating fallback profile image...");
+    await generateProfileImage();
+  } else {
+    console.log("Preserving existing real profile photo at public/assets/profile.jpg");
+  }
   console.log("Generating Dubai vision artwork...");
   await generateDubaiVisionImage();
   console.log("Generating project architectural visuals...");

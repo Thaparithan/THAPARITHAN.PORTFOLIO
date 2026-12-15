@@ -152,6 +152,43 @@ body {
   color: var(--text-heading);
 }
 
+/* Kinetic studio marquee */
+@keyframes zynor-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-zynor-marquee {
+  display: flex;
+  width: max-content;
+  animation: zynor-marquee 34s linear infinite;
+}
+
+.animate-zynor-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Signature editorial border sheen */
+.studio-card-rim {
+  position: relative;
+}
+.studio-card-rim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.36), rgba(124, 58, 237, 0.24), rgba(16, 185, 129, 0.24));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   html {

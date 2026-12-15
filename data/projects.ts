@@ -9,7 +9,248 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
   "Data & Analytics",
 ];
 
+export const TOP_THREE_SLUGS = ["z-exam", "z-scan-pdf-maker", "scholar-desk"] as const;
+
 export const MANUAL_PROJECTS: Project[] = [
+  {
+    slug: "z-exam",
+    title: "Z-EXAM",
+    tagline: {
+      en: "Examination Paper Management Portal",
+      ta: "தேர்வு வினாத்தாள் மேலாண்மை இணையத் தளம்",
+    },
+    description: {
+      en: "A structured web portal built under ZYNOR CREATION to organize, categorize, and simplify access to examination papers for students and educators.",
+      ta: "மாணவர்கள் மற்றும் ஆசிரியர்கள் தேர்வு வினாத்தாள்களை எளிதாக வகைப்படுத்தி அணுக ZYNOR CREATION கீழ் உருவாக்கப்பட்ட வலைத் தளம்.",
+    },
+    category: "Web Applications",
+    technologies: ["Web Development", "TypeScript / JS", "HTML5", "CSS3", "Portal Architecture"],
+    screenshot: "/projects/z-exam.png",
+    githubUrl: "https://github.com/Thaparithan/Z-EXAM",
+    repoName: "Z-EXAM",
+    featured: true,
+    isZSeries: true,
+    origin: "manual",
+    caseStudy: {
+      overview: {
+        en: "Z-EXAM is an examination paper management portal built to bring clean structure, quick filtering, and dependable organization to academic past-paper archives.",
+        ta: "Z-EXAM என்பது கல்வித் தேர்வு வினாத்தாள்களை முறையாக வகைப்படுத்தி எளிதாகத் தேட உதவும் வலைத் தளமாகும்.",
+      },
+      problem: {
+        en: "Students preparing for exams often waste significant time hunting for past papers scattered across messaging groups and disorganized folders.",
+        ta: "தேர்வுக்குத் தயாராகும் மாணவர்கள் சிதறிய கோப்புகளிலும் குழுக்களிலும் பழைய வினாத்தாள்களைத் தேடுவதில் நேரத்தை இழக்கிறார்கள்.",
+      },
+      objectives: [
+        {
+          en: "Centralize examination paper access in an intuitive, searchable web portal.",
+          ta: "வினாத்தாள்களை ஒருங்கிணைத்து எளிதாகத் தேடக்கூடிய வலைத் தளத்தை உருவாக்குதல்.",
+        },
+        {
+          en: "Provide clean categorization by subject, grade, or academic track.",
+          ta: "பாடம் மற்றும் நிலை அடிப்படையில் தெளிவான வகைப்படுத்தலை வழங்குதல்.",
+        },
+      ],
+      features: [
+        {
+          en: "Structured examination paper organization and browsing interface.",
+          ta: "கட்டமைக்கப்பட்ட வினாத்தாள் ஒழுங்கமைப்பு மற்றும் பார்வை இடைமுகம்.",
+        },
+        {
+          en: "Responsive layout tailored for both desktop study and mobile phone access.",
+          ta: "கணினி மற்றும் மொபைல் ஆகிய இரண்டிலும் எளிதாக அணுகும் வடிவமைப்பு.",
+        },
+      ],
+      techStack: [
+        { layer: "Frontend", items: ["Web Application", "HTML5", "CSS3", "JavaScript / TypeScript"] },
+        { layer: "Domain", items: ["Education Tech", "Document Organization"] },
+      ],
+      developmentProcess: [
+        {
+          phase: { en: "Information Architecture", ta: "தகவல் கட்டமைப்பு" },
+          summary: {
+            en: "Mapped student and tutor lookup patterns to reduce clicks to target papers.",
+            ta: "மாணவர்களும் ஆசிரியர்களும் வினாத்தாள்களை விரைவாகக் கண்டறியும் அமைப்பு உருவாக்கப்பட்டது.",
+          },
+        },
+      ],
+      challenges: [
+        {
+          en: "Designing a clean portal hierarchy that scales as more subjects and past-paper sets are added.",
+          ta: "அதிக பாடங்களும் வினாத்தாள்களும் சேரும்போது இடைமுகம் சிக்கலாகாமல் வடிவமைத்தல்.",
+        },
+      ],
+      solutions: [
+        {
+          en: "Structured modular categorization and clean visual hierarchy for fast scanning.",
+          ta: "தெளிவான வகைப்படுத்தல் மற்றும் எளிமையான காட்சி அடுக்கு முறையைப் பயன்படுத்தினேன்.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "z-scan-pdf-maker",
+    title: "Z Scan: PDF Maker",
+    tagline: {
+      en: "Offline Android Document Scanner & Multi-Page PDF Creator",
+      ta: "இணையமில்லா Android ஆவண ஸ்கேனர் & பல-பக்க PDF உருவாக்கி",
+    },
+    description: {
+      en: "An offline-first native Android application built with Kotlin, Jetpack Compose, and CameraX for scanning physical documents and assembling clean multi-page PDF files directly on device.",
+      ta: "Kotlin, Jetpack Compose மற்றும் CameraX கொண்டு உருவாக்கப்பட்ட இணையமில்லா Android ஆவண ஸ்கேனர் மற்றும் பல-பக்க PDF உருவாக்கச் செயலி.",
+    },
+    category: "Android Applications",
+    technologies: ["Kotlin", "Jetpack Compose", "CameraX", "Android", "PDF Generation"],
+    screenshot: "/projects/z-scan.png",
+    githubUrl: "https://github.com/Thaparithan/z-scan-pdf-maker",
+    repoName: "z-scan-pdf-maker",
+    featured: true,
+    isZSeries: true,
+    origin: "manual",
+    caseStudy: {
+      overview: {
+        en: "Z Scan: PDF Maker delivers a clean, privacy-respecting offline Android document scanning workflow powered by Kotlin, Jetpack Compose, and CameraX.",
+        ta: "Z Scan: PDF Maker என்பது Kotlin, Jetpack Compose மற்றும் CameraX மூலம் உருவாக்கப்பட்ட பாதுகாப்பான இணையமில்லா Android ஆவண ஸ்கேனிங் செயலியாகும்.",
+      },
+      problem: {
+        en: "Students and everyday mobile users often rely on ad-heavy or cloud-dependent scanner apps that watermark pages or require internet access just to compile multi-page PDF documents.",
+        ta: "மாணவர்களும் பயனர்களும் பல-பக்க PDF உருவாக்க இணையத்தையும் விளம்பரங்களையும் சார்ந்த செயலிகளைப் பயன்படுத்த வேண்டிய நிலை உள்ளது.",
+      },
+      objectives: [
+        {
+          en: "Enable reliable on-device document capture using Android CameraX.",
+          ta: "Android CameraX மூலம் நம்பகமான ஆவணப் படப்பிடிப்பை வழங்குதல்.",
+        },
+        {
+          en: "Provide a modern, responsive Jetpack Compose interface for organizing multi-page scans.",
+          ta: "பல-பக்க ஆவணங்களை ஒழுங்கமைக்க நவீன Jetpack Compose இடைமுகத்தை உருவாக்குதல்.",
+        },
+        {
+          en: "Compile multi-page PDF documents completely offline with zero external server requirement.",
+          ta: "இணைய இணைப்பின்றி முழுமையாகச் சாதனத்திலேயே பல-பக்க PDF உருவாக்குதல்.",
+        },
+      ],
+      features: [
+        {
+          en: "Native CameraX document capture pipeline optimized for Android hardware.",
+          ta: "Android சாதனங்களுக்கு ஏற்ற CameraX ஆவணப் படப்பிடிப்பு அமைப்பு.",
+        },
+        {
+          en: "Multi-page document staging and PDF assembly completely offline.",
+          ta: "இணையமின்றி பல-பக்க ஆவணங்களைத் தொகுத்து PDF உருவாக்கும் வசதி.",
+        },
+        {
+          en: "Clean Jetpack Compose declarative UI designed for fast single-hand usage.",
+          ta: "வேகமான பயன்பாட்டிற்கான நேர்த்தியான Jetpack Compose இடைமுகம்.",
+        },
+      ],
+      techStack: [
+        { layer: "Language", items: ["Kotlin"] },
+        { layer: "UI Framework", items: ["Jetpack Compose"] },
+        { layer: "Camera & Media", items: ["CameraX", "Android PDF APIs"] },
+      ],
+      developmentProcess: [
+        {
+          phase: { en: "CameraX Integration", ta: "CameraX ஒருங்கிணைப்பு" },
+          summary: {
+            en: "Configured lifecycle-aware camera previews and image capture for consistent Android compatibility.",
+            ta: "பல்வேறு Android சாதனங்களில் சீராக இயங்கும் CameraX படப்பிடிப்பு அமைக்கப்பட்டது.",
+          },
+        },
+        {
+          phase: { en: "Multi-Page Workflow & PDF Export", ta: "பல-பக்க பணிப்பாய்வு & PDF ஏற்றுமதி" },
+          summary: {
+            en: "Implemented page sequencing and local PDF generation directly on-device.",
+            ta: "பக்க வரிசைப்படுத்தல் மற்றும் உள்ளூர் PDF உருவாக்கம் செயல்படுத்தப்பட்டது.",
+          },
+        },
+      ],
+      challenges: [
+        {
+          en: "Handling camera lifecycle permissions and high-resolution bitmap memory safely on mobile hardware.",
+          ta: "மொபைல் சாதனங்களில் கேமரா அனுமதிகள் மற்றும் அதிகத் தெளிவு பட நினைவகத்தைப் பாதுகாப்பாகக் கையாளுதல்.",
+        },
+      ],
+      solutions: [
+        {
+          en: "Used Jetpack CameraX lifecycle bindings alongside careful bitmap scaling during PDF page rendering.",
+          ta: "CameraX சுழற்சி கட்டுப்பாடு மற்றும் உகந்த பட அளவு மாற்றத்தின் மூலம் நினைவகச் சிக்கல்களைத் தவிர்த்தேன்.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "scholar-desk",
+    title: "Scholar Desk",
+    tagline: {
+      en: "Collaborative Academic & Digital Services Platform (Co-Managed With a Friend)",
+      ta: "கல்வி & டிஜிட்டல் சேவைகள் தளம் (நண்பருடன் கூட்டு முயற்சி)",
+    },
+    description: {
+      en: "A dedicated web platform developed and currently managed together with a friend to organize university academic support, document formatting guidance, and digital services into a structured online experience.",
+      ta: "பல்கலைக்கழகக் கல்வி ஆதரவு, ஆவண வடிவமைப்பு வழிகாட்டல் மற்றும் டிஜிட்டல் சேவைகளை ஒழுங்கமைத்து வழங்க, நண்பருடன் இணைந்து உருவாக்கி நிர்வகிக்கும் வலைத் தளம்.",
+    },
+    category: "Web Applications",
+    technologies: ["Web Platform", "Responsive UI", "Service Workflows", "Vercel"],
+    screenshot: "/projects/scholar-desk.png",
+    liveUrl: "https://scholar-desk-alpha.vercel.app",
+    featured: true,
+    isCollaborative: true,
+    origin: "manual",
+    caseStudy: {
+      overview: {
+        en: "Scholar Desk is a collaborative digital services platform developed and co-managed with a friend — evolving independent academic guidance and digital services into a clean, organized web interface.",
+        ta: "Scholar Desk என்பது நண்பருடன் இணைந்து உருவாக்கப்பட்டு நிர்வகிக்கப்படும் கூட்டு முயற்சி தளமாகும் — சுயாதீன கல்வி வழிகாட்டல் மற்றும் டிஜிட்டல் சேவைகளை முறையான இணைய அனுபவமாக மாற்றுகிறது.",
+      },
+      problem: {
+        en: "Managing scattered student formatting inquiries, presentation guidance, and digital service requests solely through informal chats made organization and clarity harder as requests grew.",
+        ta: "சிதறிய செய்திகளின் மூலம் ஆவண வடிவமைப்பு, விளக்கக்காட்சி மற்றும் டிஜிட்டல் சேவைக் கோரிக்கைகளை நிர்வகிப்பது சிரமமாக இருந்தது.",
+      },
+      objectives: [
+        {
+          en: "Present university academic support and digital service categories clearly online.",
+          ta: "பல்கலைக்கழக கல்வி வழிகாட்டல் மற்றும் டிஜிட்டல் சேவைப் பிரிவுகளை இணையத்தில் தெளிவாகக் காட்சிப்படுத்துதல்.",
+        },
+        {
+          en: "Streamline how students and clients explore services and connect with the team.",
+          ta: "மாணவர்களும் வாடிக்கையாளர்களும் சேவைகளை எளிதாக அணுகும் பணிப்பாய்வை உருவாக்குதல்.",
+        },
+      ],
+      features: [
+        {
+          en: "Clean, responsive web storefront deployed on Vercel.",
+          ta: "Vercel தளத்தில் வெளியிடப்பட்ட நவீன பதிலளிக்கக்கூடிய வலை இடைமுகம்.",
+        },
+        {
+          en: "Structured presentation of academic guidance, formatting, and digital support workflows.",
+          ta: "கல்வி வழிகாட்டல், ஆவண வடிவமைப்பு மற்றும் டிஜிட்டல் சேவைகளின் தெளிவான தொகுப்பு.",
+        },
+      ],
+      techStack: [
+        { layer: "Platform", items: ["Responsive Web App", "Service Workflows", "Vercel Hosting"] },
+      ],
+      developmentProcess: [
+        {
+          phase: { en: "Collaborative Planning & Launch", ta: "கூட்டுத் திட்டமிடல் & வெளியீடு" },
+          summary: {
+            en: "Built and deployed together with a friend to organize our digital services transparently under one accessible URL.",
+            ta: "நண்பருடன் இணைந்து வடிவமைத்து ஒரே எளிய இணைய முகவரியின் கீழ் சேவைகளை ஒழுங்கமைத்தோம்.",
+          },
+        },
+      ],
+      challenges: [
+        {
+          en: "Communicating service scope clearly while upholding ethical academic support standards.",
+          ta: "கல்வி நெறிமுறைகளைப் பேணி சேவைகளின் எல்லையைத் தெளிவாக விளக்குதல்.",
+        },
+      ],
+      solutions: [
+        {
+          en: "Structured clear service categories focused on formatting, presentations, organization, and learning guidance.",
+          ta: "ஆவண வடிவமைப்பு, விளக்கக்காட்சி மற்றும் கற்றல் வழிகாட்டலை மையமாகக் கொண்டு பிரிவுகளை வடிவமைத்தோம்.",
+        },
+      ],
+    },
+  },
   {
     slug: "z-editz",
     title: "Z-editz",
@@ -38,8 +279,8 @@ export const MANUAL_PROJECTS: Project[] = [
     origin: "manual",
     caseStudy: {
       overview: {
-        en: "Z-editz is the flagship Z-Series creative engineering project under ZYNOR CREATION — exploring how modern browser and TypeScript tooling can deliver a responsive, offline-first non-linear video editor enhanced with Gemini AI assistance.",
-        ta: "Z-editz என்பது ZYNOR CREATION இன் கீழ் உருவாக்கப்பட்ட முதன்மை Z-Series திட்டமாகும் — நவீன TypeScript கட்டமைப்பு மற்றும் Gemini AI உதவியுடன் இணையமில்லா காணொளித் தொகுப்பை ஆராயும் மென்பொருள்.",
+        en: "Z-editz is a creative engineering project under ZYNOR CREATION — exploring how modern browser and TypeScript tooling can deliver a responsive, offline-first non-linear video editor enhanced with Gemini AI assistance.",
+        ta: "Z-editz என்பது ZYNOR CREATION இன் கீழ் உருவாக்கப்பட்ட படைப்புப் பொறியியல் திட்டமாகும் — நவீன TypeScript கட்டமைப்பு மற்றும் Gemini AI உதவியுடன் இணையமில்லா காணொளித் தொகுப்பை ஆராயும் மென்பொருள்.",
       },
       problem: {
         en: "Many modern AI-enhanced video editors rely heavily on continuous cloud uploads, high subscription paywalls, or heavy desktop installations that restrict rapid offline editing workflows.",
@@ -139,97 +380,6 @@ export const MANUAL_PROJECTS: Project[] = [
     },
   },
   {
-    slug: "z-scan-pdf-maker",
-    title: "Z Scan: PDF Maker",
-    tagline: {
-      en: "Offline Android Document Scanner & Multi-Page PDF Creator",
-      ta: "இணையமில்லா Android ஆவண ஸ்கேனர் & பல-பக்க PDF உருவாக்கி",
-    },
-    description: {
-      en: "An offline-first native Android application built with Kotlin, Jetpack Compose, and CameraX for scanning physical documents and assembling clean multi-page PDF files directly on device.",
-      ta: "Kotlin, Jetpack Compose மற்றும் CameraX கொண்டு உருவாக்கப்பட்ட இணையமில்லா Android ஆவண ஸ்கேனர் மற்றும் பல-பக்க PDF உருவாக்கச் செயலி.",
-    },
-    category: "Android Applications",
-    technologies: ["Kotlin", "Jetpack Compose", "CameraX", "Android", "PDF Generation"],
-    screenshot: "/projects/z-scan.png",
-    githubUrl: "https://github.com/Thaparithan/z-scan-pdf-maker",
-    repoName: "z-scan-pdf-maker",
-    featured: true,
-    isZSeries: true,
-    origin: "manual",
-    caseStudy: {
-      overview: {
-        en: "Z Scan: PDF Maker delivers a clean, privacy-respecting offline Android document scanning workflow powered by Kotlin, Jetpack Compose, and CameraX.",
-        ta: "Z Scan: PDF Maker என்பது Kotlin, Jetpack Compose மற்றும் CameraX மூலம் உருவாக்கப்பட்ட பாதுகாப்பான இணையமில்லா Android ஆவண ஸ்கேனிங் செயலியாகும்.",
-      },
-      problem: {
-        en: "Students and everyday mobile users often rely on ad-heavy or cloud-dependent scanner apps that watermark pages or require internet access just to compile multi-page PDF documents.",
-        ta: "மாணவர்களும் பயனர்களும் பல-பக்க PDF உருவாக்க இணையத்தையும் விளம்பரங்களையும் சார்ந்த செயலிகளைப் பயன்படுத்த வேண்டிய நிலை உள்ளது.",
-      },
-      objectives: [
-        {
-          en: "Enable reliable on-device document capture using Android CameraX.",
-          ta: "Android CameraX மூலம் நம்பகமான ஆவணப் படப்பிடிப்பை வழங்குதல்.",
-        },
-        {
-          en: "Provide a modern, responsive Jetpack Compose interface for organizing multi-page scans.",
-          ta: "பல-பக்க ஆவணங்களை ஒழுங்கமைக்க நவீன Jetpack Compose இடைமுகத்தை உருவாக்குதல்.",
-        },
-        {
-          en: "Compile multi-page PDF documents completely offline with zero external server requirement.",
-          ta: "இணைய இணைப்பின்றி முழுமையாகச் சாதனத்திலேயே பல-பக்க PDF உருவாக்குதல்.",
-        },
-      ],
-      features: [
-        {
-          en: "Native CameraX document capture pipeline optimized for Android hardware.",
-          ta: "Android சாதனங்களுக்கு ஏற்ற CameraX ஆவணப் படப்பிடிப்பு அமைப்பு.",
-        },
-        {
-          en: "Multi-page document staging and PDF assembly completely offline.",
-          ta: "இணையமின்றி பல-பக்க ஆவணங்களைத் தொகுத்து PDF உருவாக்கும் வசதி.",
-        },
-        {
-          en: "Clean Jetpack Compose declarative UI designed for fast single-hand usage.",
-          ta: "வேகமான பயன்பாட்டிற்கான நேர்த்தியான Jetpack Compose இடைமுகம்.",
-        },
-      ],
-      techStack: [
-        { layer: "Language", items: ["Kotlin"] },
-        { layer: "UI Framework", items: ["Jetpack Compose"] },
-        { layer: "Camera & Media", items: ["CameraX", "Android PDF APIs"] },
-      ],
-      developmentProcess: [
-        {
-          phase: { en: "CameraX Integration", ta: "CameraX ஒருங்கிணைப்பு" },
-          summary: {
-            en: "Configured lifecycle-aware camera previews and image capture for consistent Android compatibility.",
-            ta: "பல்வேறு Android சாதனங்களில் சீராக இயங்கும் CameraX படப்பிடிப்பு அமைக்கப்பட்டது.",
-          },
-        },
-        {
-          phase: { en: "Multi-Page Workflow & PDF Export", ta: "பல-பக்க பணிப்பாய்வு & PDF ஏற்றுமதி" },
-          summary: {
-            en: "Implemented page sequencing and local PDF generation directly on-device.",
-            ta: "பக்க வரிசைப்படுத்தல் மற்றும் உள்ளூர் PDF உருவாக்கம் செயல்படுத்தப்பட்டது.",
-          },
-        },
-      ],
-      challenges: [
-        {
-          en: "Handling camera lifecycle permissions and high-resolution bitmap memory safely on mobile hardware.",
-          ta: "மொபைல் சாதனங்களில் கேமரா அனுமதிகள் மற்றும் அதிகத் தெளிவு பட நினைவகத்தைப் பாதுகாப்பாகக் கையாளுதல்.",
-        },
-      ],
-      solutions: [
-        {
-          en: "Used Jetpack CameraX lifecycle bindings alongside careful bitmap scaling during PDF page rendering.",
-          ta: "CameraX சுழற்சி கட்டுப்பாடு மற்றும் உகந்த பட அளவு மாற்றத்தின் மூலம் நினைவகச் சிக்கல்களைத் தவிர்த்தேன்.",
-        },
-      ],
-    },
-  },
-  {
     slug: "zview-android",
     title: "ZView",
     tagline: {
@@ -245,7 +395,6 @@ export const MANUAL_PROJECTS: Project[] = [
     screenshot: "/projects/zview.png",
     githubUrl: "https://github.com/Thaparithan/ZView-android",
     repoName: "ZView-android",
-    featured: true,
     isZSeries: true,
     origin: "manual",
     caseStudy: {
@@ -312,81 +461,6 @@ export const MANUAL_PROJECTS: Project[] = [
     },
   },
   {
-    slug: "z-exam",
-    title: "Z-EXAM",
-    tagline: {
-      en: "Examination Paper Management Portal",
-      ta: "தேர்வு வினாத்தாள் மேலாண்மை இணையத் தளம்",
-    },
-    description: {
-      en: "A structured web portal designed to organize, categorize, and simplify access to examination papers for students and educators.",
-      ta: "மாணவர்கள் மற்றும் ஆசிரியர்கள் தேர்வு வினாத்தாள்களை எளிதாக வகைப்படுத்தி அணுக உருவாக்கப்பட்ட வலைத் தளம்.",
-    },
-    category: "Web Applications",
-    technologies: ["Web Development", "TypeScript / JS", "HTML5", "CSS3", "Portal Architecture"],
-    screenshot: "/projects/z-exam.png",
-    githubUrl: "https://github.com/Thaparithan/Z-EXAM",
-    repoName: "Z-EXAM",
-    featured: true,
-    isZSeries: true,
-    origin: "manual",
-    caseStudy: {
-      overview: {
-        en: "Z-EXAM is an examination paper management portal built to bring clean structure, quick filtering, and dependable organization to academic past-paper archives.",
-        ta: "Z-EXAM என்பது கல்வித் தேர்வு வினாத்தாள்களை முறையாக வகைப்படுத்தி எளிதாகத் தேட உதவும் வலைத் தளமாகும்.",
-      },
-      problem: {
-        en: "Students preparing for exams often waste significant time hunting for past papers scattered across messaging groups and disorganized folders.",
-        ta: "தேர்வுக்குத் தயாராகும் மாணவர்கள் சிதறிய கோப்புகளிலும் குழுக்களிலும் பழைய வினாத்தாள்களைத் தேடுவதில் நேரத்தை இழக்கிறார்கள்.",
-      },
-      objectives: [
-        {
-          en: "Centralize examination paper access in an intuitive, searchable web portal.",
-          ta: "வினாத்தாள்களை ஒருங்கிணைத்து எளிதாகத் தேடக்கூடிய வலைத் தளத்தை உருவாக்குதல்.",
-        },
-        {
-          en: "Provide clean categorization by subject, grade, or academic track.",
-          ta: "பாடம் மற்றும் நிலை அடிப்படையில் தெளிவான வகைப்படுத்தலை வழங்குதல்.",
-        },
-      ],
-      features: [
-        {
-          en: "Structured examination paper organization and browsing interface.",
-          ta: "கட்டமைக்கப்பட்ட வினாத்தாள் ஒழுங்கமைப்பு மற்றும் பார்வை இடைமுகம்.",
-        },
-        {
-          en: "Responsive layout tailored for both desktop study and mobile phone access.",
-          ta: "கணினி மற்றும் மொபைல் ஆகிய இரண்டிலும் எளிதாக அணுகும் வடிவமைப்பு.",
-        },
-      ],
-      techStack: [
-        { layer: "Frontend", items: ["Web Application", "HTML5", "CSS3", "JavaScript / TypeScript"] },
-        { layer: "Domain", items: ["Education Tech", "Document Organization"] },
-      ],
-      developmentProcess: [
-        {
-          phase: { en: "Information Architecture", ta: "தகவல் கட்டமைப்பு" },
-          summary: {
-            en: "Mapped student and tutor lookup patterns to reduce clicks to target papers.",
-            ta: "மாணவர்களும் ஆசிரியர்களும் வினாத்தாள்களை விரைவாகக் கண்டறியும் அமைப்பு உருவாக்கப்பட்டது.",
-          },
-        },
-      ],
-      challenges: [
-        {
-          en: "Designing a clean portal hierarchy that scales as more subjects and past-paper sets are added.",
-          ta: "அதிக பாடங்களும் வினாத்தாள்களும் சேரும்போது இடைமுகம் சிக்கலாகாமல் வடிவமைத்தல்.",
-        },
-      ],
-      solutions: [
-        {
-          en: "Structured modular categorization and clean visual hierarchy for fast scanning.",
-          ta: "தெளிவான வகைப்படுத்தல் மற்றும் எளிமையான காட்சி அடுக்கு முறையைப் பயன்படுத்தினேன்.",
-        },
-      ],
-    },
-  },
-  {
     slug: "zynor-humanize",
     title: "ZYNOR-humanize",
     tagline: {
@@ -404,54 +478,6 @@ export const MANUAL_PROJECTS: Project[] = [
     repoName: "ZYNOR-humanize",
     isZSeries: true,
     origin: "manual",
-    caseStudy: {
-      overview: {
-        en: "ZYNOR-humanize is a lightweight JavaScript web application demonstrating responsive UI controls and browser-side text utility workflows.",
-        ta: "ZYNOR-humanize என்பது இலகுவான JavaScript வலை செயலியாகும்.",
-      },
-      problem: {
-        en: "Users frequently need fast, distraction-free web utilities for refining text clarity without navigating cluttered ad-laden tools.",
-        ta: "விளம்பரங்கள் நிறைந்த தளங்கள் இன்றி விரைவான உரை மேம்பாட்டு வலைக் கருவி தேவைப்படுகிறது.",
-      },
-      objectives: [
-        {
-          en: "Build a clean, accessible JavaScript web interface with immediate feedback.",
-          ta: "வேகமான பதிலளிப்புடன் கூடிய தெளிவான JavaScript இடைமுகத்தை உருவாக்குதல்.",
-        },
-      ],
-      features: [
-        {
-          en: "Streamlined browser-based JavaScript text workflow.",
-          ta: "உலாவியிலேயே இயங்கும் விரைவான JavaScript உரைப் பணிப்பாய்வு.",
-        },
-        {
-          en: "Responsive single-screen layout designed for rapid editing.",
-          ta: "விரைவான பயன்பாட்டிற்கான பதிலளிக்கக்கூடிய திரை வடிவமைப்பு.",
-        },
-      ],
-      techStack: [{ layer: "Web Stack", items: ["JavaScript", "HTML5", "CSS3"] }],
-      developmentProcess: [
-        {
-          phase: { en: "Iterative Prototyping", ta: "படிப்படியான உருவாக்கம்" },
-          summary: {
-            en: "Focused on clean DOM state updates and minimal UI latency.",
-            ta: "வேகமான இடைமுகச் செயல்பாட்டிற்கு முக்கியத்துவம் அளிக்கப்பட்டது.",
-          },
-        },
-      ],
-      challenges: [
-        {
-          en: "Maintaining predictable text formatting across varied user inputs.",
-          ta: "பல்வேறு உரை உள்ளீடுகளில் சீரான வெளியீட்டைப் பராமரித்தல்.",
-        },
-      ],
-      solutions: [
-        {
-          en: "Implemented defensive input handling and clean modular JavaScript functions.",
-          ta: "தெளிவான JavaScript செயல்பாடுகள் மூலம் உள்ளீடுகளைப் பாதுகாப்பாகக் கையாண்டேன்.",
-        },
-      ],
-    },
   },
   {
     slug: "z-cliping",
@@ -470,69 +496,6 @@ export const MANUAL_PROJECTS: Project[] = [
     githubUrl: "https://github.com/Thaparithan/Z-CLIPING",
     repoName: "Z-CLIPING",
     isZSeries: true,
-    origin: "manual",
-    caseStudy: {
-      overview: {
-        en: "Z-CLIPING is a Python utility tool crafted under ZYNOR CREATION to simplify repetitive clipping workflows through reliable Python scripting.",
-        ta: "Z-CLIPING என்பது ZYNOR CREATION இன் கீழ் உருவாக்கப்பட்ட Python பயன்பாட்டுக் கருவியாகும்.",
-      },
-      problem: {
-        en: "Manual repetitive clipping workflows consume unnecessary time when straightforward scripted automation can handle them consistently.",
-        ta: "கைமுறையாகச் செய்யும் தொடர்ச்சியான பணிகள் நேரத்தை வீணாக்குகின்றன.",
-      },
-      objectives: [
-        {
-          en: "Create a dependable Python utility focused on simplicity and repeatability.",
-          ta: "எளிமையும் நம்பகத்தன்மையும் கொண்ட Python கருவியை உருவாக்குதல்.",
-        },
-      ],
-      features: [
-        {
-          en: "Modular Python utility architecture published openly on GitHub.",
-          ta: "GitHub-இல் வெளியிடப்பட்ட கட்டமைக்கப்பட்ட Python கருவி.",
-        },
-      ],
-      techStack: [{ layer: "Core", items: ["Python"] }],
-      developmentProcess: [
-        {
-          phase: { en: "Scripting & Testing", ta: "நிரலாக்கம் & சோதனை" },
-          summary: {
-            en: "Built and refined Python modules for practical local execution.",
-            ta: "நடைமுறைப் பயன்பாட்டிற்கான Python தொகுதிகள் உருவாக்கப்பட்டு சோதிக்கப்பட்டன.",
-          },
-        },
-      ],
-      challenges: [
-        {
-          en: "Ensuring clean error handling across diverse local file paths and inputs.",
-          ta: "பல்வேறு கோப்புப் பாதைகளில் பிழைகளைத் தெளிவாகக் கையாளுதல்.",
-        },
-      ],
-      solutions: [
-        {
-          en: "Structured defensive Python validation and clear console diagnostics.",
-          ta: "தெளிவான உள்ளீட்டுச் சரிபார்ப்பு மற்றும் பிழைச் செய்திகளைச் சேர்த்தேன்.",
-        },
-      ],
-    },
-  },
-  {
-    slug: "scholar-desk",
-    title: "Scholar Desk",
-    tagline: {
-      en: "Collaborative Academic & Digital Services Platform (Co-Managed With a Friend)",
-      ta: "கல்வி & டிஜிட்டல் சேவைகள் தளம் (நண்பருடன் கூட்டு முயற்சி)",
-    },
-    description: {
-      en: "A web platform developed and currently managed together with a friend to organize university academic support, formatting guidance, and digital services into a structured online experience.",
-      ta: "பல்கலைக்கழகக் கல்வி ஆதரவு மற்றும் டிஜிட்டல் சேவைகளை ஒழுங்கமைத்து வழங்க, நண்பருடன் இணைந்து உருவாக்கி நிர்வகிக்கும் வலைத் தளம்.",
-    },
-    category: "Web Applications",
-    technologies: ["Web Platform", "Responsive UI", "Service Workflows", "Vercel"],
-    screenshot: "/projects/scholar-desk.png",
-    liveUrl: "https://scholar-desk-alpha.vercel.app",
-    featured: true,
-    isCollaborative: true,
     origin: "manual",
   },
   {

@@ -64,8 +64,8 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
         ta: "உள்நாட்டு மற்றும் வெளிநாட்டுத் தமிழ் மாணவர்களுக்கான தனிப்பயன் கல்வி வழிகாட்டல்.",
       },
       {
-        en: "Simplifying complex technical and academic concepts through clear step-by-step explanations.",
-        ta: "சிக்கலான தொழில்நுட்பக் கருத்துகளை எளிமையான படிப்படியான விளக்கங்களாக மாற்றி கற்பித்தல்.",
+        en: "Reading through each student's complete notes and explaining difficult topics clearly in a way tailored to them.",
+        ta: "மாணவர்களின் முழு குறிப்புகளையும் படித்து, அவர்களுக்குப் புரியும் எளிமையான முறையில் கடினமான தலைப்புகளை விளக்குதல்.",
       },
     ],
   },
@@ -107,16 +107,16 @@ export const TEACHING_SECTION = {
     ta: "கற்பித்தல், கல்வி & அறிவுப் பகிர்வு",
   },
   roleTitle: {
-    en: "Independent ICT & Mathematics Tutor · University-Level Subject Tutor · Multidisciplinary Educator",
-    ta: "சுயாதீன ICT & கணித ஆசிரியர் · பல்கலைக்கழகப் பாட ஆசிரியர் · பல்துறை கல்வியாளர்",
+    en: "Independent ICT & Mathematics Tutor · University-Level Subject Tutor · Student-Focused Educator",
+    ta: "சுயாதீன ICT & கணித ஆசிரியர் · பல்கலைக்கழகப் பாட ஆசிரியர் · மாணவர் மையக் கல்வியாளர்",
   },
   intro: {
-    en: "My independent tutoring spans school students, university undergraduates, and international Tamil-speaking learners — centered on clarity, structured problem-solving, and research-backed preparation.",
-    ta: "எனது சுயாதீன கற்பித்தல் பாடசாலை மாணவர்கள், பல்கலைக்கழக மாணவர்கள் மற்றும் வெளிநாட்டுத் தமிழ் மாணவர்களை உள்ளடக்கியது — தெளிவான விளக்கம், கட்டமைக்கப்பட்ட சிக்கல் தீர்வு மற்றும் ஆராய்ச்சி அடிப்படையிலான தயாரிப்பில் கவனம் செலுத்துகிறது.",
+    en: "My independent tutoring spans school students, university undergraduates, and international Tamil-speaking learners. Whenever a student brings a doubt or a specific subject they want to learn, I study their full notes thoroughly first and explain every concept clearly in a way that matches how they learn.",
+    ta: "எனது சுயாதீன கற்பித்தல் பாடசாலை மாணவர்கள், பல்கலைக்கழக மாணவர்கள் மற்றும் வெளிநாட்டுத் தமிழ் மாணவர்களை உள்ளடக்கியது. எந்தவொரு பாடத்திலும் சந்தேகம் அல்லது கற்பிக்க வேண்டிய தலைப்பு இருந்தால், மாணவர்களின் முழு குறிப்புகளையும் (Notes) முதலில் முழுமையாகப் படித்து, அவர்களுக்குப் பொருத்தமான எளிமையான முறையில் சொல்லிக் கொடுக்கிறேன்.",
   },
   philosophyQuote: {
-    en: "I don't limit myself to what I already know. If a student wants to understand something, I am willing to learn, research and prepare so I can explain it in a way they can understand.",
-    ta: "நான் ஏற்கனவே அறிந்தவற்றோடு என்னைக் கட்டுப்படுத்திக் கொள்வதில்லை. ஒரு மாணவர் எதையாவது புரிந்து கொள்ள விரும்பினால், அதை ஆராய்ந்து கற்று, அவர்களுக்குப் புரியும் எளிமையான முறையில் விளக்க நான் எப்போதும் தயாராக இருக்கிறேன்.",
+    en: "When a student comes to me with a doubt or asks me to teach any special subject, I take their full notes, study everything thoroughly myself, and explain it back in a clear, simple way tailored specifically to how they understand best.",
+    ta: "என்னிடம் ஒரு மாணவர் எந்தவொரு பாடத்திலும் சந்தேகம் கேட்டாலோ அல்லது கற்பிக்கச் சொன்னாலோ, அவர்களுடைய குறிப்புகளை (Notes) முழுமையாகப் படித்துப் புரிந்துகொண்டு, அவர்களுக்கு ஏற்ற எளிமையான முறையில் தெளிவாகச் சொல்லிக் கொடுப்பேன்.",
   },
   cards: [
     {
@@ -180,8 +180,8 @@ export const TEACHING_SECTION = {
               ta: "பருவ அடிப்படையிலான ICT பாடங்களுக்கான கற்பித்தல் மற்றும் கல்வி வழிகாட்டல்.",
             },
             {
-              en: "Clear breakdowns of subject concepts, technical topics, and relevant coursework.",
-              ta: "தொழில்நுட்பத் தலைப்புகள் மற்றும் பாடநெறி தொடர்பான தெளிவான விளக்கங்கள்.",
+              en: "Clear breakdowns of subject concepts, lecture notes, and relevant coursework.",
+              ta: "விரிவுரைக் குறிப்புகள், தொழில்நுட்பத் தலைப்புகள் மற்றும் பாடநெறி குறித்த தெளிவான விளக்கங்கள்.",
             },
           ],
         },
@@ -227,8 +227,8 @@ export const TEACHING_SECTION = {
               ta: "சிக்கலான தொழில்நுட்பக் கருத்துகளைத் தமிழில் எளிமையாக விளக்குதல்.",
             },
             {
-              en: "Adapt instruction across diverse international curricula and learning backgrounds.",
-              ta: "பல்வேறு சர்வதேசக் கல்விப் பின்னணிகளுக்கு ஏற்ப தனிப்பயன் ஆதரவு வழங்குதல்.",
+              en: "Adapt lessons directly to each student's school or university syllabus notes.",
+              ta: "ஒவ்வொரு மாணவரின் பாடத்திட்ட குறிப்புகளுக்கு ஏற்ப தனிப்பயன் முறையில் கற்பித்தல்.",
             },
           ],
         },
@@ -236,78 +236,78 @@ export const TEACHING_SECTION = {
     },
     {
       id: "multidisciplinary-learning",
-      badge: { en: "Research-Based", ta: "ஆராய்ச்சி அடிப்படை" },
+      badge: { en: "Notes-First Teaching", ta: "குறிப்புகள் வழி கற்பித்தல்" },
       title: {
-        en: "Multidisciplinary Teaching & Research-Based Learning",
-        ta: "பல்துறை கற்பித்தல் & ஆராய்ச்சி அடிப்படையிலான கற்றல்",
+        en: "Custom Subject Support — Studying Your Notes First",
+        ta: "சிறப்புப் பாட ஆதரவு — உங்கள் குறிப்புகளை முழுமையாகப் படித்து கற்பித்தல்",
       },
       accent: "cyan" as const,
       subjects: [
         {
           name: {
-            en: "Beyond ICT & Mathematics",
-            ta: "ICT & கணிதத்திற்கு அப்பால்",
+            en: "Any Doubt or Special Subject (Beyond ICT & Maths)",
+            ta: "ICT & கணிதத்திற்கு அப்பால் சிறப்புப் பாடங்கள்",
           },
           points: [
             {
-              en: "Supported learners across Science, Business Management, and additional academic topics.",
-              ta: "அறிவியல், வணிக மேலாண்மை மற்றும் பிற கல்வித் தலைப்புகளிலும் மாணவர்களுக்கு வழிகாட்டியுள்ளேன்.",
+              en: "Supported students in Science, Business Management, and other specific subjects when requested.",
+              ta: "மாணவர்கள் கேட்டபோது அறிவியல், வணிக மேலாண்மை மற்றும் பிற சிறப்புப் பாடங்களிலும் உதவியுள்ளேன்.",
             },
             {
-              en: "When a student brings a challenging topic, I independently study textbooks and references before teaching it clearly.",
-              ta: "மாணவர் கடினமான தலைப்பைக் கொண்டு வரும்போது, பாடநூல்கள் மற்றும் நம்பகமான வளங்களை ஆராய்ந்து எளிமையாகக் கற்பிக்கிறேன்.",
+              en: "If you share your complete class notes, slides, or doubt areas, I read and master them fully before teaching you in a simple, personalized style.",
+              ta: "உங்கள் முழு பாடக் குறிப்புகள், ஸ்லைடுகள் அல்லது சந்தேகப் பகுதிகளைப் பகிர்ந்தால், அவற்றை முழுமையாகப் படித்து உங்களுக்குப் புரியும் விதத்தில் எளிமையாகக் கற்பிப்பேன்.",
             },
           ],
         },
       ],
     },
   ],
-  researchProcess: [
+  notesProcess: [
     {
       step: "01",
-      title: { en: "Diagnose Difficulty", ta: "கற்றல் சிரமத்தை அறிதல்" },
+      title: { en: "Understand the Doubt", ta: "சந்தேகத்தைக் கேட்டறிதல்" },
       text: {
-        en: "Understand the student's specific learning difficulty and current foundation.",
-        ta: "மாணவரின் கற்றல் சிரமத்தையும் தற்போதைய புரிதலையும் அறிந்துகொள்ளுதல்.",
+        en: "Listen carefully to the exact topic, question, or concept the student finds difficult.",
+        ta: "மாணவருக்குப் புரியாத குறிப்பிட்ட பாடம் அல்லது சந்தேகத்தைத் தெளிவாகக் கேட்டறிதல்.",
       },
     },
     {
       step: "02",
-      title: { en: "Map Materials", ta: "பாட வளங்களைத் தொகுத்தல்" },
+      title: { en: "Collect Full Notes", ta: "முழு குறிப்புகளைப் பெறுதல்" },
       text: {
-        en: "Identify the exact subject scope, syllabus objectives, and study materials.",
-        ta: "பாடப்பரப்பு, தலைப்பு மற்றும் தொடர்புடைய பாட வளங்களை அடையாளம் காணுதல்.",
+        en: "Gather the student's actual class notes, lecture slides, syllabus, and exercise sheets.",
+        ta: "மாணவரின் பாடக் குறிப்புகள், விரிவுரை ஸ்லைடுகள் மற்றும் பயிற்சித் தாள்களைப் பெறுதல்.",
       },
     },
     {
       step: "03",
-      title: { en: "Deep Research", ta: "ஆழமான ஆராய்ச்சி" },
+      title: { en: "Study Everything Thoroughly", ta: "முழுமையாகப் படித்தல்" },
       text: {
-        en: "Research the topic thoroughly via textbooks, references, and reliable learning resources.",
-        ta: "பாடநூல்கள், குறிப்பு நூல்கள் மற்றும் நம்பகமான வளங்களின் மூலம் ஆழமாக ஆராய்தல்.",
+        en: "Read through their entire notes completely so my explanation stays aligned with what they are tested on.",
+        ta: "மாணவரின் முழு குறிப்புகளையும் கவனமாகப் படித்து, பாடத்திட்டத்தோடு ஒத்திருக்கும் தெளிவைப் பெறுதல்.",
       },
     },
     {
       step: "04",
-      title: { en: "Build Mastery", ta: "சுய புரிதலை உருவாக்குதல்" },
+      title: { en: "Simplify & Structure", ta: "எளிமைப்படுத்தல்" },
       text: {
-        en: "Develop my own structured conceptual mastery before the session.",
-        ta: "கற்பிப்பதற்கு முன் தலைப்பில் முழுமையான தெளிவான புரிதலை வளர்த்தல்.",
+        en: "Break heavy technical or academic paragraphs into clean step-by-step examples.",
+        ta: "கடினமான கருத்துகளை எளிமையான படிப்படியான உதாரணங்களாகப் பிரித்தல்.",
       },
     },
     {
       step: "05",
-      title: { en: "Structured Delivery", ta: "எளிமையான விளக்கம்" },
+      title: { en: "Teach Your Way", ta: "மாணவருக்கு ஏற்ற கற்பித்தல்" },
       text: {
-        en: "Explain the topic in a simple, structured, and genuinely understandable way.",
-        ta: "எளிமையான, கட்டமைக்கப்பட்ட மற்றும் தெளிவாகப் புரியும் வகையில் கற்பித்தல்.",
+        en: "Explain at the student's pace in English or Tamil until every single doubt feels crystal clear.",
+        ta: "ஒவ்வொரு சந்தேகமும் முழுமையாகத் தெளியும் வரை மாணவரின் வேகத்திற்கு ஏற்ப ஆங்கிலம் அல்லது தமிழில் கற்பித்தல்.",
       },
     },
   ],
   strengths: [
-    { en: "Independent Learning", ta: "சுயாதீன கற்றல்" },
-    { en: "Research-Based Preparation", ta: "ஆராய்ச்சி அடிப்படையிலான தயாரிப்பு" },
-    { en: "Knowledge Sharing", ta: "அறிவுப் பகிர்வு" },
+    { en: "Full Notes Study & Preparation", ta: "முழு குறிப்புகளையும் படித்துத் தயாரித்தல்" },
+    { en: "Student-Tailored Explanations", ta: "மாணவருக்கு ஏற்ற விளக்கம்" },
+    { en: "Clear Doubt Resolution", ta: "தெளிவான சந்தேகத் தீர்வு" },
     { en: "Subject Simplification", ta: "பாட எளிமைப்படுத்தல்" },
     { en: "Tamil-Medium Teaching", ta: "தமிழ் மொழி கற்பித்தல்" },
     { en: "Technical Education", ta: "தொழில்நுட்பக் கல்வி" },
@@ -316,8 +316,8 @@ export const TEACHING_SECTION = {
     { en: "Adaptability Across Subjects", ta: "பல்வேறு பாடங்களுக்கான தகவமைப்பு" },
   ] satisfies LocalizedText[],
   disclaimer: {
-    en: "All teaching activities are conducted as independent tutoring and educational support — not institutional employment.",
-    ta: "அனைத்து கற்பித்தல் நடவடிக்கைகளும் சுயாதீன ஆசிரியர் சேவை மற்றும் கல்வி ஆதரவாக வழங்கப்படுகின்றன.",
+    en: "All teaching activities are conducted as independent tutoring and personalized educational support — not institutional employment.",
+    ta: "அனைத்து கற்பித்தல் நடவடிக்கைகளும் சுயாதீன ஆசிரியர் சேவை மற்றும் தனிப்பயன் கல்வி ஆதரவாக வழங்கப்படுகின்றன.",
   },
 };
 

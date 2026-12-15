@@ -1,6 +1,6 @@
 # Thangavel Thaparithan — Interactive 3D Developer Portfolio
 
-Premium, production-ready interactive 3D developer portfolio for **Thangavel Thaparithan (T. Thaparithan · Zynor · Z-Series Builder)** representing **ZYNOR CREATION** (current independent development identity) and the long-term journey towards **ZYNOR TECH**.
+Premium, production-ready interactive 3D developer portfolio for **Thangavel Thaparithan (T. Thaparithan · Zynor)** representing **ZYNOR CREATION** (current independent development identity) and the long-term global vision of **ZYNOR TECH** (*Beyond Technology. Towards Tomorrow.*).
 
 ---
 
@@ -11,15 +11,15 @@ Premium, production-ready interactive 3D developer portfolio for **Thangavel Tha
 - **Full Bilingual Support (`EN | தமிழ்`)** — Instant English and Tamil switching across all sections, navigation, forms, and UI with persistent preference and crisp `Noto Sans Tamil` Unicode rendering.
 - **Automatic + Manual GitHub Project Integration** — Fetches live public repositories from `github.com/Thaparithan` with 30-minute caching and graceful offline fallback, while strictly prioritizing manually curated descriptions, screenshots, categories, featured status, and full case study pages (`/projects/[slug]`).
 - **Comprehensive Portfolio Narrative**:
-  - Hero + Verified Trust Bar (`16/16 HND Modules Completed`, `Z-Series Software Projects`, `GitHub Development`, `ICT Tutor Experience`)
+  - Hero + Real Portrait + ZYNOR Logo + Kinetic Marquee + Verified Trust Bar (`HND Completed`, `ZYNOR Software Projects`, `GitHub Development`, `ICT & Maths Tutor`)
   - About Bento Grid + ZYNOR CREATION vs ZYNOR TECH Brand Architecture
-  - Z-Series Project Showcase & Case Studies (`Z-editz`, `Z Scan: PDF Maker`, `ZView`, `Z-EXAM`, `ZYNOR-humanize`, `Z-CLIPING`, `Scholar Desk`, `Thurai Hardware`, Academic Systems)
+  - Top 3 Featured Showcase (`Z-EXAM`, `Z Scan: PDF Maker`, `Scholar Desk`) + `Z-editz`, `ZView`, `ZYNOR-humanize`, `Z-CLIPING`, `Thurai Hardware`, Academic Systems & Live GitHub Sync
   - 5-Domain Technical Skills (recognizable icons, zero invented percentages)
   - Experience Timeline + **Amazon KDP Independent Publishing (`zynor kids`)**
-  - **Teaching, Education & Knowledge Sharing** (School ICT/Maths, State & Open University ICT, International Tamil Students, 5-Step Research-Based Multidisciplinary Teaching)
-  - **Independent Freelancing & Digital Services** (AI-Assisted Services, Ethical Academic Support, Collaborative **Scholar Desk** Platform)
-  - **Education & Achievements (`LEARN. RESEARCH. INNOVATE.`)**
-  - **Beyond Development — Building Towards ZYNOR TECH** + **MY DREAM. MY JOURNEY. MY LEGACY.** (Dubai-inspired vision & interactive roadmap)
+  - **Teaching, Education & Knowledge Sharing** (School ICT/Maths, State & Open University ICT, International Tamil Students, Student-Notes-First Teaching + dedicated Teaching WhatsApp `0762000458` & emails `thaparithan2004r@gmail.com` / `thaparithan29@gmail.com`)
+  - **Independent Freelancing & Digital Services** (AI-Assisted Services, Ethical Academic Support, Collaborative **Scholar Desk** Platform + dedicated Freelance WhatsApp `0759596420` & email `zynor.tta29@gmail.com`)
+  - **Education & Achievements (`LEARN. BUILD. INNOVATE.`)** — HND Completed (Waiting for Final Results) → Data Science Top-Up → Master's in Dubai → PhD → ZYNOR TECH
+  - **Beyond Development — Building Towards ZYNOR TECH** + **MY DREAM. MY JOURNEY. MY LEGACY.** (ZYNOR Acronym, Vision, Mission, Tagline, Core Focus & Dubai Skyline)
 - **Two Separate Inquiry Systems**:
   - Teaching & Tutoring Booking Inquiry (`/#booking` & `/booking/teaching` → `POST /api/inquiries/teaching`)
   - Freelance & Digital Service Request (`/#booking` & `/booking/freelance` → `POST /api/inquiries/freelance`)

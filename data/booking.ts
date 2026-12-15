@@ -44,10 +44,10 @@ export const TEACHING_BOOKING_OPTIONS: TeachingBookingOption[] = [
   {
     id: "other-subject",
     label: {
-      en: "Other Subject Request (Research-Prepared)",
-      ta: "பிற பாட கோரிக்கை (ஆராய்ச்சி அடிப்படையில்)",
+      en: "Special Subject / Doubt From Your Notes",
+      ta: "சிறப்புப் பாடம் / உங்கள் குறிப்புகளில் உள்ள சந்தேகம்",
     },
-    level: { en: "Multidisciplinary", ta: "பல்துறை கற்பித்தல்" },
+    level: { en: "Notes-Tailored Support", ta: "குறிப்புகள் வழி தனிப்பயன் ஆதரவு" },
   },
 ];
 

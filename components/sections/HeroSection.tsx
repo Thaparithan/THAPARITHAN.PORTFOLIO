@@ -1,12 +1,26 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Download, Mail, Sparkles, ChevronDown } from "lucide-react";
+import { ArrowRight, Download, Mail, Sparkles, ChevronDown, Compass } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { useLocale } from "@/hooks/useLocale";
 import { HeroCoreWrapper } from "@/components/3d/HeroCoreWrapper";
+import { ZynorLogo } from "@/components/ui/ZynorLogo";
+
+const MARQUEE_ITEMS = [
+  "Z · ZENITH",
+  "Y · YIELDING",
+  "N · NEXT-GEN",
+  "O · OPTIMIZATION",
+  "R · REVOLUTION",
+  "Z-EXAM",
+  "Z SCAN: PDF MAKER",
+  "SCHOLAR DESK",
+  "ZYNOR TECH — ENGINEERING THE FUTURE",
+];
 
 export function HeroSection() {
   const { ui, tr } = useLocale();
@@ -22,39 +36,72 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden pt-24 pb-16 sm:pt-28 lg:pt-32"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden pt-24 pb-12 sm:pt-28 lg:pt-32"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Studio Editorial Coordinate Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4"
+        >
+          <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 backdrop-blur-md">
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+            </span>
+            <span className="truncate font-mono text-[11px] font-medium tracking-wide text-emerald-700 dark:text-emerald-300">
+              {ui.hero.openStatus} · {PROFILE.personalIdentity}
+            </span>
+          </div>
+
+          <div className="hidden items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-[var(--text-muted)] md:flex">
+            <Compass className="h-3.5 w-3.5 text-[#00E5FF]" />
+            <span>07°43&apos;N 81°42&apos;E · BATTICALOA → DUBAI</span>
+          </div>
+        </motion.div>
+
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* Left Content Column */}
+          {/* Left Editorial Identity Column */}
           <div className="z-10 lg:col-span-7">
-            {/* Availability Badge */}
+            {/* Personal Portrait + Zynor Identity Chip */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 backdrop-blur-md"
+              transition={{ duration: 0.5, delay: 0.05 }}
+              className="mb-5 inline-flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 pr-4 backdrop-blur-xl"
             >
-              <span className="relative flex h-2.5 w-2.5 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-              </span>
-              <span className="truncate font-mono text-[11px] font-medium tracking-wide text-emerald-700 dark:text-emerald-300">
-                {ui.hero.openStatus} · {PROFILE.personalIdentity}
-              </span>
+              <div className="relative h-12 w-12 overflow-hidden rounded-xl border border-cyan-400/40">
+                <Image
+                  src={PROFILE.profileImage}
+                  alt={PROFILE.fullName}
+                  fill
+                  sizes="48px"
+                  className="object-cover object-top"
+                  priority
+                />
+              </div>
+              <div>
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#0095B3] dark:text-[#00E5FF]">
+                  {PROFILE.personalIdentity} · {PROFILE.signature}
+                </p>
+                <p className="text-xs text-[var(--text-muted)]">
+                  {tr(PROFILE.educationStatusBadge)}
+                </p>
+              </div>
             </motion.div>
 
             {/* Name & Tagline */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.08 }}
-              className="mt-6"
+              transition={{ duration: 0.6, delay: 0.1 }}
             >
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-[#0095B3] dark:text-[#00E5FF]">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#0095B3] dark:text-[#00E5FF]">
                 {tr(PROFILE.headline)}
               </p>
-              <h1 className="text-gradient-hero mt-3 font-syne text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]">
+              <h1 className="text-gradient-hero mt-3 font-syne text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[4rem] lg:leading-[1.03]">
                 THANGAVEL
                 <br />
                 THAPARITHAN
@@ -150,14 +197,17 @@ export function HeroSection() {
             className="relative lg:col-span-5"
           >
             <HeroCoreWrapper />
-            <div className="pointer-events-none mt-1 flex items-center justify-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00E5FF]" />
-              <span>{ui.hero.interactiveHint}</span>
+            {/* Floating ZYNOR Signature Badge */}
+            <div className="glass-panel mx-auto mt-2 flex w-fit items-center gap-2.5 rounded-full px-4 py-1.5">
+              <ZynorLogo variant="mark" className="h-4 w-4" />
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--text-muted)]">
+                {ui.hero.interactiveHint}
+              </span>
             </div>
           </motion.div>
         </div>
 
-        {/* Verified Professional Trust Bar (Zero fabricated statistics) */}
+        {/* Verified Professional Trust Bar */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -167,7 +217,7 @@ export function HeroSection() {
           {PROFILE.trustBar.map((item) => (
             <div
               key={item.code}
-              className="glass-panel rounded-2xl px-5 py-4 transition hover:border-cyan-400/35"
+              className="glass-panel studio-card-rim rounded-2xl px-5 py-4 transition hover:-translate-y-0.5"
             >
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#0095B3] dark:text-[#00E5FF]">
                 {item.code}
@@ -179,17 +229,35 @@ export function HeroSection() {
             </div>
           ))}
         </motion.div>
+      </div>
 
-        {/* Scroll Indicator */}
-        <div className="mt-10 flex justify-center">
-          <Link
-            href="/#about"
-            className="inline-flex flex-col items-center gap-1.5 text-xs font-mono uppercase tracking-[0.2em] text-[var(--text-muted)] transition hover:text-[#00E5FF]"
-          >
-            <span>{ui.hero.scrollPrompt}</span>
-            <ChevronDown className="h-4 w-4 animate-bounce" />
-          </Link>
+      {/* Kinetic Studio Marquee Strip */}
+      <div
+        aria-hidden="true"
+        className="mt-12 overflow-hidden border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 py-3.5 backdrop-blur-md"
+      >
+        <div className="animate-zynor-marquee flex items-center gap-8">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
+            <span
+              key={`${item}-${i}`}
+              className="inline-flex items-center gap-8 font-mono text-xs font-semibold uppercase tracking-[0.24em] text-[var(--text-muted)]"
+            >
+              <span className="whitespace-nowrap transition hover:text-[#00E5FF]">{item}</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400/60" />
+            </span>
+          ))}
         </div>
+      </div>
+
+      {/* Scroll Indicator */}
+      <div className="mt-8 flex justify-center">
+        <Link
+          href="/#about"
+          className="inline-flex flex-col items-center gap-1.5 font-mono text-xs uppercase tracking-[0.2em] text-[var(--text-muted)] transition hover:text-[#00E5FF]"
+        >
+          <span>{ui.hero.scrollPrompt}</span>
+          <ChevronDown className="h-4 w-4 animate-bounce" />
+        </Link>
       </div>
     </section>
   );
