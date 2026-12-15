@@ -100,15 +100,16 @@ body {
   color: transparent;
 }
 
-.dark .text-gradient-hero {
-  background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 65%, #94A3B8 100%);
+html.dark .text-gradient-hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 62%, #A5F3FC 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 0 24px rgba(0, 229, 255, 0.22));
 }
 
-:not(.dark) .text-gradient-hero {
-  background: linear-gradient(180deg, #050814 0%, #1E293B 75%, #475569 100%);
+html:not(.dark) .text-gradient-hero {
+  background: linear-gradient(180deg, #050814 0%, #0F172A 72%, #334155 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

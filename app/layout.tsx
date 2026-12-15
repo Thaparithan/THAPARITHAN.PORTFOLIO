@@ -11,6 +11,7 @@ import { Providers } from "@/components/Providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollAmbientAura } from "@/components/3d/ScrollAmbientAura";
+import { Ambient3DWrapper } from "@/components/3d/Ambient3DWrapper";
 import { CursorGlow } from "@/components/ui/CursorGlow";
 import { InitialLoader } from "@/components/ui/InitialLoader";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
@@ -232,6 +233,7 @@ export default function RootLayout({
           <InitialLoader />
           <CursorGlow />
           <ScrollAmbientAura />
+          <Ambient3DWrapper />
           <Navbar />
           <main id="main-content" className="relative z-10">
             {children}

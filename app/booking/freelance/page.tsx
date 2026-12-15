@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import { Mail, MessageCircle } from "lucide-react";
-import { PROFILE } from "@/data/profile";
 import { getSiteUrl } from "@/lib/utils";
-import { FreelanceRequestForm } from "@/components/booking/BookingForms";
+import { FreelanceDirectConnect } from "@/components/booking/DirectInquiryCards";
 import { BilingualSubpageHeader } from "@/components/ui/BilingualSubpageHeader";
 
 export const metadata: Metadata = {
   title: "Freelance Digital Service Request | Thangavel Thaparithan",
   description:
-    "Request AI-assisted projects, responsive website development, logo & poster design, Word/Excel/PowerPoint services, or ethical document formatting & academic guidance.",
+    "Connect directly via WhatsApp (0759596420) or email (zynor.tta29@gmail.com) for AI-assisted projects, website development, logo & poster design, Word/Excel/PowerPoint services, or ethical document formatting.",
   alternates: {
     canonical: `${getSiteUrl()}/booking/freelance`,
   },
@@ -22,47 +20,27 @@ export default function FreelanceBookingPage() {
         backLabel={{ en: "Back to Portfolio", ta: "முகப்புக்குத் திரும்புக" }}
         switchHref="/booking/teaching"
         switchLabel={{
-          en: "Switch to Teaching Inquiry →",
-          ta: "கற்பித்தல் கோரிக்கைக்குச் செல்க →",
+          en: "Switch to Teaching Booking →",
+          ta: "கற்பித்தல் முன்பதிவுக்குச் செல்க →",
         }}
         eyebrow={{
-          en: "FREELANCE & DIGITAL SERVICE REQUEST SYSTEM",
-          ta: "சுயாதீன & டிஜிட்டல் சேவைக் கோரிக்கை அமைப்பு",
+          en: "DIRECT FREELANCE SERVICE CONNECT",
+          ta: "நேரடி சுயாதீன சேவைத் தொடர்பு",
         }}
         title={{
-          en: "Freelance & Digital Service Inquiry",
-          ta: "சுயாதீன & டிஜிட்டல் சேவைக் கோரிக்கை",
+          en: "Freelance & Digital Services",
+          ta: "சுயாதீன & டிஜிட்டல் சேவைகள்",
         }}
         description={{
-          en: "Request AI-assisted project development, responsive website engineering, logo & poster design, MS Office document preparation, or ethical academic formatting and presentation guidance.",
-          ta: "AI உதவியுடன் திட்ட உருவாக்கம், இணையதள உருவாக்கம், சின்னம் & சுவரொட்டி வடிவமைப்பு, MS Office ஆவணத் தயாரிப்பு அல்லது நெறிமுறை கல்வி வடிவமைப்பு வழிகாட்டலுக்கு விசாரிக்கவும்.",
+          en: "Select your digital service category and reach out directly via WhatsApp (0759596420) or email (zynor.tta29@gmail.com) — AI-assisted projects, responsive websites, graphic design, MS Office work, or ethical formatting guidance.",
+          ta: "உங்கள் டிஜிட்டல் சேவையைத் தேர்ந்தெடுத்து WhatsApp (0759596420) அல்லது மின்னஞ்சல் (zynor.tta29@gmail.com) மூலம் உடனடியாகத் தொடர்பு கொள்ளுங்கள்.",
         }}
         accent="emerald"
         icon="freelance"
       />
 
-      {/* Dedicated Freelance Direct Contact Strip */}
-      <div className="glass-panel mb-6 flex flex-wrap items-center gap-3 rounded-2xl p-4 sm:px-6 text-xs">
-        <a
-          href={PROFILE.contacts.freelance.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-2 font-mono font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
-        >
-          <MessageCircle className="h-4 w-4 text-[#10B981]" />
-          WhatsApp: {PROFILE.contacts.freelance.whatsappDisplay}
-        </a>
-        <a
-          href={`mailto:${PROFILE.contacts.freelance.email}`}
-          className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 px-4 py-2 font-mono text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
-        >
-          <Mail className="h-4 w-4 text-[#00E5FF]" />
-          {PROFILE.contacts.freelance.email}
-        </a>
-      </div>
-
       <div className="glass-panel rounded-2xl p-6 sm:p-8">
-        <FreelanceRequestForm />
+        <FreelanceDirectConnect />
       </div>
     </div>
   );

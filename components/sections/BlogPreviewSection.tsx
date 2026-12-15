@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, Calendar, Clock, Sparkles } from "lucide-react";
@@ -12,7 +12,13 @@ import type { BlogPostMeta } from "@/types/portfolio";
 
 export function BlogPreviewSection({ posts }: { posts: BlogPostMeta[] }) {
   const { locale, ui } = useLocale();
-  const featured = posts.slice(0, 3);
+
+  // Strictly match current site language (EN shows English articles; தமிழ் shows Tamil articles)
+  const featured = useMemo(() => {
+    const matching = posts.filter((p) => p.language === locale);
+    const pool = matching.length > 0 ? matching : posts;
+    return pool.slice(0, 3);
+  }, [posts, locale]);
 
   return (
     <section id="blog" className="relative py-24 sm:py-28">

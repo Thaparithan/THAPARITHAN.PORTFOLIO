@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock, Search, Sparkles, Tag } from "lucide-react";
 import { useLocale } from "@/hooks/useLocale";
@@ -26,8 +26,12 @@ export function BlogListClient({ posts }: { posts: BlogPostMeta[] }) {
   const { locale, ui } = useLocale();
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<"All" | BlogCategory>("All");
-  const [selectedLang, setSelectedLang] = useState<"all" | Locale>("all");
+  const [selectedLang, setSelectedLang] = useState<"all" | Locale>(locale);
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSelectedLang(locale);
+  }, [locale]);
 
   const allTags = useMemo(() => {
     const set = new Set<string>();

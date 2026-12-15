@@ -2,16 +2,17 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Briefcase, GraduationCap, Mail, MessageCircle } from "lucide-react";
-import { PROFILE } from "@/data/profile";
-import { FREELANCE_SERVICE_OPTIONS, TEACHING_BOOKING_OPTIONS } from "@/data/booking";
+import { ArrowUpRight, Briefcase, GraduationCap } from "lucide-react";
 import { useLocale } from "@/hooks/useLocale";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FreelanceRequestForm, TeachingBookingForm } from "@/components/booking/BookingForms";
+import {
+  FreelanceDirectConnect,
+  TeachingDirectConnect,
+} from "@/components/booking/DirectInquiryCards";
 import { cn } from "@/lib/utils";
 
 export function BookingSection() {
-  const { ui, tr } = useLocale();
+  const { ui } = useLocale();
   const [activeTab, setActiveTab] = useState<"teaching" | "freelance">("teaching");
 
   return (
@@ -82,128 +83,9 @@ export function BookingSection() {
           </div>
         </div>
 
-        {/* Active Inquiry System Panel */}
-        <div className="grid gap-8 lg:grid-cols-12">
-          {/* Left Context, Dedicated Direct Contacts & Options */}
-          <div className="glass-panel rounded-2xl p-6 sm:p-8 lg:col-span-4">
-            {activeTab === "teaching" ? (
-              <>
-                <span className="inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#6D28D9] dark:text-[#A78BFA]">
-                  <GraduationCap className="h-3.5 w-3.5" />
-                  SYSTEM 01 · EDUCATION
-                </span>
-                <h3 className="mt-4 font-display text-2xl font-bold text-[var(--text-heading)]">
-                  {ui.booking.teachingTitle}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-body)]">
-                  {ui.booking.teachingDesc}
-                </p>
-
-                {/* Dedicated Teaching WhatsApp & Dual Emails */}
-                <div className="mt-5 rounded-xl border border-violet-500/25 bg-violet-500/[0.07] p-4">
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#6D28D9] dark:text-[#A78BFA]">
-                    {ui.booking.directTeachingChannel}
-                  </p>
-                  <div className="mt-2.5 space-y-2 text-xs">
-                    <a
-                      href={PROFILE.contacts.teaching.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 font-mono font-semibold text-emerald-700 hover:underline dark:text-emerald-300"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
-                      <span>WhatsApp: {PROFILE.contacts.teaching.whatsappDisplay}</span>
-                    </a>
-                    {PROFILE.contacts.teaching.emails.map((email) => (
-                      <a
-                        key={email}
-                        href={`mailto:${email}`}
-                        className="flex items-center gap-2 font-mono text-[var(--text-heading)] hover:text-[#00E5FF]"
-                      >
-                        <Mail className="h-3.5 w-3.5 shrink-0 text-[#00E5FF]" />
-                        <span className="truncate">{email}</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5 space-y-2">
-                  {TEACHING_BOOKING_OPTIONS.map((opt) => (
-                    <div
-                      key={opt.id}
-                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/45 p-3"
-                    >
-                      <p className="text-xs font-semibold text-[var(--text-heading)]">
-                        {tr(opt.label)}
-                      </p>
-                      <p className="mt-0.5 font-mono text-[10px] text-[#0095B3] dark:text-[#00E5FF]">
-                        {tr(opt.level)}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </>
-            ) : (
-              <>
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
-                  <Briefcase className="h-3.5 w-3.5" />
-                  SYSTEM 02 · DIGITAL SERVICES
-                </span>
-                <h3 className="mt-4 font-display text-2xl font-bold text-[var(--text-heading)]">
-                  {ui.booking.freelanceTitle}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-body)]">
-                  {ui.booking.freelanceDesc}
-                </p>
-
-                {/* Dedicated Freelancing WhatsApp & Email */}
-                <div className="mt-5 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.07] p-4">
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#059669] dark:text-[#10B981]">
-                    {ui.booking.directFreelanceChannel}
-                  </p>
-                  <div className="mt-2.5 space-y-2 text-xs">
-                    <a
-                      href={PROFILE.contacts.freelance.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 font-mono font-semibold text-emerald-700 hover:underline dark:text-emerald-300"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
-                      <span>WhatsApp: {PROFILE.contacts.freelance.whatsappDisplay}</span>
-                    </a>
-                    <a
-                      href={`mailto:${PROFILE.contacts.freelance.email}`}
-                      className="flex items-center gap-2 font-mono text-[var(--text-heading)] hover:text-[#00E5FF]"
-                    >
-                      <Mail className="h-3.5 w-3.5 shrink-0 text-[#00E5FF]" />
-                      <span className="truncate">{PROFILE.contacts.freelance.email}</span>
-                    </a>
-                  </div>
-                </div>
-
-                <div className="mt-5 space-y-2">
-                  {FREELANCE_SERVICE_OPTIONS.map((opt) => (
-                    <div
-                      key={opt.id}
-                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/45 p-3"
-                    >
-                      <p className="text-xs font-semibold text-[var(--text-heading)]">
-                        {tr(opt.label)}
-                      </p>
-                      <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                        {tr(opt.description)}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-
-          {/* Right Form Container */}
-          <div className="glass-panel rounded-2xl p-6 sm:p-8 lg:col-span-8">
-            {activeTab === "teaching" ? <TeachingBookingForm /> : <FreelanceRequestForm />}
-          </div>
+        {/* Clean Direct-Connect Card (Zero form filling required) */}
+        <div className="glass-panel studio-card-rim rounded-2xl p-6 sm:p-8 lg:p-10">
+          {activeTab === "teaching" ? <TeachingDirectConnect /> : <FreelanceDirectConnect />}
         </div>
       </div>
     </section>

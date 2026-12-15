@@ -38,7 +38,7 @@ export const PROFILE = {
   githubUrl: "https://github.com/Thaparithan",
   scholarDeskUrl: "https://scholar-desk-alpha.vercel.app",
   preferredDomain: "thaparithan.com",
-  profileImage: "/assets/profile.jpg",
+  profileImage: "/assets/thaparithan-portrait.jpg",
   logos: {
     darkFull: "/assets/zynor-logo-dark.png",
     lightFull: "/assets/zynor-logo-light.png",

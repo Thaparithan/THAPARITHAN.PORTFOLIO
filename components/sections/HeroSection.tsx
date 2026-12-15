@@ -70,14 +70,14 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05 }}
-              className="mb-5 inline-flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 pr-4 backdrop-blur-xl"
+              className="mb-5 inline-flex items-center gap-3.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 pr-4 backdrop-blur-xl"
             >
-              <div className="relative h-12 w-12 overflow-hidden rounded-xl border border-cyan-400/40">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 border-cyan-400/50 shadow-[0_0_20px_rgba(0,229,255,0.2)]">
                 <Image
                   src={PROFILE.profileImage}
                   alt={PROFILE.fullName}
                   fill
-                  sizes="48px"
+                  sizes="56px"
                   className="object-cover object-top"
                   priority
                 />
@@ -101,7 +101,7 @@ export function HeroSection() {
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#0095B3] dark:text-[#00E5FF]">
                 {tr(PROFILE.headline)}
               </p>
-              <h1 className="text-gradient-hero mt-3 font-syne text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[4rem] lg:leading-[1.03]">
+              <h1 className="text-gradient-hero mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.35rem] xl:text-[3.75rem] lg:leading-[1.06]">
                 THANGAVEL
                 <br />
                 THAPARITHAN
