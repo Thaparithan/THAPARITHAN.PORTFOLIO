@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 export function CvSection() {
   const { ui, tr } = useLocale();
-  const [viewMode, setViewMode] = useState<"interactive" | "pdf">("interactive");
+  const [viewMode, setViewMode] = useState<"pdf" | "interactive">("pdf");
 
   return (
     <section id="cv" className="relative py-24 sm:py-28">
@@ -29,19 +29,6 @@ export function CvSection() {
           <div className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1">
             <button
               type="button"
-              onClick={() => setViewMode("interactive")}
-              className={cn(
-                "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition",
-                viewMode === "interactive"
-                  ? "bg-[#00E5FF] text-[#050814]"
-                  : "text-[var(--text-body)] hover:text-[var(--text-heading)]"
-              )}
-            >
-              <Eye className="h-3.5 w-3.5" />
-              {ui.cv.interactiveView}
-            </button>
-            <button
-              type="button"
               onClick={() => setViewMode("pdf")}
               className={cn(
                 "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition",
@@ -52,6 +39,19 @@ export function CvSection() {
             >
               <FileText className="h-3.5 w-3.5" />
               {ui.cv.pdfView}
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("interactive")}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition",
+                viewMode === "interactive"
+                  ? "bg-[#00E5FF] text-[#050814]"
+                  : "text-[var(--text-body)] hover:text-[var(--text-heading)]"
+              )}
+            >
+              <Eye className="h-3.5 w-3.5" />
+              {ui.cv.interactiveView}
             </button>
           </div>
 
