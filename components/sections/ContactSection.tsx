@@ -7,18 +7,22 @@ import {
   Check,
   Copy,
   ExternalLink,
-  Github,
   GraduationCap,
-  Mail,
   MapPin,
-  MessageCircle,
   Sparkles,
 } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { useLocale } from "@/hooks/useLocale";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltSpotlightCard } from "@/components/ui/TiltSpotlightCard";
-import { FacebookIcon, InstagramIcon, XSocialIcon } from "@/components/ui/SocialIcons";
+import {
+  FacebookIcon,
+  GitHubBrandIcon,
+  GmailBrandIcon,
+  InstagramIcon,
+  WhatsAppBrandIcon,
+  XSocialIcon,
+} from "@/components/ui/SocialIcons";
 
 export function ContactSection() {
   const { ui, tr } = useLocale();
@@ -39,8 +43,9 @@ export function ContactSection() {
       name: "GitHub",
       handle: "@Thaparithan",
       href: PROFILE.socials.github,
-      icon: <Github className="h-5 w-5" />,
+      icon: <GitHubBrandIcon className="h-5 w-5" />,
       accent: "cyan" as const,
+      badgeClass: "border-slate-400/25 bg-slate-500/10",
     },
     {
       name: "Instagram",
@@ -48,13 +53,15 @@ export function ContactSection() {
       href: PROFILE.socials.instagram,
       icon: <InstagramIcon className="h-5 w-5" />,
       accent: "violet" as const,
+      badgeClass: "border-pink-500/30 bg-pink-500/10",
     },
     {
       name: "X",
       handle: "@thaparithan_",
       href: PROFILE.socials.x,
-      icon: <XSocialIcon className="h-5 w-5" />,
+      icon: <XSocialIcon className="h-4 w-4" />,
       accent: "cyan" as const,
+      badgeClass: "border-slate-400/25 bg-slate-500/10",
     },
     {
       name: "Facebook",
@@ -62,6 +69,7 @@ export function ContactSection() {
       href: PROFILE.socials.facebook,
       icon: <FacebookIcon className="h-5 w-5" />,
       accent: "emerald" as const,
+      badgeClass: "border-blue-500/30 bg-blue-500/10",
     },
   ];
 
@@ -106,7 +114,7 @@ export function ContactSection() {
                   value: `${PROFILE.contacts.teaching.whatsappDisplay} (${PROFILE.contacts.teaching.whatsappIntl})`,
                   copyText: PROFILE.contacts.teaching.whatsappDisplay,
                   href: PROFILE.contacts.teaching.whatsappUrl,
-                  icon: MessageCircle,
+                  icon: <WhatsAppBrandIcon className="h-5 w-5" />,
                   external: true,
                 },
                 {
@@ -115,7 +123,7 @@ export function ContactSection() {
                   value: PROFILE.contacts.teaching.emails[0],
                   copyText: PROFILE.contacts.teaching.emails[0],
                   href: `mailto:${PROFILE.contacts.teaching.emails[0]}`,
-                  icon: Mail,
+                  icon: <GmailBrandIcon className="h-5 w-5" />,
                 },
                 {
                   key: "c-t-e2",
@@ -123,10 +131,9 @@ export function ContactSection() {
                   value: PROFILE.contacts.teaching.emails[1],
                   copyText: PROFILE.contacts.teaching.emails[1],
                   href: `mailto:${PROFILE.contacts.teaching.emails[1]}`,
-                  icon: Mail,
+                  icon: <GmailBrandIcon className="h-5 w-5" />,
                 },
               ].map((item) => {
-                const Icon = item.icon;
                 const isCopied = copiedKey === item.key;
                 return (
                   <div
@@ -134,7 +141,9 @@ export function ContactSection() {
                     className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 p-3.5"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <Icon className="h-4 w-4 shrink-0 text-[#00E5FF]" />
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                        {item.icon}
+                      </span>
                       <div className="min-w-0">
                         <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
                           {item.label}
@@ -171,9 +180,11 @@ export function ContactSection() {
                 href={PROFILE.contacts.teaching.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00E5FF] to-[#7C3AED] px-5 py-3.5 text-sm font-bold text-[#050814] transition hover:brightness-110"
+                className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#00E5FF] to-[#7C3AED] px-5 py-3.5 text-sm font-bold text-[#050814] transition hover:brightness-110"
               >
-                <MessageCircle className="h-4 w-4" />
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/95 p-1 shadow-sm">
+                  <WhatsAppBrandIcon className="h-4 w-4" />
+                </span>
                 <span>{ui.contact.whatsappTeachingBtn}</span>
               </a>
             </div>
@@ -208,7 +219,7 @@ export function ContactSection() {
                   value: `${PROFILE.contacts.freelance.whatsappDisplay} (${PROFILE.contacts.freelance.whatsappIntl})`,
                   copyText: PROFILE.contacts.freelance.whatsappDisplay,
                   href: PROFILE.contacts.freelance.whatsappUrl,
-                  icon: MessageCircle,
+                  icon: <WhatsAppBrandIcon className="h-5 w-5" />,
                   external: true,
                 },
                 {
@@ -217,7 +228,7 @@ export function ContactSection() {
                   value: PROFILE.contacts.freelance.email,
                   copyText: PROFILE.contacts.freelance.email,
                   href: `mailto:${PROFILE.contacts.freelance.email}`,
-                  icon: Mail,
+                  icon: <GmailBrandIcon className="h-5 w-5" />,
                 },
                 {
                   key: "c-f-sd",
@@ -225,11 +236,10 @@ export function ContactSection() {
                   value: "scholar-desk-alpha.vercel.app",
                   copyText: PROFILE.scholarDeskUrl,
                   href: PROFILE.scholarDeskUrl,
-                  icon: ExternalLink,
+                  icon: <ExternalLink className="h-4 w-4 text-[#10B981]" />,
                   external: true,
                 },
               ].map((item) => {
-                const Icon = item.icon;
                 const isCopied = copiedKey === item.key;
                 return (
                   <div
@@ -237,7 +247,9 @@ export function ContactSection() {
                     className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 p-3.5"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <Icon className="h-4 w-4 shrink-0 text-[#10B981]" />
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                        {item.icon}
+                      </span>
                       <div className="min-w-0">
                         <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
                           {item.label}
@@ -274,9 +286,11 @@ export function ContactSection() {
                 href={PROFILE.contacts.freelance.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#10B981] to-[#00E5FF] px-5 py-3.5 text-sm font-bold text-[#050814] transition hover:brightness-110"
+                className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#10B981] to-[#00E5FF] px-5 py-3.5 text-sm font-bold text-[#050814] transition hover:brightness-110"
               >
-                <MessageCircle className="h-4 w-4" />
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/95 p-1 shadow-sm">
+                  <WhatsAppBrandIcon className="h-4 w-4" />
+                </span>
                 <span>{ui.contact.whatsappFreelanceBtn}</span>
               </a>
             </div>
@@ -300,7 +314,7 @@ export function ContactSection() {
                 <TiltSpotlightCard accent={s.accent} maxTilt={5} className="p-5">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-[#0095B3] transition group-hover:scale-105 dark:text-[#00E5FF]">
+                      <span className={`flex h-11 w-11 items-center justify-center rounded-xl border transition group-hover:scale-105 ${s.badgeClass}`}>
                         {s.icon}
                       </span>
                       <div>

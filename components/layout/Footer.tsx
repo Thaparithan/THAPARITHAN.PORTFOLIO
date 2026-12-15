@@ -2,11 +2,18 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUp, ExternalLink, Github, Mail, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUp, ExternalLink, MapPin } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { useLocale } from "@/hooks/useLocale";
 import { ZynorLogo } from "@/components/ui/ZynorLogo";
-import { FacebookIcon, InstagramIcon, XSocialIcon } from "@/components/ui/SocialIcons";
+import {
+  FacebookIcon,
+  GitHubBrandIcon,
+  GmailBrandIcon,
+  InstagramIcon,
+  WhatsAppBrandIcon,
+  XSocialIcon,
+} from "@/components/ui/SocialIcons";
 
 export function Footer() {
   const { ui, tr } = useLocale();
@@ -16,9 +23,9 @@ export function Footer() {
   };
 
   const socialItems = [
-    { href: PROFILE.socials.github, label: "GitHub", icon: <Github className="h-4 w-4" /> },
+    { href: PROFILE.socials.github, label: "GitHub", icon: <GitHubBrandIcon className="h-4 w-4" /> },
     { href: PROFILE.socials.instagram, label: "Instagram", icon: <InstagramIcon className="h-4 w-4" /> },
-    { href: PROFILE.socials.x, label: "X", icon: <XSocialIcon className="h-4 w-4" /> },
+    { href: PROFILE.socials.x, label: "X", icon: <XSocialIcon className="h-3.5 w-3.5" /> },
     { href: PROFILE.socials.facebook, label: "Facebook", icon: <FacebookIcon className="h-4 w-4" /> },
   ];
 
@@ -159,14 +166,14 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="mt-1 flex items-center gap-2 text-[var(--text-heading)] hover:text-[#10B981]"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-[#10B981]" />
+                  <WhatsAppBrandIcon className="h-4 w-4" />
                   <span>{PROFILE.contacts.teaching.whatsappDisplay}</span>
                 </a>
                 <a
                   href={`mailto:${PROFILE.contacts.teaching.emails[0]}`}
                   className="mt-1 flex items-center gap-2 text-[var(--text-body)] hover:text-[#00E5FF]"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#00E5FF]" />
+                  <GmailBrandIcon className="h-4 w-4" />
                   <span className="truncate">{PROFILE.contacts.teaching.emails[0]}</span>
                 </a>
               </div>
@@ -181,14 +188,14 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="mt-1 flex items-center gap-2 text-[var(--text-heading)] hover:text-[#10B981]"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-[#10B981]" />
+                  <WhatsAppBrandIcon className="h-4 w-4" />
                   <span>{PROFILE.contacts.freelance.whatsappDisplay}</span>
                 </a>
                 <a
                   href={`mailto:${PROFILE.contacts.freelance.email}`}
                   className="mt-1 flex items-center gap-2 text-[var(--text-body)] hover:text-[#00E5FF]"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#00E5FF]" />
+                  <GmailBrandIcon className="h-4 w-4" />
                   <span className="truncate">{PROFILE.contacts.freelance.email}</span>
                 </a>
               </div>

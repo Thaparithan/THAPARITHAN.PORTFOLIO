@@ -9,8 +9,6 @@ import {
   CheckCircle2,
   ExternalLink,
   FileText,
-  Mail,
-  MessageCircle,
   ShieldCheck,
   Sparkles,
   Users,
@@ -20,6 +18,7 @@ import { FREELANCING_SECTION } from "@/data/experience";
 import { useLocale } from "@/hooks/useLocale";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltSpotlightCard } from "@/components/ui/TiltSpotlightCard";
+import { GmailBrandIcon, WhatsAppBrandIcon } from "@/components/ui/SocialIcons";
 
 export function FreelancingSection() {
   const { ui, tr } = useLocale();
@@ -46,14 +45,14 @@ export function FreelancingSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1.5 font-mono font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
             >
-              <MessageCircle className="h-3.5 w-3.5" />
+              <WhatsAppBrandIcon className="h-4 w-4" />
               WhatsApp: {PROFILE.contacts.freelance.whatsappDisplay}
             </a>
             <a
               href={`mailto:${PROFILE.contacts.freelance.email}`}
               className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 px-3.5 py-1.5 font-mono text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
             >
-              <Mail className="h-3.5 w-3.5 text-[#00E5FF]" />
+              <GmailBrandIcon className="h-4 w-4" />
               {PROFILE.contacts.freelance.email}
             </a>
           </div>

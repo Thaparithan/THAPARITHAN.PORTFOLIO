@@ -9,7 +9,6 @@ import {
   Clock,
   ExternalLink,
   GitBranch,
-  Github,
   Layers,
   Sparkles,
   Star,
@@ -19,6 +18,7 @@ import { PROJECT_CATEGORIES, TOP_THREE_SLUGS } from "@/data/projects";
 import { useLocale } from "@/hooks/useLocale";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltSpotlightCard } from "@/components/ui/TiltSpotlightCard";
+import { GitHubBrandIcon } from "@/components/ui/SocialIcons";
 import { cn, formatDate } from "@/lib/utils";
 import type { Project, ProjectCategory } from "@/types/portfolio";
 
@@ -234,7 +234,7 @@ export function ProjectsSection({ projects, liveSynced, syncedAt }: ProjectsSect
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] px-3 py-1.5 font-mono text-[11px] text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
                               >
-                                <Github className="h-3.5 w-3.5" />
+                                <GitHubBrandIcon className="h-3.5 w-3.5" />
                                 <span>GitHub</span>
                               </a>
                             )}
@@ -385,7 +385,7 @@ export function ProjectsSection({ projects, liveSynced, syncedAt }: ProjectsSect
                               aria-label={`${project.title} GitHub`}
                               className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] px-3 py-1.5 font-mono text-[11px] text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
                             >
-                              <Github className="h-3.5 w-3.5" />
+                              <GitHubBrandIcon className="h-3.5 w-3.5" />
                               <span>GitHub</span>
                             </a>
                           )}

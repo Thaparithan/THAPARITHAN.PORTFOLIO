@@ -12,8 +12,6 @@ import {
   GraduationCap,
   Info,
   Lightbulb,
-  Mail,
-  MessageCircle,
   Quote,
   School,
 } from "lucide-react";
@@ -22,6 +20,7 @@ import { TEACHING_SECTION } from "@/data/experience";
 import { useLocale } from "@/hooks/useLocale";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltSpotlightCard } from "@/components/ui/TiltSpotlightCard";
+import { GmailBrandIcon, WhatsAppBrandIcon } from "@/components/ui/SocialIcons";
 
 const CARD_ICON = {
   "school-education": School,
@@ -151,7 +150,7 @@ export function TeachingSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1.5 font-mono font-semibold text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" />
+                  <WhatsAppBrandIcon className="h-4 w-4" />
                   WhatsApp: {PROFILE.contacts.teaching.whatsappDisplay}
                 </a>
                 {PROFILE.contacts.teaching.emails.map((email) => (
@@ -160,7 +159,7 @@ export function TeachingSection() {
                     href={`mailto:${email}`}
                     className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
                   >
-                    <Mail className="h-3.5 w-3.5 text-[#00E5FF]" />
+                    <GmailBrandIcon className="h-4 w-4" />
                     {email}
                   </a>
                 ))}

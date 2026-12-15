@@ -8,13 +8,12 @@ import {
   Copy,
   ExternalLink,
   GraduationCap,
-  Mail,
-  MessageCircle,
   ShieldCheck,
 } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { FREELANCE_SERVICE_OPTIONS, TEACHING_BOOKING_OPTIONS } from "@/data/booking";
 import { useLocale } from "@/hooks/useLocale";
+import { GmailBrandIcon, WhatsAppBrandIcon } from "@/components/ui/SocialIcons";
 import { cn } from "@/lib/utils";
 
 export function TeachingDirectConnect() {
@@ -99,25 +98,27 @@ export function TeachingDirectConnect() {
             href={`${PROFILE.contacts.teaching.whatsappUrl}?text=${waMessage}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#10B981] to-[#00E5FF] px-6 py-3 text-xs font-bold text-[#050814] shadow-[0_0_26px_rgba(16,185,129,0.28)] transition hover:brightness-110 sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#10B981] to-[#00E5FF] px-5 py-2.5 text-xs font-bold text-[#050814] shadow-[0_0_26px_rgba(16,185,129,0.28)] transition hover:brightness-110 sm:text-sm"
           >
-            <MessageCircle className="h-4 w-4" />
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/95 p-0.5 shadow-sm">
+              <WhatsAppBrandIcon className="h-3.5 w-3.5" />
+            </span>
             <span>WhatsApp ({PROFILE.contacts.teaching.whatsappDisplay})</span>
           </a>
 
           <a
             href={`mailto:${PROFILE.contacts.teaching.emails[0]}?subject=${mailSubject}&body=${mailBody}`}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3 text-xs font-semibold text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
           >
-            <Mail className="h-4 w-4 text-[#00E5FF]" />
+            <GmailBrandIcon className="h-4 w-4" />
             <span>{PROFILE.contacts.teaching.emails[0]}</span>
           </a>
 
           <a
             href={`mailto:${PROFILE.contacts.teaching.emails[1]}?subject=${mailSubject}&body=${mailBody}`}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3 text-xs font-semibold text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
           >
-            <Mail className="h-4 w-4 text-[#A78BFA]" />
+            <GmailBrandIcon className="h-4 w-4" />
             <span>{PROFILE.contacts.teaching.emails[1]}</span>
           </a>
         </div>
@@ -231,17 +232,19 @@ export function FreelanceDirectConnect() {
             href={`${PROFILE.contacts.freelance.whatsappUrl}?text=${waMessage}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#10B981] to-[#00E5FF] px-6 py-3 text-xs font-bold text-[#050814] shadow-[0_0_26px_rgba(16,185,129,0.28)] transition hover:brightness-110 sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#10B981] to-[#00E5FF] px-5 py-2.5 text-xs font-bold text-[#050814] shadow-[0_0_26px_rgba(16,185,129,0.28)] transition hover:brightness-110 sm:text-sm"
           >
-            <MessageCircle className="h-4 w-4" />
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/95 p-0.5 shadow-sm">
+              <WhatsAppBrandIcon className="h-3.5 w-3.5" />
+            </span>
             <span>WhatsApp ({PROFILE.contacts.freelance.whatsappDisplay})</span>
           </a>
 
           <a
             href={`mailto:${PROFILE.contacts.freelance.email}?subject=${mailSubject}&body=${mailBody}`}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3 text-xs font-semibold text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
           >
-            <Mail className="h-4 w-4 text-[#00E5FF]" />
+            <GmailBrandIcon className="h-4 w-4" />
             <span>{PROFILE.contacts.freelance.email}</span>
           </a>
 

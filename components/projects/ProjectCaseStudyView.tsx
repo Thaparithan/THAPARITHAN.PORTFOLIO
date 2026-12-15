@@ -9,7 +9,6 @@ import {
   Clock,
   ExternalLink,
   GitBranch,
-  Github,
   Layers,
   ShieldAlert,
   Sparkles,
@@ -69,7 +68,13 @@ export function ProjectCaseStudyView({ project }: { project: Project }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00E5FF] to-[#7C3AED] px-5 py-2.5 text-xs font-semibold text-[#050814] transition hover:brightness-110"
               >
-                <Github className="h-4 w-4" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/icons/github-dark.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 object-contain"
+                />
                 <span>{ui.projects.githubRepo}</span>
               </a>
             )}

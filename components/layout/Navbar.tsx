@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Download,
-  Github,
   Menu,
   Moon,
   Sun,
@@ -21,7 +20,12 @@ import { PROFILE } from "@/data/profile";
 import { useLocale } from "@/hooks/useLocale";
 import { useTheme } from "@/hooks/useTheme";
 import { ZynorLogo } from "@/components/ui/ZynorLogo";
-import { FacebookIcon, InstagramIcon, XSocialIcon } from "@/components/ui/SocialIcons";
+import {
+  FacebookIcon,
+  GitHubBrandIcon,
+  InstagramIcon,
+  XSocialIcon,
+} from "@/components/ui/SocialIcons";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -225,7 +229,7 @@ export function Navbar() {
               aria-label={ui.nav.github}
               className="hidden h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF] sm:flex"
             >
-              <Github className="h-4 w-4" />
+              <GitHubBrandIcon className="h-4 w-4" />
             </a>
 
             {/* Download CV Button */}
@@ -324,7 +328,7 @@ export function Navbar() {
                 </a>
                 <div className="flex items-center justify-center gap-2">
                   {[
-                    { href: PROFILE.socials.github, label: "GitHub", icon: <Github className="h-4 w-4" /> },
+                    { href: PROFILE.socials.github, label: "GitHub", icon: <GitHubBrandIcon className="h-4 w-4" /> },
                     { href: PROFILE.socials.instagram, label: "Instagram", icon: <InstagramIcon className="h-4 w-4" /> },
                     { href: PROFILE.socials.x, label: "X", icon: <XSocialIcon className="h-4 w-4" /> },
                     { href: PROFILE.socials.facebook, label: "Facebook", icon: <FacebookIcon className="h-4 w-4" /> },

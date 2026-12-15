@@ -28,7 +28,7 @@ export const UI_STRINGS = {
       getInTouch: "Get in Touch",
       downloadCv: "Download CV",
       scrollPrompt: "Scroll to explore",
-      interactiveHint: "Move pointer to orbit 3D ICT Core",
+      interactiveHint: "Move pointer to orbit",
       openStatus: "Available for Opportunities",
     },
     about: {
@@ -285,7 +285,7 @@ export const UI_STRINGS = {
       getInTouch: "தொடர்பு கொள்ளுங்கள்",
       downloadCv: "CV பதிவிறக்கம்",
       scrollPrompt: "கீழே நகர்த்தி ஆராயுங்கள்",
-      interactiveHint: "3D ICT மையத்தைச் சுழற்ற சுட்டியை நகர்த்தவும்",
+      interactiveHint: "3D மையத்தைச் சுழற்ற சுட்டியை நகர்த்தவும்",
       openStatus: "புதிய வாய்ப்புகளுக்குத் தயார்",
     },
     about: {
