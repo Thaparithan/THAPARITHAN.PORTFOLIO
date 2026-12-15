@@ -9,7 +9,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
   "Data & Analytics",
 ];
 
-export const TOP_THREE_SLUGS = ["z-exam", "z-scan-pdf-maker", "scholar-desk"] as const;
+export const TOP_THREE_SLUGS = ["zynor-humanize", "z-editz", "z-scan-pdf-maker"] as const;
 
 export const MANUAL_PROJECTS: Project[] = [
   // =========================================================================
@@ -36,6 +36,10 @@ export const MANUAL_PROJECTS: Project[] = [
       "Multi-Format Preview",
     ],
     platformBadges: ["Supabase PostgreSQL", "Netlify Edge", "7 Bilingual Streams"],
+    proofHighlight: {
+      en: "Supabase RLS · 7 EN/TA streams · Multi-format 1-click previews",
+      ta: "Supabase RLS · 7 இருமொழி பாடங்கள் · 1-கிளிக் முன்னோட்டம்",
+    },
     screenshot: "/projects/real-z-exam.jpg",
     githubUrl: "https://github.com/Thaparithan/Z-EXAM",
     repoName: "Z-EXAM",
@@ -146,6 +150,10 @@ export const MANUAL_PROJECTS: Project[] = [
       "PrintManager",
     ],
     platformBadges: ["Android Native v2.0.0", "100% Offline", "Room + CameraX"],
+    proofHighlight: {
+      en: "100% offline · Dual ISO 32000-1 PDF engine · Wi-Fi/BT PrintManager",
+      ta: "100% இணையமில்லா · இரட்டை ISO PDF இயந்திரம் · Wi-Fi/BT அச்சு",
+    },
     screenshot: "/projects/real-z-scan.jpg",
     githubUrl: "https://github.com/Thaparithan/z-scan-pdf-maker",
     repoName: "z-scan-pdf-maker",
@@ -249,20 +257,11 @@ export const MANUAL_PROJECTS: Project[] = [
     category: "Web Applications",
     technologies: ["Web Platform", "Responsive UI", "5-Step Request Flow", "Vercel"],
     platformBadges: ["ZYNOR × TradeX", "Live on Vercel", "Ethical Support Policy"],
+    proofHighlight: {
+      en: "Live on Vercel · 5-step intake workflow · Co-managed initiative",
+      ta: "Vercel நேரடித் தளம் · 5-படி கோரிக்கை அமைப்பு · கூட்டு முயற்சி",
+    },
     screenshot: "/projects/real-scholar-desk.jpg",
-    deliverables: [
-      {
-        src: "/projects/deliverable-scholardesk-catalog.jpg",
-        title: {
-          en: "ScholarDesk Official Service Catalog Poster",
-          ta: "ScholarDesk அதிகாரப்பூர்வ சேவைப் பட்டியல் சுவரொட்டி",
-        },
-        caption: {
-          en: "Structured service guide outlining the 5-step student request workflow across Diploma, HND, and Degree/Top-Up support tiers.",
-          ta: "Diploma, HND மற்றும் Degree/Top-Up நிலைகளுக்கான 5-படி மாணவர் சேவை வழிமுறையைக் காட்டும் அதிகாரப்பூர்வப் பட்டியல்.",
-        },
-      },
-    ],
     liveUrl: "https://scholar-desk-alpha.vercel.app",
     featured: true,
     isCollaborative: true,
@@ -360,6 +359,10 @@ export const MANUAL_PROJECTS: Project[] = [
       "IndexedDB",
     ],
     platformBadges: ["Web App", "Android APK", "Windows Electron"],
+    proofHighlight: {
+      en: "Web + Android APK + Windows .exe · 80-step undo · 4 live scopes",
+      ta: "Web + Android APK + Windows .exe · 80-நிலை undo · 4 நிற அளவிகள்",
+    },
     screenshot: "/projects/real-z-editz.jpg",
     githubUrl: "https://github.com/Thaparithan/Z-editz",
     repoName: "Z-editz",
@@ -470,6 +473,10 @@ export const MANUAL_PROJECTS: Project[] = [
       "Multi-Provider AI",
     ],
     platformBadges: ["33 SaaS Routes", "Docker + Cloud Run", "AES-256-GCM + 2FA"],
+    proofHighlight: {
+      en: "33 routes · AES-256-GCM key vault · 3-provider AI failover router",
+      ta: "33 வழிகள் · AES-256-GCM பாதுகாப்பு · 3-AI தானியங்கி failover",
+    },
     screenshot: "/projects/real-zynor-humanize.jpg",
     githubUrl: "https://github.com/Thaparithan/ZYNOR-humanize",
     repoName: "ZYNOR-humanize",
@@ -581,6 +588,10 @@ export const MANUAL_PROJECTS: Project[] = [
       "NumPy",
     ],
     platformBadges: ["FastAPI + Next.js", "FFmpeg + Whisper", "100% Local Pipeline"],
+    proofHighlight: {
+      en: "100% local Whisper captions · Audio-only VOD spike probe · 9:16 FFmpeg",
+      ta: "உள்ளூர் Whisper வசனங்கள் · NumPy ஒலி ஆய்வு · 9:16 FFmpeg",
+    },
     screenshot: "/projects/real-z-cliping.jpg",
     githubUrl: "https://github.com/Thaparithan/Z-CLIPING",
     repoName: "Z-CLIPING",
@@ -781,6 +792,10 @@ export const MANUAL_PROJECTS: Project[] = [
       "Research Onion",
     ],
     platformBadges: ["IBM SPSS", "n = 129 Sample", "A3 Research Poster PDF"],
+    proofHighlight: {
+      en: "n = 129 stratified sample (150 institutions) · SPSS regression + A3 PDF",
+      ta: "n = 129 மாதிரி (150 நிறுவனங்கள்) · IBM SPSS பகுப்பாய்வு + A3 PDF",
+    },
     screenshot: "/projects/deliverable-crp-poster.jpg",
     deliverables: [
       {
@@ -906,6 +921,10 @@ export const MANUAL_PROJECTS: Project[] = [
       "Business Process Support",
     ],
     platformBadges: ["Power BI (.pbix)", "8 Relational Tables", "Excel Cleaning"],
+    proofHighlight: {
+      en: "8 relational retail tables · Live Power BI KPI & inventory risk model",
+      ta: "8 தொடர்பு அட்டவணைகள் · Power BI KPI & இருப்பு அபாயப் பலகம்",
+    },
     screenshot: "/projects/real-thurai-hardware.jpg",
     deliverables: [
       {
@@ -1464,6 +1483,10 @@ export const MANUAL_PROJECTS: Project[] = [
     category: "Academic Projects",
     technologies: ["PHP", "MySQL", "HTML5", "CSS3", "JavaScript", "QA Testing"],
     platformBadges: ["PHP + MySQL", "Admin Dashboard", "64 QA Test Cases"],
+    proofHighlight: {
+      en: "PHP + MySQL · Role-guarded Admin UI · 64 documented QA tests",
+      ta: "PHP + MySQL · பாதுகாப்பான நிர்வாகப் பலகம் · 64 QA சோதனைகள்",
+    },
     screenshot: "/projects/real-velvet-vogue.jpg",
     deliverables: [
       {
@@ -1562,6 +1585,38 @@ export const MANUAL_PROJECTS: Project[] = [
     platformBadges: ["C# WinForms", "MS SQL Server", "Unit 04 DDD"],
     screenshot: "/projects/real-foodhub.jpg",
     origin: "manual",
+    caseStudy: {
+      overview: {
+        en: "Built for Pearson HND Unit 04 (Database Design & Development), FoodHub models end-to-end restaurant ordering, kitchen dispatch, rider assignment, and customer tracking using C# WinForms backed by Microsoft SQL Server (`my food hub.sql`, `SECURITY.sql`).",
+        ta: "Pearson HND Unit 04 பாடத்திற்காக C# WinForms மற்றும் Microsoft SQL Server கொண்டு உருவாக்கப்பட்ட முழுமையான உணவு விநியோக மேலாண்மை அமைப்பு.",
+      },
+      problem: {
+        en: "Manual phone-and-spreadsheet delivery tracking causes misplaced customer orders, duplicate kitchen tickets, and weak access control over financial order logs.",
+        ta: "கையேடு மற்றும் விரிதாள் வழியான உணவு விநியோகப் பதிவுகள் ஆர்டர் தவறுகளையும் தரவுப் பாதுகாப்புச் சிக்கல்களையும் ஏற்படுத்துகின்றன.",
+      },
+      objectives: [
+        { en: "Design a 3NF normalized SQL Server schema with ERD, Level 0/1 DFDs, and role-based SQL security rules.", ta: "3NF தரவுத்தள அமைப்பு, ERD/DFD மற்றும் SQL பாதுகாப்பு விதிகளை வடிவமைத்தல்." },
+        { en: "Deliver a validated C# WinForms operator interface with complete test cases and user manual.", ta: "சரிபார்க்கப்பட்ட C# WinForms இடைமுகம், சோதனை நிகழ்வுகள் மற்றும் பயனர் கையேட்டை வழங்குதல்." },
+      ],
+      features: [
+        { en: "Normalized Microsoft SQL Server schema (`my food hub.sql`) + SQL login/role security script (`SECURITY.sql`).", ta: "Microsoft SQL Server அட்டவணைகள் மற்றும் பங்கு-அடிப்படையிலான பாதுகாப்பு அமைப்பு." },
+        { en: "C# WinForms order intake, update, cancellation, and rider assignment workflows backed by full UML/Edraw documentation.", ta: "C# WinForms ஆர்டர் மேலாண்மை, ரத்து மற்றும் விநியோக ஒதுக்கீட்டுப் பணிப்பாய்வுகள்." },
+      ],
+      techStack: [
+        { layer: "Application & DB", items: ["C# WinForms", "Microsoft SQL Server", "T-SQL"] },
+        { layer: "Modeling & QA", items: ["ERD", "DFD Level 0/1", "Use Case", "Test Cases", "User Manual"] },
+      ],
+      developmentProcess: [
+        { phase: { en: "Normalization & Security", ta: "தரவுத்தள வடிவமைப்பு & பாதுகாப்பு" }, summary: { en: "Normalized entities into 3NF tables and enforced database-level permissions.", ta: "3NF தரவுத்தள அமைப்பு மற்றும் அணுகல் கட்டுப்பாடுகள் அமைக்கப்பட்டன." } },
+        { phase: { en: "WinForms Build & Testing", ta: "WinForms உருவாக்கம் & சோதனை" }, summary: { en: "Implemented CRUD forms connected to SQL Server and documented black-box test proofs.", ta: "SQL Server இணைக்கப்பட்ட CRUD படிவங்கள் உருவாக்கப்பட்டுச் சோதிக்கப்பட்டன." } },
+      ],
+      challenges: [
+        { en: "Keeping multi-table order status updates atomic during cancellations and delivery reassignments.", ta: "ஆர்டர் ரத்து மற்றும் விநியோக மாற்றங்களின்போது பல அட்டவணைத் தரவுகளை முரண்பாடின்றிப் பராமரிப்பது." },
+      ],
+      solutions: [
+        { en: "Enforced foreign-key constraints and transactional SQL update workflows validated through explicit cancellation test cases.", ta: "Foreign-Key கட்டுப்பாடுகள் மற்றும் பரிவர்த்தனை SQL புதுப்பிப்புகளைச் செயல்படுத்தினேன்." },
+      ],
+    },
   },
   {
     slug: "kick-judo-management-system",
@@ -1579,6 +1634,38 @@ export const MANUAL_PROJECTS: Project[] = [
     platformBadges: ["C# Desktop", "SQL Backed", "Unit 01 Programming"],
     screenshot: "/projects/real-kick-judo.jpg",
     origin: "manual",
+    caseStudy: {
+      overview: {
+        en: "Built for Pearson HND Unit 01 (Programming), `KickBJ` automates athlete registration, training tier selection (Beginner, Intermediate, Elite), weight-class validation, private coaching hours, and itemized monthly billing in C# with SQL persistence.",
+        ta: "Pearson HND Unit 01 பாடத்திற்காக உருவாக்கப்பட்ட `KickBJ` மென்பொருள், ஜூடோ வீரர்களின் பதிவு, எடைப் பிரிவு சரிபார்ப்பு மற்றும் மாதாந்திர கட்டணக் கணக்கீட்டைத் தானியங்குபடுத்துகிறது.",
+      },
+      problem: {
+        en: "Manual fee calculation across training tiers, competition eligibility rules, and private coaching caps led to frequent billing errors.",
+        ta: "பயிற்சி நிலைகள், போட்டித் தகுதிகள் மற்றும் தனிப்பட்ட பயிற்சி மணிநேரங்களுக்கான கட்டணங்களைக் கையால் கணக்கிடுவது பிழைகளை ஏற்படுத்தியது.",
+      },
+      objectives: [
+        { en: "Automate weight-division matching and multi-rule monthly fee calculations with strict input validation.", ta: "எடைப் பிரிவு பொருத்தம் மற்றும் பல-விதி மாதாந்திர கட்டணக் கணக்கீட்டைத் தானியங்குபடுத்துதல்." },
+        { en: "Document complete system logic via UML Activity, ER, Use Case, and Flowchart diagrams.", ta: "UML Activity, ER, Use Case மற்றும் Flowchart வரைபடங்களுடன் அமைப்பை ஆவணப்படுத்துதல்." },
+      ],
+      features: [
+        { en: "Automated weight-category comparison alerting athletes if current weight exceeds target competition bracket.", ta: "தற்போதைய எடை போட்டிப் பிரிவு வரம்புடன் பொருந்துகிறதா என்பதைக் கணக்கிடும் சரிபார்ப்பு." },
+        { en: "Rule-enforced training fee calculator handling weekly plans, competition entries (Intermediate/Elite only), and private coaching limits.", ta: "பயிற்சித் திட்டம், போட்டிப் பதிவு மற்றும் தனிப்பட்ட பயிற்சி வரம்புகளுக்கான தானியங்கி கட்டணக் கணக்கீடு." },
+      ],
+      techStack: [
+        { layer: "Programming & DB", items: ["C#", "OOP", "SQL"] },
+        { layer: "Design", items: ["Activity Diagram", "ER Diagram", "Use Case", "Flowchart"] },
+      ],
+      developmentProcess: [
+        { phase: { en: "Algorithm & UML Design", ta: "வழிமுறை & UML வடிவமைப்பு" }, summary: { en: "Mapped fee rules and validation branches into Draw.io UML diagrams before coding.", ta: "கட்டண விதிகளும் சரிபார்ப்புப் பாதைகளும் UML வரைபடங்களாக வடிவமைக்கப்பட்டன." } },
+        { phase: { en: "C# Build & SQL Integration", ta: "C# உருவாக்கம் & SQL இணைப்பு" }, summary: { en: "Implemented modular OOP classes with SQL persistence and boundary-value test verification.", ta: "OOP வகுப்புகள், SQL சேமிப்பு மற்றும் எல்லை-மதிப்புச் சோதனைகள் செயல்படுத்தப்பட்டன." } },
+      ],
+      challenges: [
+        { en: "Enforcing compound business rules (e.g., blocking competitions for Beginner tier and capping coaching at 5 hours/week).", ta: "பல நிபந்தனை வணிக விதிகளைத் துல்லியமாகச் சரிபார்த்துப் பிழை இன்றி கணக்கிடுவது." },
+      ],
+      solutions: [
+        { en: "Encapsulated validation rules inside dedicated C# domain methods with clear operator feedback prompts.", ta: "சரிபார்ப்பு விதிகளைத் தனித்தனி C# முறைகளில் அமைத்துத் தெளிவான பிழைச் செய்திகளை வழங்கினேன்." },
+      ],
+    },
   },
   {
     slug: "daraz-sri-lanka-research",
@@ -1596,6 +1683,37 @@ export const MANUAL_PROJECTS: Project[] = [
     platformBadges: ["Unit 06 PACP", "AI Security Research"],
     screenshot: "/projects/real-daraz-research.jpg",
     origin: "manual",
+    caseStudy: {
+      overview: {
+        en: "Completed for Pearson HND Unit 06 (Planning a Computing Project), this study evaluates how machine-learning anomaly detection, behavioral fraud scoring, and automated incident response can strengthen e-commerce cybersecurity for Daraz Sri Lanka.",
+        ta: "Pearson HND Unit 06 பாடத்திற்காக மேற்கொள்ளப்பட்ட இந்த ஆய்வு, Daraz இலங்கை மின்-வணிகத் தளத்தில் AI அடிப்படையிலான மோசடித் தடுப்பு மற்றும் இணையப் பாதுகாப்பு முறைகளைப் பகுப்பாய்வு செய்கிறது.",
+      },
+      problem: {
+        en: "High-volume regional e-commerce platforms face credential stuffing, payment fraud, fake listings, and automated scraping attacks that static rule-based firewalls fail to catch early.",
+        ta: "பெரிய மின்-வணிகத் தளங்கள் கணக்குத் திருட்டு, கட்டண மோசடி மற்றும் தானியங்கித் தாக்குதல்களை எதிர்கொள்கின்றன.",
+      },
+      objectives: [
+        { en: "Investigate AI/ML threat-detection architectures applicable to Sri Lankan e-commerce transactions.", ta: "இலங்கை மின்-வணிகப் பரிவர்த்தனைகளுக்குப் பொருந்தும் AI/ML அச்சுறுத்தல் கண்டறிதல் முறைகளை ஆய்வு செய்தல்." },
+        { en: "Produce a structured computing project plan with milestones, risk registers, primary/secondary research, and presentation defense.", ta: "திட்ட அட்டவணை, இடர் பகுப்பாய்வு மற்றும் ஆராய்ச்சி விளக்கக்காட்சியைத் தொகுத்தல்." },
+      ],
+      features: [
+        { en: "AI Threat Defense Architecture covering behavioral anomaly scoring, phishing mitigation, and payment fraud detection.", ta: "நடத்தை முரண்பாடு கண்டறிதல், phishing தடுப்பு மற்றும் கட்டண மோசடித் தடுப்புக் கட்டமைப்பு." },
+        { en: "Complete Project Management Artifacts: Work Breakdown Structure, Gantt schedule, risk mitigation plan, and executive slide deck.", ta: "திட்ட மேலாண்மை அட்டவணைகள், இடர் தணிப்புத் திட்டம் மற்றும் விளக்கக்காட்சி." },
+      ],
+      techStack: [
+        { layer: "Domain & Methods", items: ["AI Cybersecurity", "Anomaly Detection Study", "Project Management", "Qualitative & Quantitative Research"] },
+      ],
+      developmentProcess: [
+        { phase: { en: "Scope & Literature Analysis", ta: "எல்லை & ஆய்விலக்கியப் பகுப்பாய்வு" }, summary: { en: "Reviewed regional e-commerce threat patterns and ML-based security benchmarks.", ta: "மின்-வணிக அச்சுறுத்தல்கள் மற்றும் ML பாதுகாப்பு ஆய்வுகளைப் பகுப்பாய்வு செய்தேன்." } },
+        { phase: { en: "Feasibility & Presentation", ta: "சாத்தியக்கூறு & விளக்கக்காட்சி" }, summary: { en: "Evaluated technical, operational, and ethical feasibility and delivered the formal PACP presentation.", ta: "தொழில்நுட்ப மற்றும் நெறிமுறைச் சாத்தியக்கூறுகளை மதிப்பிட்டு PACP விளக்கக்காட்சியை வழங்கினேன்." } },
+      ],
+      challenges: [
+        { en: "Balancing strict automated fraud blocking against false positives that hurt legitimate Sri Lankan buyers.", ta: "மோசடித் தடுப்பு அமைப்பு உண்மையான வாடிக்கையாளர்களைத் தவறாகத் தடுக்காமல் சமநிலைப்படுத்துவது." },
+      ],
+      solutions: [
+        { en: "Recommended risk-tiered step-up authentication (OTP/MFA) rather than hard automatic blocks for medium-risk anomaly scores.", ta: "நடுத்தர அபாய நிகழ்வுகளில் நேரடித் தடையின்றி OTP/MFA கூடுதல் சரிபார்ப்பைப் பரிந்துரைத்தேன்." },
+      ],
+    },
   },
   {
     slug: "enomy-finance",
@@ -1613,6 +1731,37 @@ export const MANUAL_PROJECTS: Project[] = [
     platformBadges: ["Unit 09 SDLC", "Figma + FSM"],
     screenshot: "/projects/real-enomy-finance.jpg",
     origin: "manual",
+    caseStudy: {
+      overview: {
+        en: "Engineered for Pearson HND Unit 09 (Software Development Life Cycle), Enomy Finance applies structured SDLC methodology to modernize a legacy financial advisory workflow covering multi-currency exchange and savings/investment projections.",
+        ta: "Pearson HND Unit 09 (SDLC) பாடத்திற்காக உருவாக்கப்பட்ட Enomy Finance திட்டம், நாணய மாற்றம் மற்றும் முதலீட்டு ஆலோசனைச் சேவைகளை நவீன மென்பொருள் கட்டமைப்பாக வடிவமைக்கிறது.",
+      },
+      problem: {
+        en: "Legacy single-machine financial tools lacked remote client access, clear audit trails, and state-verified transaction flows.",
+        ta: "பழைய ஒற்றைக் கணினி நிதி மென்பொருட்களில் பாதுகாப்பான இணைய அணுகலும் தெளிவான பரிவர்த்தனை வரலாறும் இல்லை.",
+      },
+      objectives: [
+        { en: "Evaluate Agile vs Waterfall/Spiral SDLC lifecycles and produce a full feasibility report & Gantt plan.", ta: "Agile & Waterfall SDLC மாதிரிகளை ஒப்பிட்டு சாத்தியக்கூறு அறிக்கையைத் தயாரித்தல்." },
+        { en: "Specify exact system state transitions using FSM & EFSM diagrams alongside Figma UI prototypes and ERD/DFD models.", ta: "FSM/EFSM நிலை வரைபடங்கள், Figma மாதிரிகள் மற்றும் ERD/DFD ஆவணங்களை வடிவமைத்தல்." },
+      ],
+      features: [
+        { en: "Formal Behavioral Modeling: Finite State Machine (FSM), Extended FSM (EFSM), ERD, DFD, and Flowcharts.", ta: "FSM, EFSM, ERD, DFD மற்றும் செயல்முறை வரைபடங்கள்." },
+        { en: "High-Fidelity Figma Wireframes, UI screens, test-case matrix, and end-user documentation.", ta: "Figma இடைமுக மாதிரிகள், சோதனை அட்டவணை மற்றும் பயனர் கையேடு." },
+      ],
+      techStack: [
+        { layer: "SDLC & Modeling", items: ["Agile/Iterative SDLC", "FSM & EFSM", "ERD / DFD", "Figma", "QA Test Cases"] },
+      ],
+      developmentProcess: [
+        { phase: { en: "Feasibility & Requirements", ta: "சாத்தியக்கூறு & தேவைகள் ஆய்வு" }, summary: { en: "Authored technical, economic, and legal feasibility analysis with project Gantt scheduling.", ta: "தொழில்நுட்ப, பொருளாதார மற்றும் சட்ட சாத்தியக்கூறு ஆய்வுகளைத் தொகுத்தேன்." } },
+        { phase: { en: "Formal Modeling & Prototyping", ta: "முறைசார் மாதிரி & Figma வடிவமைப்பு" }, summary: { en: "Modeled currency/investment transitions in FSM/EFSM and created interactive Figma wireframes.", ta: "பரிவர்த்தனை நிலைகளை FSM/EFSM மற்றும் Figma மாதிரிகளாக வடிவமைத்தேன்." } },
+      ],
+      challenges: [
+        { en: "Eliminating ambiguous state transitions across currency conversion quotes, fee tiers, and investment projections.", ta: "நாணய மாற்றம் மற்றும் முதலீட்டுக் கணக்கீடுகளில் நிலை மாற்றத் தெளிவின்மையை நீக்குவது." },
+      ],
+      solutions: [
+        { en: "Defined deterministic Extended Finite State Machine (EFSM) guards covering every valid and invalid user action.", ta: "அனைத்துச் சரியான மற்றும் தவறான பயனர் செயல்களையும் உள்ளடக்கிய EFSM விதிகளை வரையறுத்தேன்." },
+      ],
+    },
   },
   {
     slug: "fresh-grocers",
@@ -1630,6 +1779,37 @@ export const MANUAL_PROJECTS: Project[] = [
     platformBadges: ["Unit 35 SAD", "Multi-Role Dashboards"],
     screenshot: "/projects/real-fresh-grocers.jpg",
     origin: "manual",
+    caseStudy: {
+      overview: {
+        en: "Built for Pearson HND Unit 35 (System Analysis & Design), Fresh Grocers delivers a full multi-stakeholder retail blueprint spanning 10+ designed screens across Customer, Delivery Agent, Customer Service Representative (CSR), and Administrator roles.",
+        ta: "Pearson HND Unit 35 (SAD) பாடத்திற்காக உருவாக்கப்பட்ட Fresh Grocers, வாடிக்கையாளர், விநியோக முகவர், CSR மற்றும் நிர்வாகி ஆகிய 4 பங்குகளுக்கான முழு அமைப்பு வடிவமைப்பாகும்.",
+      },
+      problem: {
+        en: "Regional grocery chains expanding online struggle to coordinate real-time inventory, agent dispatch, and customer service inquiries across disconnected staff workflows.",
+        ta: "இணைய வழி மளிகை வணிகத்தில் இருப்பு, முகவர் விநியோகம் மற்றும் வாடிக்கையாளர் சேவையை ஒருங்கிணைப்பது சவாலாக உள்ளது.",
+      },
+      objectives: [
+        { en: "Model end-to-end stakeholder workflows across 4 distinct operational roles (Customer, Agent, CSR, Admin).", ta: "வாடிக்கையாளர், முகவர், CSR மற்றும் நிர்வாகி ஆகிய 4 பங்குகளின் பணிப்பாய்வுகளை வடிவமைத்தல்." },
+        { en: "Deliver complete system specifications: Use Case diagrams, ERD, DFDs, Flowcharts, and 10 role-specific UI wireframes.", ta: "Use Case, ERD, DFD, Flowchart மற்றும் 10 பங்கு-சார்ந்த UI wireframes உருவாக்குதல்." },
+      ],
+      features: [
+        { en: "Multi-Role Interface Blueprints: Home, Shop, Cart, Agent Selector, Customer Dashboard, Agent Dashboard, CSR Dashboard, and Admin Dashboard.", ta: "முகப்பு, கடை, கூடை, முகவர் தேர்வு மற்றும் 4 பங்கு-சார்ந்த கட்டுப்பாட்டுப் பலகங்கள்." },
+        { en: "Complete Systems Analysis Suite: Use Cases, normalized ERD, multi-level DFDs, and Gantt delivery schedule.", ta: "Use Case, ERD, DFD மற்றும் Gantt திட்ட அட்டவணை ஆவணங்கள்." },
+      ],
+      techStack: [
+        { layer: "Systems Engineering", items: ["System Analysis & Design", "ERD", "DFD", "Use Case", "Wireframing"] },
+      ],
+      developmentProcess: [
+        { phase: { en: "Stakeholder & Data Modeling", ta: "பயனர் & தரவு மாதிரியாக்கம்" }, summary: { en: "Captured functional/non-functional requirements for all 4 roles and modeled data flows in ERD/DFDs.", ta: "4 பங்குகளுக்கான தேவைகளையும் தரவுப் பாய்வையும் ERD/DFD வரைபடங்களாக உருவாக்கினேன்." } },
+        { phase: { en: "Multi-Role Wireframing", ta: "பல-பங்கு Wireframe வடிவமைப்பு" }, summary: { en: "Designed 10 dedicated screens covering shopping, agent dispatch selection, support resolution, and admin oversight.", ta: "வாங்குதல், முகவர் தேர்வு, ஆதரவு மற்றும் நிர்வாகத்திற்கான 10 திரைகளை வடிவமைத்தேன்." } },
+      ],
+      challenges: [
+        { en: "Coordinating clear handoffs between customer checkout, CSR issue resolution, and delivery agent assignment without role overlap.", ta: "வாடிக்கையாளர் ஆர்டர், CSR சேவை மற்றும் முகவர் விநியோகத்திற்கு இடையே தெளிவான பொறுப்புப் பிரிவை உறுதிசெய்வது." },
+      ],
+      solutions: [
+        { en: "Defined role-isolated dashboards and explicit Use Case boundaries verified against Level-1 DFD data stores.", ta: "ஒவ்வொரு பங்கிற்கும் தனித்தனிப் பலகங்களையும் தெளிவான DFD தரவு எல்லைகளையும் வரையறுத்தேன்." },
+      ],
+    },
   },
 ];
 

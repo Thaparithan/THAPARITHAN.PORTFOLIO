@@ -36,12 +36,12 @@
 .dark {
   --bg-primary: #050814;
   --bg-secondary: #090E21;
-  --bg-surface: rgba(15, 23, 42, 0.55);
-  --bg-surface-strong: rgba(12, 19, 36, 0.85);
+  --bg-surface: rgba(15, 23, 42, 0.6);
+  --bg-surface-strong: rgba(12, 19, 36, 0.88);
   --text-heading: #F8FAFC;
-  --text-body: #94A3B8;
-  --text-muted: #64748B;
-  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-body: #CBD5E1;
+  --text-muted: #94A3B8;
+  --border-subtle: rgba(255, 255, 255, 0.09);
   --border-glow: rgba(0, 229, 255, 0.25);
   --accent-cyan: #00E5FF;
   --accent-violet: #7C3AED;
@@ -151,26 +151,6 @@ html:not(.dark) .text-gradient-hero {
 ::selection {
   background: rgba(0, 229, 255, 0.25);
   color: var(--text-heading);
-}
-
-/* Kinetic studio marquee */
-@keyframes zynor-marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-zynor-marquee {
-  display: flex;
-  width: max-content;
-  animation: zynor-marquee 34s linear infinite;
-}
-
-.animate-zynor-marquee:hover {
-  animation-play-state: paused;
 }
 
 /* Signature editorial border sheen */

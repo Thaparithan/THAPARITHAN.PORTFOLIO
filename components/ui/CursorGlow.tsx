@@ -3,6 +3,10 @@
 import React, { useEffect, useRef } from "react";
 import { useReducedMotionPref } from "@/hooks/useReducedMotion";
 
+/**
+ * Demand-driven desktop pointer glow: sleeps cleanly with 0 CPU/RAF usage when
+ * the cursor is stationary and resumes seamlessly on pointer movement.
+ */
 export function CursorGlow() {
   const reducedMotion = useReducedMotionPref();
   const glowRef = useRef<HTMLDivElement>(null);
@@ -16,34 +20,50 @@ export function CursorGlow() {
     if (!el) return;
 
     let rafId = 0;
+    let running = false;
     let targetX = -500;
     let targetY = -500;
     let curX = -500;
     let curY = -500;
 
+    const tick = () => {
+      const dx = targetX - curX;
+      const dy = targetY - curY;
+      curX += dx * 0.18;
+      curY += dy * 0.18;
+      el.style.transform = `translate3d(${curX - 210}px, ${curY - 210}px, 0)`;
+
+      if (Math.abs(dx) > 0.35 || Math.abs(dy) > 0.35) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        running = false;
+        rafId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (!running) {
+        running = true;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
     const onMove = (e: PointerEvent) => {
       targetX = e.clientX;
       targetY = e.clientY;
       el.style.opacity = "1";
+      startLoop();
     };
 
     const onLeave = () => {
       el.style.opacity = "0";
     };
 
-    const tick = () => {
-      curX += (targetX - curX) * 0.16;
-      curY += (targetY - curY) * 0.16;
-      el.style.transform = `translate3d(${curX - 210}px, ${curY - 210}px, 0)`;
-      rafId = requestAnimationFrame(tick);
-    };
-
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", onLeave);
-    rafId = requestAnimationFrame(tick);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
     };

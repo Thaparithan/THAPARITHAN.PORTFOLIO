@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/SocialIcons";
 
 export function Footer() {
-  const { ui, tr } = useLocale();
+  const { locale, ui, tr } = useLocale();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -157,8 +157,8 @@ export function Footer() {
             </h3>
             <div className="mt-4 space-y-3 text-xs">
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
-                  Teaching
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
+                  {locale === "ta" ? "கற்பித்தல்" : "Teaching"}
                 </p>
                 <a
                   href={PROFILE.contacts.teaching.whatsappUrl}
@@ -179,8 +179,8 @@ export function Footer() {
               </div>
 
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#059669] dark:text-[#10B981]">
-                  Freelancing
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#059669] dark:text-[#10B981]">
+                  {locale === "ta" ? "சுயாதீன சேவைகள்" : "Freelancing"}
                 </p>
                 <a
                   href={PROFILE.contacts.freelance.whatsappUrl}

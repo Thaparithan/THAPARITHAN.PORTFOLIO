@@ -2,6 +2,9 @@
 
 import React, { useState } from "react";
 import { Globe } from "lucide-react";
+import { useLocale } from "@/hooks/useLocale";
+import type { LocalizedText } from "@/types/portfolio";
+import { cn } from "@/lib/utils";
 
 interface GlobalTrajectoryArcProps {
   caption: string;
@@ -13,7 +16,8 @@ const MILESTONES: {
   id: MilestoneKey;
   cx: number;
   cy: number;
-  label: string;
+  label: LocalizedText;
+  shortLabel: LocalizedText;
   labelY: number;
   coreColor: string;
   glowColor: string;
@@ -29,7 +33,8 @@ const MILESTONES: {
     id: "batticaloa",
     cx: 135,
     cy: 106,
-    label: "Batticaloa, Sri Lanka",
+    label: { en: "Batticaloa, Sri Lanka", ta: "மட்டக்களப்பு, இலங்கை" },
+    shortLabel: { en: "Batticaloa, LK", ta: "மட்டக்களப்பு" },
     labelY: 136,
     coreColor: "#22D3EE",
     glowColor: "rgba(34, 211, 238, 0.85)",
@@ -45,7 +50,11 @@ const MILESTONES: {
     id: "dubai",
     cx: 495,
     cy: 72,
-    label: "Dubai, UAE - Master's & ZYNOR TECH HQ",
+    label: {
+      en: "Dubai, UAE - Master's & ZYNOR TECH HQ",
+      ta: "துபாய், UAE — முதுகலை & ZYNOR TECH HQ",
+    },
+    shortLabel: { en: "Dubai HQ & MSc", ta: "துபாய் HQ & முதுகலை" },
     labelY: 108,
     coreColor: "#FACC15",
     glowColor: "rgba(250, 204, 21, 0.92)",
@@ -61,7 +70,8 @@ const MILESTONES: {
     id: "global",
     cx: 835,
     cy: 66,
-    label: "Worldwide Expansion",
+    label: { en: "Worldwide Expansion", ta: "உலகளாவிய விரிவாக்கம்" },
+    shortLabel: { en: "Global Reach", ta: "உலகளாவிய இலக்கு" },
     labelY: 102,
     coreColor: "#10B981",
     glowColor: "rgba(16, 185, 129, 0.9)",
@@ -79,7 +89,9 @@ const ARC_1_PATH = "M 135 106 Q 315 18 495 72";
 const ARC_2_PATH = "M 495 72 Q 670 16 835 66";
 
 export function GlobalTrajectoryArc({ caption }: GlobalTrajectoryArcProps) {
+  const { locale, tr } = useLocale();
   const [hoveredNode, setHoveredNode] = useState<MilestoneKey | null>(null);
+  const [focusedNode, setFocusedNode] = useState<MilestoneKey | null>(null);
 
   return (
     <div className="mt-8 rounded-2xl border border-white/10 bg-[#070C1D]/75 p-4 backdrop-blur-md sm:p-6">
@@ -88,8 +100,10 @@ export function GlobalTrajectoryArc({ caption }: GlobalTrajectoryArcProps) {
           <Globe className="h-3.5 w-3.5 shrink-0" />
           <span>{caption}</span>
         </div>
-        <span className="hidden font-mono text-[10px] text-slate-400 sm:inline">
-          DUBAI HQ · GLOBAL EXPANSION VISION
+        <span className="hidden font-mono text-[11px] text-slate-300 sm:inline">
+          {locale === "ta"
+            ? "துபாய் தலைமையகம் · உலகளாவிய விரிவாக்க இலக்கு"
+            : "DUBAI HQ · GLOBAL EXPANSION VISION"}
         </span>
       </div>
 
@@ -346,21 +360,36 @@ export function GlobalTrajectoryArc({ caption }: GlobalTrajectoryArcProps) {
 
         {/* 3 & 4. Synced Milestone Sonar Shockwaves + Interactive Hover Nodes */}
         {MILESTONES.map((node) => {
-          const isHovered = hoveredNode === node.id;
+          const isHovered = hoveredNode === node.id || focusedNode === node.id;
+          const isFocused = focusedNode === node.id;
+          const nodeLabel = tr(node.label);
           return (
             <g
               key={node.id}
               tabIndex={0}
               role="group"
-              aria-label={node.label}
+              aria-label={nodeLabel}
               onMouseEnter={() => setHoveredNode(node.id)}
               onMouseLeave={() => setHoveredNode(null)}
-              onFocus={() => setHoveredNode(node.id)}
-              onBlur={() => setHoveredNode(null)}
+              onFocus={() => setFocusedNode(node.id)}
+              onBlur={() => setFocusedNode(null)}
               className="cursor-pointer outline-none"
             >
               {/* Node Anchor centered at (cx, cy) */}
               <g transform={`translate(${node.cx}, ${node.cy})`}>
+                {/* Accessible Visible Keyboard Focus Ring */}
+                {isFocused && (
+                  <circle
+                    cx={0}
+                    cy={0}
+                    r={node.haloRadius + 7}
+                    fill="none"
+                    stroke="#00E5FF"
+                    strokeWidth="2"
+                    strokeDasharray="4 3"
+                  />
+                )}
+
                 {/* Synced Primary & Secondary Sonar Shockwave Rings */}
                 <circle
                   cx={0}
@@ -437,7 +466,7 @@ export function GlobalTrajectoryArc({ caption }: GlobalTrajectoryArcProps) {
                 <circle cx={0} cy={0} r={34} fill="transparent" />
               </g>
 
-              {/* Milestone Label with Synced Subtle Glow & Hover Highlight */}
+              {/* Milestone Label with Synced Subtle Glow & Hover Highlight (Hidden on <640px where HTML legend below stays crisp) */}
               <text
                 x={node.cx}
                 y={node.labelY}
@@ -445,18 +474,51 @@ export function GlobalTrajectoryArc({ caption }: GlobalTrajectoryArcProps) {
                 fill={isHovered ? node.activeLabelColor : node.labelColor}
                 fontSize={node.id === "dubai" ? "13" : "12"}
                 fontWeight="700"
-                className={isHovered ? undefined : node.labelPulseClass}
+                className={cn("hidden sm:block", isHovered ? undefined : node.labelPulseClass)}
                 style={{
                   transition: "fill 240ms ease, filter 240ms ease",
                   filter: isHovered ? `drop-shadow(0 0 11px ${node.glowColor})` : undefined,
                 }}
               >
-                {node.label}
+                {nodeLabel}
               </text>
             </g>
           );
         })}
       </svg>
+
+      {/* Crisp Mobile Milestone Legend (< 640px) — replaces shrunken SVG text */}
+      <div className="mt-2 grid grid-cols-3 gap-2 border-t border-white/10 pt-3 sm:hidden">
+        {MILESTONES.map((node) => {
+          const isActive = hoveredNode === node.id || focusedNode === node.id;
+          return (
+            <button
+              key={`mob-${node.id}`}
+              type="button"
+              onClick={() =>
+                setHoveredNode((prev) => (prev === node.id ? null : node.id))
+              }
+              className={cn(
+                "flex flex-col items-center gap-1 rounded-lg border px-2 py-2 text-center transition",
+                isActive
+                  ? "border-cyan-400/50 bg-white/10"
+                  : "border-white/10 bg-white/[0.03]"
+              )}
+            >
+              <span
+                className="h-2.5 w-2.5 rounded-full"
+                style={{
+                  backgroundColor: node.coreColor,
+                  boxShadow: `0 0 10px ${node.glowColor}`,
+                }}
+              />
+              <span className="text-[11px] font-semibold leading-tight text-slate-100">
+                {tr(node.shortLabel)}
+              </span>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

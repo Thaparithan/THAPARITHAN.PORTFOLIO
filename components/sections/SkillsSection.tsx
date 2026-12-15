@@ -2,13 +2,28 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Sparkles } from "lucide-react";
 import { SKILL_CATEGORIES } from "@/data/skills";
 import { useLocale } from "@/hooks/useLocale";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltSpotlightCard } from "@/components/ui/TiltSpotlightCard";
 import { TechIcon } from "@/components/ui/TechIcon";
 import { cn } from "@/lib/utils";
+
+const CORE_PRODUCTION_STACK = [
+  { name: "TypeScript", iconKey: "typescript" },
+  { name: "React", iconKey: "react" },
+  { name: "Next.js", iconKey: "nextjs" },
+  { name: "Kotlin", iconKey: "kotlin" },
+  { name: "Jetpack Compose", iconKey: "compose" },
+  { name: "Python", iconKey: "python" },
+  { name: "FastAPI", iconKey: "fastapi" },
+  { name: "Node.js", iconKey: "nodejs" },
+  { name: "Supabase", iconKey: "supabase" },
+  { name: "Firebase", iconKey: "firebase" },
+  { name: "Power BI", iconKey: "powerbi" },
+  { name: "Docker", iconKey: "docker" },
+];
 
 const ACCENT_RING = {
   cyan: "border-cyan-500/30 text-[#0095B3] dark:text-[#00E5FF] bg-cyan-500/10",
@@ -17,7 +32,7 @@ const ACCENT_RING = {
 };
 
 export function SkillsSection() {
-  const { ui, tr } = useLocale();
+  const { locale, ui, tr } = useLocale();
   const [selectedId, setSelectedId] = useState<string>("all");
 
   const visibleCategories =
@@ -26,7 +41,7 @@ export function SkillsSection() {
       : SKILL_CATEGORIES.filter((cat) => cat.id === selectedId);
 
   return (
-    <section id="skills" className="relative py-24 sm:py-28">
+    <section id="skills" className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={ui.skills.eyebrow}
@@ -34,6 +49,36 @@ export function SkillsSection() {
           subtitle={ui.skills.subtitle}
           accent="violet"
         />
+
+        {/* Core Production Stack Spotlight (Top 12 Primary Tools for Fast Recruiter Scanning) */}
+        <div className="glass-panel studio-card-rim mb-10 rounded-2xl p-5 sm:p-7">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#0095B3] dark:text-[#00E5FF]">
+              <Sparkles className="h-4 w-4" />
+              {locale === "ta"
+                ? "முதன்மை தயாரிப்பு தொழில்நுட்ப அடுக்கு (Core Stack)"
+                : "Core Production Stack — Primary Daily Tools"}
+            </span>
+            <span className="font-mono text-xs text-[var(--text-muted)]">
+              {locale === "ta"
+                ? "நேரடி ZYNOR திட்டங்களில் நிரூபிக்கப்பட்டவை"
+                : "Shipped in live ZYNOR & full-stack builds"}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {CORE_PRODUCTION_STACK.map((item) => (
+              <div
+                key={item.name}
+                className="group flex items-center gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/55 p-2.5 transition hover:border-cyan-400/45"
+              >
+                <TechIcon iconKey={item.iconKey} />
+                <span className="truncate text-xs font-semibold text-[var(--text-heading)]">
+                  {item.name}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* Interactive Category Filter Pills */}
         <div className="mb-10 flex flex-wrap items-center gap-2">

@@ -30,7 +30,7 @@ const CARD_ICON = {
 } as const;
 
 export function TeachingSection() {
-  const { ui, tr } = useLocale();
+  const { locale, ui, tr } = useLocale();
 
   return (
     <section id="teaching" className="relative py-24 sm:py-28">
@@ -136,11 +136,15 @@ export function TeachingSection() {
             <div className="flex items-center gap-2 text-[#6D28D9] dark:text-[#A78BFA]">
               <FileText className="h-4 w-4" />
               <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em]">
-                Original Authored Study Guides &amp; Assessment Design
+                {locale === "ta"
+                  ? "சுயமாக உருவாக்கிய பாட வழிகாட்டிகள் & வினாத்தாள் வடிவமைப்பு"
+                  : "Original Authored Study Guides & Assessment Design"}
               </h3>
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
-              University Guides · School &amp; Montessori Papers
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              {locale === "ta"
+                ? "பல்கலைக்கழக வழிகாட்டிகள் · பாடசாலை & மாண்டிசோரி தாள்கள்"
+                : "University Guides · School & Montessori Papers"}
             </span>
           </div>
 

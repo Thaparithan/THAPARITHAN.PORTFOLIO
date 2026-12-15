@@ -17,7 +17,7 @@ import { GmailBrandIcon, WhatsAppBrandIcon } from "@/components/ui/SocialIcons";
 import { cn } from "@/lib/utils";
 
 export function TeachingDirectConnect() {
-  const { ui, tr } = useLocale();
+  const { locale, ui, tr } = useLocale();
   const [selectedId, setSelectedId] = useState(TEACHING_BOOKING_OPTIONS[0].id);
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -52,7 +52,9 @@ export function TeachingDirectConnect() {
       {/* Interactive Subject Track Selector (Tap to pre-fill WhatsApp / Email) */}
       <div>
         <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6D28D9] dark:text-[#A78BFA]">
-          Select Subject / Learning Track
+          {locale === "ta"
+            ? "பாடம் / கற்றல் பிரிவைத் தேர்ந்தெடுக்கவும்"
+            : "Select Subject / Learning Track"}
         </p>
         <div className="grid gap-2.5 sm:grid-cols-2">
           {TEACHING_BOOKING_OPTIONS.map((opt) => {
@@ -88,8 +90,8 @@ export function TeachingDirectConnect() {
             <GraduationCap className="h-4 w-4" />
             <span>{ui.booking.directTeachingChannel}</span>
           </div>
-          <span className="font-mono text-[11px] text-[var(--text-muted)]">
-            Selected: {tr(selected.label)}
+          <span className="font-mono text-xs text-[var(--text-muted)]">
+            {locale === "ta" ? "தேர்ந்தெடுக்கப்பட்டது:" : "Selected:"} {tr(selected.label)}
           </span>
         </div>
 
@@ -134,7 +136,7 @@ export function TeachingDirectConnect() {
               key={item.key}
               type="button"
               onClick={() => copyValue(item.key, item.label)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 px-2.5 py-1 text-[var(--text-body)] transition hover:border-cyan-400/40 hover:text-[var(--text-heading)]"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 px-3 py-1.5 text-xs text-[var(--text-body)] transition hover:border-cyan-400/40 hover:text-[var(--text-heading)]"
             >
               {copied === item.key ? (
                 <Check className="h-3 w-3 text-[#10B981]" />
@@ -151,7 +153,7 @@ export function TeachingDirectConnect() {
 }
 
 export function FreelanceDirectConnect() {
-  const { ui, tr } = useLocale();
+  const { locale, ui, tr } = useLocale();
   const [selectedId, setSelectedId] = useState(FREELANCE_SERVICE_OPTIONS[0].id);
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -186,7 +188,9 @@ export function FreelanceDirectConnect() {
       {/* Interactive Service Selector */}
       <div>
         <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#059669] dark:text-[#10B981]">
-          Select Freelance / Digital Service
+          {locale === "ta"
+            ? "சுயாதீன / டிஜிட்டல் சேவையைத் தேர்ந்தெடுக்கவும்"
+            : "Select Freelance / Digital Service"}
         </p>
         <div className="grid gap-2.5 sm:grid-cols-2">
           {FREELANCE_SERVICE_OPTIONS.map((opt) => {
@@ -222,8 +226,8 @@ export function FreelanceDirectConnect() {
             <Briefcase className="h-4 w-4" />
             <span>{ui.booking.directFreelanceChannel}</span>
           </div>
-          <span className="font-mono text-[11px] text-[var(--text-muted)]">
-            Selected: {tr(selected.label)}
+          <span className="font-mono text-xs text-[var(--text-muted)]">
+            {locale === "ta" ? "தேர்ந்தெடுக்கப்பட்டது:" : "Selected:"} {tr(selected.label)}
           </span>
         </div>
 
@@ -269,7 +273,7 @@ export function FreelanceDirectConnect() {
               key={item.key}
               type="button"
               onClick={() => copyValue(item.key, item.label)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 px-2.5 py-1 text-[var(--text-body)] transition hover:border-cyan-400/40 hover:text-[var(--text-heading)]"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 px-3 py-1.5 text-xs text-[var(--text-body)] transition hover:border-cyan-400/40 hover:text-[var(--text-heading)]"
             >
               {copied === item.key ? (
                 <Check className="h-3 w-3 text-[#10B981]" />

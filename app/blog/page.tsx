@@ -5,11 +5,18 @@ import { BlogListClient } from "@/components/blog/BlogListClient";
 import { BilingualSubpageHeader } from "@/components/ui/BilingualSubpageHeader";
 
 export const metadata: Metadata = {
-  title: "Blog & Engineering Articles | Thangavel Thaparithan",
+  title: "Blog & Engineering Articles",
   description:
     "Bilingual English and Tamil articles on Software Engineering, AI, Data Science, Android Development, Web Development, Cybersecurity, Education, and Entrepreneurship.",
   alternates: {
     canonical: `${getSiteUrl()}/blog`,
+  },
+  openGraph: {
+    title: "Blog & Engineering Articles | Thangavel Thaparithan",
+    description:
+      "Bilingual English and Tamil articles on Software Engineering, AI, Data Science, Android, Cybersecurity, and Education.",
+    url: `${getSiteUrl()}/blog`,
+    images: [{ url: `${getSiteUrl()}/opengraph-image`, width: 1200, height: 630 }],
   },
 };
 

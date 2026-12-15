@@ -5,7 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Award,
   Download,
+  Layers,
   Menu,
   Moon,
   Sun,
@@ -59,18 +61,27 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen]);
+
   const primaryLinks = [
     { href: "/#home", label: ui.nav.home },
     { href: "/#about", label: ui.nav.about },
     { href: "/#projects", label: ui.nav.projects },
     { href: "/#skills", label: ui.nav.skills },
-    { href: "/#experience", label: ui.nav.experience },
-    { href: "/#education", label: ui.nav.education },
     { href: "/#journey", label: ui.nav.journey },
     { href: "/#contact", label: ui.nav.contact },
   ];
 
   const secondaryLinks = [
+    { href: "/#experience", label: ui.nav.experience, icon: Layers },
+    { href: "/#education", label: ui.nav.education, icon: Award },
     { href: "/#teaching", label: ui.nav.teaching, icon: GraduationCap },
     { href: "/#services", label: ui.nav.services, icon: Briefcase },
     { href: "/#booking", label: ui.nav.booking, icon: CalendarCheck },
@@ -114,14 +125,14 @@ export function Navbar() {
 
           {/* Desktop Navigation Pill */}
           <nav
-            aria-label="Primary Navigation"
-            className="hidden items-center gap-0.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 backdrop-blur-xl xl:flex"
+            aria-label={locale === "ta" ? "முதன்மை வழிசெலுத்தல்" : "Primary Navigation"}
+            className="hidden items-center gap-0.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 backdrop-blur-xl lg:flex"
           >
             {primaryLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-3 py-1.5 text-xs font-medium text-[var(--text-body)] transition hover:bg-cyan-500/10 hover:text-[var(--text-heading)]"
+                className="whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-[var(--text-body)] transition hover:bg-cyan-500/10 hover:text-[var(--text-heading)]"
               >
                 {link.label}
               </Link>
@@ -136,7 +147,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => setExploreOpen((prev) => !prev)}
                 aria-expanded={exploreOpen}
-                className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-[#0095B3] transition hover:bg-cyan-500/10 dark:text-[#00E5FF]"
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold text-[#0095B3] transition hover:bg-cyan-500/10 dark:text-[#00E5FF]"
               >
                 {ui.nav.more}
                 <ChevronDown className={cn("h-3.5 w-3.5 transition", exploreOpen && "rotate-180")} />
@@ -248,7 +259,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? ui.nav.close : ui.nav.menu}
               aria-expanded={mobileOpen}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-heading)] transition hover:border-cyan-400/50 xl:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-heading)] transition hover:border-cyan-400/50 lg:hidden"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -263,7 +274,7 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-md xl:hidden"
+            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-md lg:hidden"
             onClick={() => setMobileOpen(false)}
           >
             <motion.nav
@@ -272,13 +283,13 @@ export function Navbar() {
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 280 }}
               onClick={(e) => e.stopPropagation()}
-              aria-label="Mobile Navigation"
+              aria-label={locale === "ta" ? "கைபேசி வழிசெலுத்தல்" : "Mobile Navigation"}
               className="glass-panel-strong absolute top-0 right-0 flex h-full w-full max-w-sm flex-col justify-between overflow-y-auto p-6 pt-24"
             >
               <div className="space-y-6">
                 <div>
                   <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-                    Navigation
+                    {locale === "ta" ? "வழிசெலுத்தல்" : "Navigation"}
                   </p>
                   <div className="grid grid-cols-2 gap-2">
                     {primaryLinks.map((link) => (

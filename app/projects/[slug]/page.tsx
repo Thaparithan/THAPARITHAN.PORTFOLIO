@@ -19,13 +19,13 @@ export async function generateMetadata({
   const project = projects.find((p) => p.slug === slug);
 
   if (!project) {
-    return { title: "Project Not Found | Thangavel Thaparithan" };
+    return { title: "Project Not Found" };
   }
 
   const siteUrl = getSiteUrl();
 
   return {
-    title: `${project.title} — Case Study | Thangavel Thaparithan`,
+    title: `${project.title} — Case Study`,
     description: project.description.en,
     alternates: {
       canonical: `${siteUrl}/projects/${project.slug}`,
@@ -35,6 +35,12 @@ export async function generateMetadata({
       description: project.description.en,
       url: `${siteUrl}/projects/${project.slug}`,
       images: [{ url: `${siteUrl}${project.screenshot}`, width: 1200, height: 750 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — ${project.tagline.en}`,
+      description: project.description.en,
+      images: [`${siteUrl}${project.screenshot}`],
     },
   };
 }

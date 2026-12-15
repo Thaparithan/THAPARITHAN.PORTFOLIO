@@ -50,6 +50,7 @@ export interface Project {
   technologies: string[];
   screenshot: string;
   platformBadges?: string[];
+  proofHighlight?: LocalizedText;
   deliverables?: ProjectDeliverable[];
   githubUrl?: string;
   liveUrl?: string;
@@ -61,6 +62,8 @@ export interface Project {
   caseStudy?: ProjectCaseStudy;
   githubMeta?: GitHubMeta;
 }
+
+export type ProjectCardSummary = Omit<Project, "caseStudy" | "deliverables">;
 
 export interface SkillItem {
   name: string;

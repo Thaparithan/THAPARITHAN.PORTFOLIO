@@ -313,8 +313,11 @@ export function ProjectCaseStudyView({ project }: { project: Project }) {
                         <img
                           src={item.src}
                           alt={item.title.en}
+                          width={1400}
+                          height={900}
                           loading="lazy"
-                          className="mx-auto max-h-[680px] w-auto rounded-xl border border-white/10 object-contain shadow-2xl"
+                          decoding="async"
+                          className="mx-auto max-h-[680px] h-auto w-auto rounded-xl border border-white/10 object-contain shadow-2xl"
                         />
                       </div>
                     </div>

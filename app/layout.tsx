@@ -11,7 +11,6 @@ import { Providers } from "@/components/Providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollAmbientAura } from "@/components/3d/ScrollAmbientAura";
-import { Ambient3DWrapper } from "@/components/3d/Ambient3DWrapper";
 import { CursorGlow } from "@/components/ui/CursorGlow";
 import { InitialLoader } from "@/components/ui/InitialLoader";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
@@ -61,7 +60,7 @@ export const metadata: Metadata = {
     template: "%s | Thangavel Thaparithan",
   },
   description:
-    "Interactive 3D developer portfolio of Thangavel Thaparithan (Zynor) — HND Completed (Waiting for Final Results), Full-Stack Web, Android & AI Tool Developer from Batticaloa, Sri Lanka. Creator of Z-EXAM, Z Scan, and co-builder of Scholar Desk.",
+    "Interactive 3D software engineering portfolio of Thangavel Thaparithan (Zynor) — HND in Software Engineering Completed (Waiting for Final Results). Full-Stack Web, Native Android (Kotlin/Jetpack Compose), AI Tools & Quantitative Research. Creator of ZYNOR-humanize, Z-editz, Z Scan & Z-EXAM.",
   keywords: [
     "Thangavel Thaparithan",
     "T. Thaparithan",
@@ -71,17 +70,16 @@ export const metadata: Metadata = {
     "Software Engineer Sri Lanka",
     "Batticaloa Software Developer",
     "Android Kotlin Jetpack Compose Developer",
-    "TypeScript Next.js Developer",
+    "TypeScript Next.js React Developer",
+    "Python FastAPI Developer",
     "Gemini AI Developer",
+    "Data Science SPSS Power BI",
     "ICT Tutor Sri Lanka",
     "Tamil ICT Tutor",
     "thaparithan.com",
   ],
   authors: [{ name: PROFILE.fullName, url: siteUrl }],
   creator: PROFILE.fullName,
-  alternates: {
-    canonical: siteUrl,
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -90,13 +88,13 @@ export const metadata: Metadata = {
     siteName: "Thangavel Thaparithan — ZYNOR",
     title: "Thangavel Thaparithan (Zynor) — Interactive 3D Developer Portfolio",
     description:
-      "HND Completed (Waiting for Final Results) | Full-Stack Web, Android & AI Tool Developer | ZYNOR CREATION & ZYNOR TECH Vision.",
+      "Full-Stack Software Engineer, Android & AI Tool Builder — ZYNOR-humanize, Z-editz, Z Scan, Z-EXAM & Quantitative Security Research.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Thangavel Thaparithan (Zynor) — Interactive 3D Developer Portfolio",
     description:
-      "Beyond Technology. Towards Tomorrow. Full-Stack Web, Android, AI Tool Developer & Independent ICT/Maths Educator.",
+      "Full-Stack Software Engineer, Android (Kotlin/Compose) & AI Tool Builder. HND Completed (Waiting for Final Results).",
   },
   robots: {
     index: true,
@@ -150,12 +148,24 @@ const personJsonLd = {
   knowsLanguage: ["Tamil", "English"],
   knowsAbout: [
     "Software Engineering",
+    "Full-Stack Web Development",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "Python",
+    "FastAPI",
     "Android Development",
     "Kotlin",
     "Jetpack Compose",
-    "TypeScript",
-    "Web Development",
+    "CameraX",
     "Gemini AI Integration",
+    "Docker",
+    "Power BI",
+    "IBM SPSS Statistics",
+    "Supabase",
+    "Firebase",
+    "Cisco Packet Tracer",
     "Data Cleaning & Exploratory Data Analysis",
     "ICT & Mathematics Education",
   ],
@@ -233,7 +243,6 @@ export default function RootLayout({
           <InitialLoader />
           <CursorGlow />
           <ScrollAmbientAura />
-          <Ambient3DWrapper />
           <Navbar />
           <main id="main-content" className="relative z-10">
             {children}

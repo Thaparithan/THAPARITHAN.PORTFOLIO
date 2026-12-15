@@ -46,7 +46,12 @@ export function HeroCoreWrapper() {
     try {
       const canvas = document.createElement("canvas");
       const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-      if (!gl) setWebglReady(false);
+      if (!gl) {
+        setWebglReady(false);
+      } else {
+        // Immediately release probe context so we never leak an extra WebGL context
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+      }
     } catch {
       setWebglReady(false);
     }

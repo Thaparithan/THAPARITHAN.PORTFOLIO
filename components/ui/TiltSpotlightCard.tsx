@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import { cn } from "@/lib/utils";
 import { useReducedMotionPref } from "@/hooks/useReducedMotion";
 
@@ -16,17 +16,20 @@ const SPOTLIGHT_COLOR = {
   emerald: "rgba(16, 185, 129, 0.14)",
 };
 
+/**
+ * Zero-re-render 3D tilt + spotlight card: mutates DOM transform & spotlight CSS directly
+ * via refs so hovering triggers 0 React reconciliations at 60–120Hz.
+ */
 export function TiltSpotlightCard({
   children,
   className,
   accent = "cyan",
-  maxTilt = 6,
+  maxTilt = 5,
   ...rest
 }: TiltSpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotionPref();
-  const [transform, setTransform] = useState("perspective(1000px) rotateX(0deg) rotateY(0deg)");
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, visible: false });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reducedMotion || !cardRef.current) return;
@@ -37,13 +40,20 @@ export function TiltSpotlightCard({
     const rotateY = (px - 0.5) * maxTilt * 2;
     const rotateX = (0.5 - py) * maxTilt * 2;
 
-    setTransform(`perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`);
-    setSpotlight({ x: px * 100, y: py * 100, visible: true });
+    cardRef.current.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    if (spotlightRef.current) {
+      spotlightRef.current.style.opacity = "1";
+      spotlightRef.current.style.background = `radial-gradient(520px circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, ${SPOTLIGHT_COLOR[accent]}, transparent 60%)`;
+    }
   };
 
   const handleMouseLeave = () => {
-    setTransform("perspective(1000px) rotateX(0deg) rotateY(0deg)");
-    setSpotlight((prev) => ({ ...prev, visible: false }));
+    if (cardRef.current) {
+      cardRef.current.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+    }
+    if (spotlightRef.current) {
+      spotlightRef.current.style.opacity = "0";
+    }
   };
 
   return (
@@ -51,7 +61,7 @@ export function TiltSpotlightCard({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ transform }}
+      style={{ transform: "perspective(1000px) rotateX(0deg) rotateY(0deg)" }}
       className={cn(
         "glass-panel relative overflow-hidden rounded-2xl transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-cyan-400/30",
         className
@@ -59,12 +69,9 @@ export function TiltSpotlightCard({
       {...rest}
     >
       <div
+        ref={spotlightRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{
-          opacity: spotlight.visible ? 1 : 0,
-          background: `radial-gradient(520px circle at ${spotlight.x}% ${spotlight.y}%, ${SPOTLIGHT_COLOR[accent]}, transparent 60%)`,
-        }}
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
       />
       <div className="relative z-10 h-full">{children}</div>
     </div>

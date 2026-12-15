@@ -20,14 +20,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
   if (!post) {
-    return { title: "Article Not Found | Thangavel Thaparithan" };
+    return { title: "Article Not Found" };
   }
 
   const siteUrl = getSiteUrl();
   const articleUrl = `${siteUrl}/blog/${post.slug}`;
 
   return {
-    title: `${post.title} | Thangavel Thaparithan`,
+    title: post.title,
     description: post.excerpt,
     keywords: post.tags,
     authors: [{ name: post.author }],
@@ -42,6 +42,13 @@ export async function generateMetadata({
       publishedTime: post.date,
       authors: [post.author],
       tags: post.tags,
+      images: [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [`${siteUrl}/opengraph-image`],
     },
   };
 }
@@ -92,7 +99,9 @@ export default async function BlogArticlePage({
         className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0095B3] hover:underline dark:text-[#00E5FF]"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to All Articles
+        {post.language === "ta"
+          ? "அனைத்து கட்டுரைகளுக்கும் திரும்புக"
+          : "Back to All Articles"}
       </Link>
 
       <header className="mt-6 border-b border-[var(--border-subtle)] pb-8">
@@ -124,7 +133,8 @@ export default async function BlogArticlePage({
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Clock className="h-3.5 w-3.5 text-[#10B981]" />
-            {post.readingTimeMinutes} min read
+            {post.readingTimeMinutes}{" "}
+            {post.language === "ta" ? "நிமிட வாசிப்பு" : "min read"}
           </span>
         </div>
       </header>

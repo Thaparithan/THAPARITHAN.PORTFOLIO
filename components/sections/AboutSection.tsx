@@ -51,7 +51,6 @@ export function AboutSection() {
                   fill
                   sizes="(max-width: 1024px) 100vw, 33vw"
                   className="object-cover object-top transition duration-700 hover:scale-[1.03]"
-                  priority
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050814]/85 via-[#050814]/30 to-transparent" />
                 <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between">

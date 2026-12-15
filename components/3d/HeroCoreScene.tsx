@@ -113,7 +113,24 @@ function ZynorEmblem3D({
   const BEVEL_SIZE = 0.022;
   const FRONT_Z = DEPTH / 2 + BEVEL_THICKNESS + 0.005;
 
-  const obsidianMatRef = useRef<THREE.MeshPhysicalMaterial>(null);
+  const obsidianMat = useMemo(
+    () =>
+      new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(isDark ? "#0A1020" : "#111827"),
+        metalness: 0.82,
+        roughness: 0.22,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.08,
+        reflectivity: 1.0,
+        sheen: 0.7,
+        sheenRoughness: 0.35,
+        sheenColor: new THREE.Color("#22D3EE"),
+        emissive: new THREE.Color("#102542"),
+        emissiveIntensity: 0.18,
+      }),
+    [isDark]
+  );
+
   const outerRimMatRef = useRef<THREE.LineBasicMaterial>(null);
   const innerRimMatRef = useRef<THREE.LineBasicMaterial>(null);
   const trackPulseGroupRef = useRef<THREE.Group>(null);
@@ -208,6 +225,12 @@ function ZynorEmblem3D({
     };
   }, [built]);
 
+  useEffect(() => {
+    return () => {
+      obsidianMat.dispose();
+    };
+  }, [obsidianMat]);
+
   // 2 signal pulses per contour piece (front + opposite phase on back/front) = 8 crisp light pulses tracing the Z
   const trackPulses = useMemo(
     () => [
@@ -231,10 +254,8 @@ function ZynorEmblem3D({
     pulsePhaseRef.current += dt * (1 + h * 1.1);
     const t = pulsePhaseRef.current;
 
-    if (obsidianMatRef.current) {
-      obsidianMatRef.current.emissiveIntensity = THREE.MathUtils.lerp(0.14, 0.42, h);
-      obsidianMatRef.current.clearcoatRoughness = THREE.MathUtils.lerp(0.1, 0.03, h);
-    }
+    obsidianMat.emissiveIntensity = THREE.MathUtils.lerp(0.14, 0.44, h);
+    obsidianMat.clearcoatRoughness = THREE.MathUtils.lerp(0.1, 0.03, h);
     if (outerRimMatRef.current) {
       outerRimMatRef.current.opacity = THREE.MathUtils.lerp(isDark ? 0.72 : 0.62, 1.0, h);
     }
@@ -259,24 +280,9 @@ function ZynorEmblem3D({
 
   return (
     <group scale={0.94}>
-      {/* Extruded 3D Obsidian / Carbon-Glass ZYNOR Emblem Pieces */}
+      {/* Extruded 3D Obsidian / Carbon-Glass ZYNOR Emblem Pieces (1 shared physical material) */}
       {built.geometries.map((geo, idx) => (
-        <mesh key={idx} geometry={geo}>
-          <meshPhysicalMaterial
-            ref={idx === 0 ? obsidianMatRef : undefined}
-            color={isDark ? "#0A1020" : "#111827"}
-            metalness={0.82}
-            roughness={0.22}
-            clearcoat={1.0}
-            clearcoatRoughness={0.08}
-            reflectivity={1.0}
-            sheen={0.7}
-            sheenRoughness={0.35}
-            sheenColor="#22D3EE"
-            emissive="#102542"
-            emissiveIntensity={0.18}
-          />
-        </mesh>
+        <mesh key={idx} geometry={geo} material={obsidianMat} />
       ))}
 
       {/* Crisp Luminous Front & Back Outer Rim Lines */}
@@ -717,7 +723,7 @@ export default function HeroCoreScene({
 
   return (
     <Canvas
-      dpr={[1, 2]}
+      dpr={isMobile ? [1, 1.25] : [1, 1.5]}
       frameloop={inView ? "always" : "never"}
       camera={{ position: [0, 0.08, isMobile ? 7.6 : 6.65], fov: 42 }}
       gl={{

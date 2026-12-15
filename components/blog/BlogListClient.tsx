@@ -126,7 +126,7 @@ export function BlogListClient({ posts }: { posts: BlogPostMeta[] }) {
                 type="button"
                 onClick={() => setSelectedTag((prev) => (prev === tag ? null : tag))}
                 className={cn(
-                  "rounded-md border px-2 py-0.5 font-mono text-[10px] transition",
+                  "min-h-[34px] rounded-md border px-2.5 py-1 font-mono text-xs transition",
                   selectedTag === tag
                     ? "border-violet-400 bg-violet-500/25 text-[var(--text-heading)]"
                     : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-heading)]"

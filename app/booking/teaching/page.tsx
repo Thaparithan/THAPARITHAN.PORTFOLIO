@@ -4,7 +4,7 @@ import { TeachingDirectConnect } from "@/components/booking/DirectInquiryCards";
 import { BilingualSubpageHeader } from "@/components/ui/BilingualSubpageHeader";
 
 export const metadata: Metadata = {
-  title: "Teaching & Tutoring Inquiry | Thangavel Thaparithan",
+  title: "Teaching & Tutoring Inquiry",
   description:
     "Connect directly via WhatsApp (0762000458) or email for ICT (Grade 6–A/L), Mathematics (Grade 6–11), University ICT, Open University ICT Skills Development, and International Tamil ICT tutoring.",
   alternates: {

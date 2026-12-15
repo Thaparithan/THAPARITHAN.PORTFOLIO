@@ -32,7 +32,7 @@ const STATUS_STYLE = {
 };
 
 export function EducationSection() {
-  const { ui, tr } = useLocale();
+  const { locale, ui, tr } = useLocale();
 
   return (
     <section id="education" className="relative py-24 sm:py-28">
@@ -124,7 +124,9 @@ export function EducationSection() {
                   {edu.id === "hnd-se" && (
                     <div className="mt-6 border-t border-[var(--border-subtle)] pt-5">
                       <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#059669] dark:text-[#10B981]">
-                        16 / 16 Completed HND Modules · 4 Semesters
+                        {locale === "ta"
+                          ? "16 / 16 பூர்த்தியான HND பாடத்தொகுதிகள் · 4 பருவங்கள்"
+                          : "16 / 16 Completed HND Modules · 4 Semesters"}
                       </p>
                       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                         {HND_CURRICULUM_SEMESTERS.map((sem) => (

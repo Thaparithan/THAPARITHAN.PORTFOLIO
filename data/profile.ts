@@ -57,12 +57,12 @@ export const PROFILE = {
     },
   ],
   headline: {
-    en: "Software Engineering HND Candidate | Full-Stack Web, Android & AI Tool Developer",
-    ta: "மென்பொருள் பொறியியல் HND பட்டதாரி வேட்பாளர் | Full-Stack வலை, Android & AI கருவி உருவாக்குநர்",
+    en: "Software Engineering HND Completer | Full-Stack Web, Android & AI Developer",
+    ta: "மென்பொருள் பொறியியல் HND நிறைவு | Full-Stack வலை, Android & AI உருவாக்குநர்",
   } satisfies LocalizedText,
   heroTagline: {
-    en: "Building Technology. Creating Possibilities.",
-    ta: "தொழில்நுட்பத்தை உருவாக்குகிறேன். சாத்தியங்களைப் படைக்கிறேன்.",
+    en: "I build offline-first Android apps, full-stack SaaS platforms, and practical AI tools.",
+    ta: "இணையமில்லா Android செயலிகள், முழு-அடுக்கு SaaS தளங்கள் மற்றும் நடைமுறை AI கருவிகளை உருவாக்குகிறேன்.",
   } satisfies LocalizedText,
   educationStatusBadge: {
     en: "HND Completed — Waiting for Final Results",
@@ -73,13 +73,13 @@ export const PROFILE = {
     ta: "மென்பொருள் பொறியியல் பயிற்சி, இளநிலை உருவாக்குநர் பணிகள், சுயாதீன திட்டங்கள் & தொழில்முறை ஒத்துழைப்புகளுக்கு தயாராக உள்ளேன்",
   } satisfies LocalizedText,
   introduction: {
-    en: "I am an aspiring software engineer and independent technology builder (Zynor) passionate about developing practical software solutions across Android, web development, AI-powered applications and data-driven technologies. Through ZYNOR CREATION, I build real applications and digital products published on GitHub — while advancing step by step towards a Data Science Top-Up, Master's in Dubai, PhD, and establishing ZYNOR TECH as a global technology company.",
-    ta: "நான் Android, வலை உருவாக்கம், செயற்கை நுண்ணறிவு (AI) செயலிகள் மற்றும் தரவு சார்ந்த தொழில்நுட்பங்களில் நடைமுறை மென்பொருள் தீர்வுகளை உருவாக்கும் மென்பொருள் பொறியியல் உருவாக்குநர் (Zynor). ZYNOR CREATION மூலம் நடைமுறை செயலிகளை உருவாக்கி GitHub-இல் வெளியிடுவதோடு, Data Science Top-Up, துபாயில் முதுகலைப் பட்டம் (Master's), PhD மற்றும் ZYNOR TECH என்ற உலகளாவிய தொழில்நுட்ப நிறுவனத்தை நோக்கி முன்னேறி வருகிறேன்.",
+    en: "Software Engineering graduate-level HND completer (16/16 Pearson UK modules, awaiting final results) building production-minded software under ZYNOR CREATION — from Dockerized multi-provider AI SaaS and cross-platform video editors to Kotlin/CameraX Android apps, Power BI dashboards, and IBM SPSS security research.",
+    ta: "Pearson UK மென்பொருள் பொறியியல் HND பாடநெறியை (16/16 பாடங்கள், இறுதி முடிவுகள் எதிர்பார்ப்பு) நிறைவு செய்து, ZYNOR CREATION கீழ் Docker AI SaaS, பல-தள காணொளித் தொகுப்பி, Kotlin/CameraX Android செயலிகள், Power BI & IBM SPSS தரவுப் பகுப்பாய்வுத் தீர்வுகளை உருவாக்கி வருகிறேன்.",
   } satisfies LocalizedText,
   roles: [
     {
-      en: "Software Engineering Developer",
-      ta: "மென்பொருள் பொறியியல் உருவாக்குநர்",
+      en: "Full-Stack Software Engineer",
+      ta: "முழு-அடுக்கு மென்பொருள் பொறியாளர்",
     },
     {
       en: "Android Application Developer",
@@ -117,8 +117,8 @@ export const PROFILE = {
         ta: "ZYNOR மென்பொருள் திட்டங்கள்",
       },
       sub: {
-        en: "Z-EXAM · Z Scan · Scholar Desk",
-        ta: "Z-EXAM · Z Scan · Scholar Desk",
+        en: "ZYNOR-humanize · Z-editz · Z Scan · Z-EXAM",
+        ta: "ZYNOR-humanize · Z-editz · Z Scan · Z-EXAM",
       },
     },
     {

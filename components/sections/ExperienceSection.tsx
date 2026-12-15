@@ -16,7 +16,7 @@ const DOT_COLOR = {
 };
 
 export function ExperienceSection() {
-  const { ui, tr } = useLocale();
+  const { locale, ui, tr } = useLocale();
 
   return (
     <section id="experience" className="relative py-24 sm:py-28">
@@ -135,10 +135,14 @@ export function ExperienceSection() {
             <div className="mt-8 border-t border-[var(--border-subtle)] pt-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#6D28D9] dark:text-[#A78BFA]">
-                  ZYNOR KIDS — 6 Completed KDP Educational Books
+                  {locale === "ta"
+                    ? "ZYNOR KIDS — 6 பூர்த்தியான KDP கல்விப் புத்தகங்கள்"
+                    : "ZYNOR KIDS — 6 Completed KDP Educational Books"}
                 </p>
-                <span className="rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-300">
-                  Coloring Books · Alphabet · Math · Handwriting
+                <span className="rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                  {locale === "ta"
+                    ? "வண்ணம் தீட்டல் · எழுத்துகள் · கணிதம் · கையெழுத்து"
+                    : "Coloring Books · Alphabet · Math · Handwriting"}
                 </span>
               </div>
 
@@ -185,11 +189,11 @@ export function ExperienceSection() {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-[#A78BFA]">
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#A78BFA]">
                             <BookMarked className="h-3.5 w-3.5" />
-                            BOOK 0{idx + 2}
+                            {locale === "ta" ? `நூல் 0${idx + 2}` : `BOOK 0${idx + 2}`}
                           </span>
-                          <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 font-mono text-[9px] font-semibold text-[#6D28D9] dark:text-[#A78BFA]">
+                          <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#6D28D9] dark:text-[#A78BFA]">
                             {tr(book.status)}
                           </span>
                         </div>

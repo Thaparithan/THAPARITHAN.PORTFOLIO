@@ -4,7 +4,7 @@ import { FreelanceDirectConnect } from "@/components/booking/DirectInquiryCards"
 import { BilingualSubpageHeader } from "@/components/ui/BilingualSubpageHeader";
 
 export const metadata: Metadata = {
-  title: "Freelance Digital Service Request | Thangavel Thaparithan",
+  title: "Freelance Digital Service Request",
   description:
     "Connect directly via WhatsApp (0759596420) or email (zynor.tta29@gmail.com) for AI-assisted projects, website development, logo & poster design, Word/Excel/PowerPoint services, or ethical document formatting.",
   alternates: {

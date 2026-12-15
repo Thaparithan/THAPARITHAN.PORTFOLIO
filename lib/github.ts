@@ -158,13 +158,20 @@ export async function getMergedProjects(): Promise<GitHubSyncResult> {
     };
   });
 
-  // 2. Append any additional verified public repositories not already manually curated (excluding username profile repo)
+  // 2. Append any additional verified public repositories not already manually curated
+  // Explicitly filter self-referential portfolio repo & alias repos already covered by curated flagship case studies
   const usernameLower = (process.env.GITHUB_USERNAME || "Thaparithan").toLowerCase();
+  const ignoredRepos = new Set([
+    usernameLower,
+    "thaparithan.portfolio",
+    "zscan-android",
+    "zview-feedback-web",
+  ]);
   const autoProjects: Project[] = repos
     .filter(
       (repo) =>
         !matchedNames.has(repo.name.toLowerCase()) &&
-        repo.name.toLowerCase() !== usernameLower &&
+        !ignoredRepos.has(repo.name.toLowerCase()) &&
         !repo.fork
     )
     .slice(0, 12)
