@@ -314,3 +314,564 @@ html:not(.dark) .text-gradient-hero {
   background: var(--bg-surface);
   font-weight: 600;
 }
+
+/* =========================================================================
+   GLOBAL TECHNOLOGY HORIZON — 60FPS PURE SVG + CSS JUMP-ARC ANIMATION (5.6s)
+   Batticaloa -> Dubai HQ (0.4s pause) -> Worldwide Expansion
+   ========================================================================= */
+
+@keyframes horizonDashFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+.horizon-dash-flow {
+  animation: horizonDashFlow 2.6s linear infinite;
+}
+
+/* --- LEG 1: Batticaloa (0%) -> Dubai HQ (34%), pause 0.40s (34% -> 41.2%) --- */
+@keyframes horizonLeg1Orb {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.36, 0.04, 0.2, 1);
+  }
+  2.5% {
+    opacity: 1;
+  }
+  34% {
+    stroke-dashoffset: -100;
+    opacity: 1;
+    stroke: #22D3EE;
+    animation-timing-function: ease-in-out;
+  }
+  37.5% {
+    stroke-dashoffset: -100;
+    opacity: 1;
+    stroke: #FACC15;
+  }
+  41.2% {
+    stroke-dashoffset: -100;
+    opacity: 1;
+    stroke: #FDE68A;
+  }
+  42.2% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes horizonLeg1OrbCore {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.36, 0.04, 0.2, 1);
+  }
+  2.5% {
+    opacity: 1;
+  }
+  34% {
+    stroke-dashoffset: -100;
+    opacity: 1;
+  }
+  41.2% {
+    stroke-dashoffset: -100;
+    opacity: 1;
+  }
+  42.2% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes horizonLeg1Wake {
+  0% {
+    stroke-dashoffset: 30;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.36, 0.04, 0.2, 1);
+  }
+  4% {
+    opacity: 0.46;
+  }
+  34% {
+    stroke-dashoffset: -70;
+    opacity: 0.54;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  39% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes horizonLeg1Trail {
+  0% {
+    stroke-dashoffset: 16;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.36, 0.04, 0.2, 1);
+  }
+  3% {
+    opacity: 0.86;
+  }
+  34% {
+    stroke-dashoffset: -84;
+    opacity: 0.92;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  37.8% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes horizonLeg1CoreTail {
+  0% {
+    stroke-dashoffset: 7;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.36, 0.04, 0.2, 1);
+  }
+  2.5% {
+    opacity: 0.98;
+  }
+  34% {
+    stroke-dashoffset: -93;
+    opacity: 0.98;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  36.6% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+/* --- LEG 2: Launch Dubai HQ (41.2%) -> Worldwide Expansion (74%), fade cleanly (81%) --- */
+@keyframes horizonLeg2Orb {
+  0%,
+  40.4% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  41.2% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    stroke: #FACC15;
+    animation-timing-function: cubic-bezier(0.36, 0.04, 0.2, 1);
+  }
+  58% {
+    stroke: #22D3EE;
+  }
+  74% {
+    stroke-dashoffset: -100;
+    opacity: 1;
+    stroke: #10B981;
+    animation-timing-function: ease-out;
+  }
+  81% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+    stroke: #10B981;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes horizonLeg2OrbCore {
+  0%,
+  40.4% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  41.2% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.36, 0.04, 0.2, 1);
+  }
+  74% {
+    stroke-dashoffset: -100;
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  80.5% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes horizonLeg2Wake {
+  0%,
+  41.2% {
+    stroke-dashoffset: 30;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.36, 0.04, 0.2, 1);
+  }
+  45% {
+    opacity: 0.48;
+  }
+  74% {
+    stroke-dashoffset: -70;
+    opacity: 0.56;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  79.5% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes horizonLeg2Trail {
+  0%,
+  41.2% {
+    stroke-dashoffset: 16;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.36, 0.04, 0.2, 1);
+  }
+  44% {
+    opacity: 0.88;
+  }
+  74% {
+    stroke-dashoffset: -84;
+    opacity: 0.92;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  78% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes horizonLeg2CoreTail {
+  0%,
+  41.2% {
+    stroke-dashoffset: 7;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.36, 0.04, 0.2, 1);
+  }
+  43.5% {
+    opacity: 0.98;
+  }
+  74% {
+    stroke-dashoffset: -93;
+    opacity: 0.98;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  76.8% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+/* --- SYNCED MILESTONE SONAR SHOCKWAVES (5.6s master timeline) --- */
+@keyframes horizonRippleBatticaloa1 {
+  0% {
+    transform: scale(1);
+    opacity: 0.92;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  22% {
+    transform: scale(4.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(4.8);
+    opacity: 0;
+  }
+}
+
+@keyframes horizonRippleBatticaloa2 {
+  0%,
+  3.5% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  4% {
+    transform: scale(1);
+    opacity: 0.58;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  27% {
+    transform: scale(5.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(5.8);
+    opacity: 0;
+  }
+}
+
+@keyframes horizonRippleDubai1 {
+  0%,
+  33.5% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  34% {
+    transform: scale(1);
+    opacity: 0.95;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  56% {
+    transform: scale(5.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(5.4);
+    opacity: 0;
+  }
+}
+
+@keyframes horizonRippleDubai2 {
+  0%,
+  40.5% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  41.2% {
+    transform: scale(1);
+    opacity: 0.72;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  63% {
+    transform: scale(6.3);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(6.3);
+    opacity: 0;
+  }
+}
+
+@keyframes horizonRippleGlobal1 {
+  0%,
+  73.5% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  74% {
+    transform: scale(1);
+    opacity: 0.95;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  95% {
+    transform: scale(6.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(6.2);
+    opacity: 0;
+  }
+}
+
+@keyframes horizonRippleGlobal2 {
+  0%,
+  77.5% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  78% {
+    transform: scale(1);
+    opacity: 0.62;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  99% {
+    transform: scale(7.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(7.5);
+    opacity: 0;
+  }
+}
+
+/* --- SYNCED SUBTLE LABEL GLOWS --- */
+@keyframes horizonLabelBatticaloa {
+  0% {
+    filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.85));
+  }
+  18%,
+  100% {
+    filter: drop-shadow(0 0 0px rgba(34, 211, 238, 0));
+  }
+}
+
+@keyframes horizonLabelDubai {
+  0%,
+  32% {
+    filter: drop-shadow(0 0 0px rgba(250, 204, 21, 0));
+  }
+  35%,
+  44% {
+    filter: drop-shadow(0 0 11px rgba(250, 204, 21, 0.9));
+  }
+  58%,
+  100% {
+    filter: drop-shadow(0 0 0px rgba(250, 204, 21, 0));
+  }
+}
+
+@keyframes horizonLabelGlobal {
+  0%,
+  72% {
+    filter: drop-shadow(0 0 0px rgba(16, 185, 129, 0));
+  }
+  76%,
+  86% {
+    filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.88));
+  }
+  98%,
+  100% {
+    filter: drop-shadow(0 0 0px rgba(16, 185, 129, 0));
+  }
+}
+
+.horizon-leg1-orb-halo {
+  animation: horizonLeg1Orb 5.6s linear infinite;
+}
+.horizon-leg1-orb-core {
+  animation: horizonLeg1OrbCore 5.6s linear infinite;
+}
+.horizon-leg1-wake {
+  animation: horizonLeg1Wake 5.6s linear infinite;
+}
+.horizon-leg1-trail {
+  animation: horizonLeg1Trail 5.6s linear infinite;
+}
+.horizon-leg1-core-tail {
+  animation: horizonLeg1CoreTail 5.6s linear infinite;
+}
+
+.horizon-leg2-orb-halo {
+  animation: horizonLeg2Orb 5.6s linear infinite;
+}
+.horizon-leg2-orb-core {
+  animation: horizonLeg2OrbCore 5.6s linear infinite;
+}
+.horizon-leg2-wake {
+  animation: horizonLeg2Wake 5.6s linear infinite;
+}
+.horizon-leg2-trail {
+  animation: horizonLeg2Trail 5.6s linear infinite;
+}
+.horizon-leg2-core-tail {
+  animation: horizonLeg2CoreTail 5.6s linear infinite;
+}
+
+.horizon-ripple-batticaloa-1 {
+  animation: horizonRippleBatticaloa1 5.6s linear infinite;
+  will-change: transform, opacity;
+}
+.horizon-ripple-batticaloa-2 {
+  animation: horizonRippleBatticaloa2 5.6s linear infinite;
+  will-change: transform, opacity;
+}
+.horizon-ripple-dubai-1 {
+  animation: horizonRippleDubai1 5.6s linear infinite;
+  will-change: transform, opacity;
+}
+.horizon-ripple-dubai-2 {
+  animation: horizonRippleDubai2 5.6s linear infinite;
+  will-change: transform, opacity;
+}
+.horizon-ripple-global-1 {
+  animation: horizonRippleGlobal1 5.6s linear infinite;
+  will-change: transform, opacity;
+}
+.horizon-ripple-global-2 {
+  animation: horizonRippleGlobal2 5.6s linear infinite;
+  will-change: transform, opacity;
+}
+
+.horizon-label-batticaloa {
+  animation: horizonLabelBatticaloa 5.6s ease-out infinite;
+}
+.horizon-label-dubai {
+  animation: horizonLabelDubai 5.6s ease-out infinite;
+}
+.horizon-label-global {
+  animation: horizonLabelGlobal 5.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horizon-dash-flow,
+  .horizon-leg1-orb-halo,
+  .horizon-leg1-orb-core,
+  .horizon-leg1-wake,
+  .horizon-leg1-trail,
+  .horizon-leg1-core-tail,
+  .horizon-leg2-orb-halo,
+  .horizon-leg2-orb-core,
+  .horizon-leg2-wake,
+  .horizon-leg2-trail,
+  .horizon-leg2-core-tail,
+  .horizon-ripple-batticaloa-1,
+  .horizon-ripple-batticaloa-2,
+  .horizon-ripple-dubai-1,
+  .horizon-ripple-dubai-2,
+  .horizon-ripple-global-1,
+  .horizon-ripple-global-2,
+  .horizon-label-batticaloa,
+  .horizon-label-dubai,
+  .horizon-label-global {
+    animation: none !important;
+  }
+
+  .horizon-leg1-orb-halo,
+  .horizon-leg1-orb-core,
+  .horizon-leg1-wake,
+  .horizon-leg1-trail,
+  .horizon-leg1-core-tail,
+  .horizon-leg2-orb-halo,
+  .horizon-leg2-orb-core,
+  .horizon-leg2-wake,
+  .horizon-leg2-trail,
+  .horizon-leg2-core-tail,
+  .horizon-ripple-batticaloa-1,
+  .horizon-ripple-batticaloa-2,
+  .horizon-ripple-dubai-1,
+  .horizon-ripple-dubai-2,
+  .horizon-ripple-global-1,
+  .horizon-ripple-global-2 {
+    opacity: 0 !important;
+  }
+}

@@ -8,7 +8,6 @@ import {
   Building2,
   CheckCircle2,
   Compass,
-  Globe,
   Info,
   Quote,
   Sparkles,
@@ -26,6 +25,7 @@ import { useLocale } from "@/hooks/useLocale";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltSpotlightCard } from "@/components/ui/TiltSpotlightCard";
 import { ZynorLogo } from "@/components/ui/ZynorLogo";
+import { GlobalTrajectoryArc } from "@/components/ui/GlobalTrajectoryArc";
 import { cn } from "@/lib/utils";
 
 export function JourneyVisionSection() {
@@ -133,68 +133,8 @@ export function JourneyVisionSection() {
                 </div>
               </div>
 
-              {/* Stylized World Horizon Connection SVG: Batticaloa -> Dubai -> Global */}
-              <div className="mt-8 rounded-2xl border border-white/10 bg-[#070C1D]/75 p-4 backdrop-blur-md sm:p-6">
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-300">
-                    <Globe className="h-3.5 w-3.5" />
-                    <span>{ui.journey.mapCaption}</span>
-                  </div>
-                  <span className="hidden font-mono text-[10px] text-slate-400 sm:inline">
-                    DUBAI HQ · GLOBAL EXPANSION VISION
-                  </span>
-                </div>
-
-                <svg
-                  viewBox="0 0 960 150"
-                  role="img"
-                  aria-label="Global vision trajectory from Batticaloa Sri Lanka to Dubai UAE and global markets"
-                  className="h-28 w-full sm:h-32"
-                >
-                  <defs>
-                    <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#00E5FF" />
-                      <stop offset="52%" stopColor="#A78BFA" />
-                      <stop offset="100%" stopColor="#10B981" />
-                    </linearGradient>
-                  </defs>
-                  <line x1="20" y1="110" x2="940" y2="110" stroke="rgba(255,255,255,0.08)" strokeDasharray="4 6" />
-                  <line x1="20" y1="60" x2="940" y2="60" stroke="rgba(255,255,255,0.05)" strokeDasharray="4 6" />
-
-                  <path
-                    d="M 135 106 Q 315 18 495 72"
-                    fill="none"
-                    stroke="url(#routeGrad)"
-                    strokeWidth="2.4"
-                    strokeDasharray="6 4"
-                  />
-                  <path
-                    d="M 495 72 Q 670 16 835 66"
-                    fill="none"
-                    stroke="url(#routeGrad)"
-                    strokeWidth="2.4"
-                    strokeDasharray="6 4"
-                  />
-
-                  <circle cx="135" cy="106" r="14" fill="#00E5FF" fillOpacity="0.16" />
-                  <circle cx="135" cy="106" r="6" fill="#00E5FF" />
-                  <text x="135" y="136" textAnchor="middle" fill="#F8FAFC" fontSize="12" fontWeight="700">
-                    Batticaloa, Sri Lanka
-                  </text>
-
-                  <circle cx="495" cy="72" r="18" fill="#A78BFA" fillOpacity="0.18" />
-                  <circle cx="495" cy="72" r="7" fill="#FDE68A" />
-                  <text x="495" y="106" textAnchor="middle" fill="#FDE68A" fontSize="13" fontWeight="700">
-                    Dubai, UAE · Master&apos;s &amp; ZYNOR TECH HQ
-                  </text>
-
-                  <circle cx="835" cy="66" r="15" fill="#10B981" fillOpacity="0.18" />
-                  <circle cx="835" cy="66" r="6" fill="#10B981" />
-                  <text x="835" y="100" textAnchor="middle" fill="#A7F3D0" fontSize="12" fontWeight="700">
-                    Worldwide Expansion
-                  </text>
-                </svg>
-              </div>
+              {/* Live 60fps Animated World Horizon Jump-Arc Card: Batticaloa -> Dubai -> Global */}
+              <GlobalTrajectoryArc caption={ui.journey.mapCaption} />
             </div>
           </div>
 
