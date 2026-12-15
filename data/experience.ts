@@ -359,7 +359,7 @@ export const FREELANCING_SECTION = {
       ta: "கூட்டு முயற்சி தளம் · நண்பருடன் இணைந்து உருவாக்கப்பட்டு நிர்வகிக்கப்படுகிறது",
     },
     url: "https://scholar-desk-alpha.vercel.app",
-    screenshot: "/projects/scholar-desk.png",
+    screenshot: "/projects/real-scholar-desk.jpg",
     description: {
       en: "Scholar Desk is a dedicated online platform that I developed and currently co-manage together with a friend to organize university-related academic support and digital services. Growing out of my earlier independent freelancing, it structures service requests into a cleaner, more accessible digital workflow.",
       ta: "Scholar Desk என்பது பல்கலைக்கழகம் சார்ந்த கல்வி ஆதரவு மற்றும் டிஜிட்டல் சேவைகளை ஒழுங்கமைத்து வழங்க, எனது நண்பருடன் இணைந்து நான் உருவாக்கி நிர்வகிக்கும் இணையத் தளமாகும். முன்னர் சுயாதீனமாக வழங்கி வந்த சேவைகளை முறையான இணையப் பணிப்பாய்வாக மேம்படுத்தும் அடுத்த கட்ட முயற்சி இதுவாகும்.",

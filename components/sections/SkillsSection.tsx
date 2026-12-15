@@ -103,20 +103,30 @@ export function SkillsSection() {
                   </div>
                 </div>
 
-                {/* Technology Nodes — zero fake percentages */}
-                <div className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {/* Technology Nodes — full readable labels, zero truncation */}
+                <div
+                  className={cn(
+                    "mt-6 grid gap-3",
+                    visibleCategories.length === 1 ||
+                      (selectedId === "all" &&
+                        idx === SKILL_CATEGORIES.length - 1 &&
+                        SKILL_CATEGORIES.length % 2 === 1)
+                      ? "sm:grid-cols-2 lg:grid-cols-3"
+                      : "sm:grid-cols-2"
+                  )}
+                >
                   {category.skills.map((skill) => (
                     <div
                       key={skill.name}
-                      className="group flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/45 p-3 transition hover:border-cyan-400/40 hover:bg-[var(--bg-primary)]/75"
+                      className="group flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/45 p-3.5 transition hover:border-cyan-400/40 hover:bg-[var(--bg-primary)]/75"
                     >
                       <TechIcon iconKey={skill.iconKey} />
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-[var(--text-heading)]">
+                        <p className="text-sm font-semibold leading-snug text-[var(--text-heading)]">
                           {skill.name}
                         </p>
                         {skill.tag && (
-                          <p className="truncate font-mono text-[10px] text-[#0095B3] dark:text-[#00E5FF]">
+                          <p className="mt-0.5 font-mono text-[10px] text-[#0095B3] dark:text-[#00E5FF]">
                             {tr(skill.tag)}
                           </p>
                         )}

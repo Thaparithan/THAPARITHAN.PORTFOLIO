@@ -101,11 +101,11 @@ export function JourneyVisionSection() {
           {/* Dubai Atmospheric Skyline Backdrop */}
           <div className="relative min-h-[380px] w-full overflow-hidden sm:min-h-[460px]">
             <Image
-              src="/assets/dubai-vision.jpg"
-              alt="Futuristic Dubai skyline vision for ZYNOR TECH"
+              src="/assets/dubai-skyline-real.jpg"
+              alt="Photorealistic Dubai Burj Khalifa skyline at night for ZYNOR TECH vision"
               fill
               sizes="100vw"
-              className="object-cover object-center opacity-70"
+              className="object-cover object-center opacity-80"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#050814]/88 via-[#050814]/60 to-[#050814]" />
 

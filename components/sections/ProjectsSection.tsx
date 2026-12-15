@@ -157,6 +157,7 @@ export function ProjectsSection({ projects, liveSynced, syncedAt }: ProjectsSect
                         className="object-cover transition duration-700 group-hover:scale-105"
                         priority={idx === 0}
                       />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050814]/80 via-[#050814]/10 to-[#050814]/45" />
                       <div className="absolute top-3 left-3 flex items-center gap-2">
                         <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-cyan-400/50 bg-[#050814]/85 font-mono text-xs font-bold text-[#00E5FF] backdrop-blur-md">
                           0{idx + 1}
@@ -302,6 +303,7 @@ export function ProjectsSection({ projects, liveSynced, syncedAt }: ProjectsSect
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover transition duration-700 group-hover:scale-105"
                     />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050814]/80 via-[#050814]/10 to-[#050814]/45" />
                     <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
                       <span className="rounded-full border border-white/15 bg-[#050814]/80 px-2.5 py-1 font-mono text-[10px] font-semibold text-cyan-300 backdrop-blur-md">
                         {ui.projects.categories[project.category]}

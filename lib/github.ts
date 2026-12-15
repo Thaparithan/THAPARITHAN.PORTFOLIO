@@ -194,7 +194,7 @@ export async function getMergedProjects(): Promise<GitHubSyncResult> {
         },
         category: inferCategory(repo),
         technologies: techs.length > 0 ? techs : ["GitHub"],
-        screenshot: "/projects/github-default.png",
+        screenshot: "/projects/real-github-default.jpg",
         githubUrl: repo.html_url,
         repoName: repo.name,
         origin: "github",
