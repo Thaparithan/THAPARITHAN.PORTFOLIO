@@ -176,6 +176,53 @@ export const EDUCATION_TIMELINE: EducationItem[] = [
   },
 ];
 
+export const HND_CURRICULUM_SEMESTERS: {
+  semester: string;
+  title: LocalizedText;
+  modules: string[];
+}[] = [
+  {
+    semester: "SEM 01",
+    title: { en: "Core Engineering Foundations", ta: "பொறியியல் அடிப்படைகள்" },
+    modules: [
+      "Unit 01 · Programming (C# & Python)",
+      "Unit 02 · Networking (Cisco Packet Tracer)",
+      "Unit 03 · Professional Practice",
+      "Unit 04 · Database Design & Development (SQL Server)",
+    ],
+  },
+  {
+    semester: "SEM 02",
+    title: { en: "Systems, Security & Full-Stack Web", ta: "அமைப்புகள், பாதுகாப்பு & வலை உருவாக்கம்" },
+    modules: [
+      "Unit 05 · Security (Risk & Defense)",
+      "Unit 06 · Planning a Computing Project (AI Security)",
+      "Unit 09 · Software Development Life Cycle (SDLC)",
+      "Unit 13 · Web Design & Development (PHP & MySQL)",
+    ],
+  },
+  {
+    semester: "SEM 03",
+    title: { en: "Analytics, UX & Systems Analysis", ta: "தரவுப் பகுப்பாய்வு, UX & அமைப்புப் பகுப்பாய்வு" },
+    modules: [
+      "Unit 16 · Computing Research Project (Part I)",
+      "Unit 17 · Business Process Support (Power BI)",
+      "Unit 35 · System Analysis & Design (SAD)",
+      "UIED · User Interface & Experience Design",
+    ],
+  },
+  {
+    semester: "SEM 04",
+    title: { en: "Algorithms, Research & Design Patterns", ta: "வழிமுறைகள், SPSS ஆராய்ச்சி & OOP வடிவமைப்பு" },
+    modules: [
+      "Unit 16 · Computing Research Project (IBM SPSS + A3 Poster)",
+      "Unit 18 · Discrete Mathematics (Graph & Group Theory)",
+      "Unit 19 · Data Structures & Algorithms (Java LinkedList)",
+      "Unit 20 · Advanced Programming Design Patterns (Python CLI)",
+    ],
+  },
+];
+
 export const ACADEMIC_VISION_STEPS: { step: string; label: LocalizedText; note: LocalizedText }[] = [
   {
     step: "01",

@@ -34,6 +34,13 @@ export interface GitHubMeta {
   topics?: string[];
 }
 
+export interface ProjectDeliverable {
+  src: string;
+  title: LocalizedText;
+  caption: LocalizedText;
+  pdfUrl?: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -42,6 +49,8 @@ export interface Project {
   category: Exclude<ProjectCategory, "All Projects">;
   technologies: string[];
   screenshot: string;
+  platformBadges?: string[];
+  deliverables?: ProjectDeliverable[];
   githubUrl?: string;
   liveUrl?: string;
   repoName?: string;

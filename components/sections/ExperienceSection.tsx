@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { BookOpen, Briefcase, CheckCircle2, Sparkles } from "lucide-react";
+import { BookMarked, BookOpen, Briefcase, CheckCircle2, Sparkles } from "lucide-react";
 import { EXPERIENCE_TIMELINE, KDP_PUBLISHING } from "@/data/experience";
 import { useLocale } from "@/hooks/useLocale";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -127,6 +128,84 @@ export function ExperienceSection() {
                     <span>{tr(activity)}</span>
                   </div>
                 ))}
+              </div>
+            </div>
+
+            {/* Verified 6-Book ZYNOR KIDS Catalog */}
+            <div className="mt-8 border-t border-[var(--border-subtle)] pt-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#6D28D9] dark:text-[#A78BFA]">
+                  ZYNOR KIDS — 6 Completed KDP Educational Books
+                </p>
+                <span className="rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                  Coloring Books · Alphabet · Math · Handwriting
+                </span>
+              </div>
+
+              <div className="grid gap-4 lg:grid-cols-12">
+                {/* Featured Real Cover Card: My First Animals Coloring Book */}
+                {KDP_PUBLISHING.publishedBooks[0] && (
+                  <div className="flex flex-col overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-violet-500/[0.06] to-transparent sm:flex-row lg:col-span-5 lg:flex-col">
+                    {KDP_PUBLISHING.publishedBooks[0].coverImage && (
+                      <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden bg-[#050814] sm:w-44 lg:aspect-[4/3] lg:w-full">
+                        <Image
+                          src={KDP_PUBLISHING.publishedBooks[0].coverImage}
+                          alt="My First Animals Coloring Book by ZYNOR KIDS"
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 35vw"
+                          className="object-cover object-top"
+                        />
+                      </div>
+                    )}
+                    <div className="flex flex-1 flex-col justify-between p-4">
+                      <div>
+                        <span className="inline-block rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                          {tr(KDP_PUBLISHING.publishedBooks[0].status)}
+                        </span>
+                        <h4 className="mt-2 font-display text-base font-bold text-[var(--text-heading)]">
+                          {KDP_PUBLISHING.publishedBooks[0].title}
+                        </h4>
+                        <p className="mt-1 text-xs text-[var(--text-body)]">
+                          {tr(KDP_PUBLISHING.publishedBooks[0].subtitle)}
+                        </p>
+                      </div>
+                      <p className="mt-3 font-mono text-[10px] text-[var(--text-muted)]">
+                        {KDP_PUBLISHING.publishedBooks[0].format}
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Remaining 5 Verified Titles */}
+                <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+                  {KDP_PUBLISHING.publishedBooks.slice(1).map((book, idx) => (
+                    <div
+                      key={book.title}
+                      className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/45 p-4 transition hover:border-violet-400/40"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-[#A78BFA]">
+                            <BookMarked className="h-3.5 w-3.5" />
+                            BOOK 0{idx + 2}
+                          </span>
+                          <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 font-mono text-[9px] font-semibold text-[#6D28D9] dark:text-[#A78BFA]">
+                            {tr(book.status)}
+                          </span>
+                        </div>
+                        <h4 className="mt-2 font-display text-sm font-bold text-[var(--text-heading)]">
+                          {book.title}
+                        </h4>
+                        <p className="mt-1 text-xs text-[var(--text-body)]">
+                          {tr(book.subtitle)}
+                        </p>
+                      </div>
+                      <p className="mt-3 border-t border-[var(--border-subtle)] pt-2 font-mono text-[10px] text-[var(--text-muted)]">
+                        {book.format}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 

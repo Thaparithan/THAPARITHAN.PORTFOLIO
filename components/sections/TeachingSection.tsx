@@ -130,6 +130,40 @@ export function TeachingSection() {
           </div>
         </div>
 
+        {/* Original Authored Study Guides & Assessment Design */}
+        <div className="glass-panel mt-8 rounded-2xl p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-[#6D28D9] dark:text-[#A78BFA]">
+              <FileText className="h-4 w-4" />
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em]">
+                Original Authored Study Guides &amp; Assessment Design
+              </h3>
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+              University Guides · School &amp; Montessori Papers
+            </span>
+          </div>
+
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {TEACHING_SECTION.authoredMaterials.map((mat) => (
+              <div
+                key={mat.title.en}
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/45 p-5"
+              >
+                <span className="inline-block rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#0095B3] dark:text-[#00E5FF]">
+                  {tr(mat.badge)}
+                </span>
+                <h4 className="mt-2.5 font-display text-sm font-bold text-[var(--text-heading)]">
+                  {tr(mat.title)}
+                </h4>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--text-body)]">
+                  {tr(mat.summary)}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Philosophy Quote + Direct Teaching Contact + Strengths */}
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
           <div className="rounded-2xl border border-violet-500/35 bg-gradient-to-br from-violet-500/12 via-cyan-500/[0.06] to-transparent p-6 backdrop-blur-xl sm:p-8 lg:col-span-7">

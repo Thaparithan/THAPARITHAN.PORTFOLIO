@@ -315,6 +315,41 @@ export const TEACHING_SECTION = {
     { en: "Communication Skills", ta: "தொடர்பாடல் திறன்" },
     { en: "Adaptability Across Subjects", ta: "பல்வேறு பாடங்களுக்கான தகவமைப்பு" },
   ] satisfies LocalizedText[],
+  authoredMaterials: [
+    {
+      badge: { en: "University Study Guides", ta: "பல்கலைக்கழக வழிகாட்டிகள்" },
+      title: {
+        en: "Database Systems (ER & EER Modeling) — Original Q&A & Lecture Decks",
+        ta: "தரவுத்தள அமைப்புகள் (ER & EER மாதிரி) — சொந்த Q&A & விளக்கக்காட்சிகள்",
+      },
+      summary: {
+        en: "Authored structured English study guides, ER/EER diagram Q&A handbooks, and lecture presentation decks supporting state university undergraduate Database Systems (CSC1223) learners.",
+        ta: "பல்கலைக்கழக தரவுத்தளப் பாடத்திற்காக (CSC1223) ER/EER வரைபட வினா-விடைக் கையேடுகள் மற்றும் பாட விளக்கக்காட்சிகளைச் சொந்தமாக உருவாக்கியுள்ளேன்.",
+      },
+    },
+    {
+      badge: { en: "Programming Mentorship", ta: "நிரலாக்க வழிகாட்டல்" },
+      title: {
+        en: "Object-Oriented Programming (Java) — Practical & Q&A Handbooks",
+        ta: "பொருள் நோக்கு நிரலாக்கம் (Java OOP) — செய்முறை & வினா-விடை வழிகாட்டி",
+      },
+      summary: {
+        en: "Prepared step-by-step Java OOP practical guides, solved conceptual Q&A booklets, and Computer Science fundamentals summaries (OS, CPU, Memory, Linux/UNIX, Networking).",
+        ta: "Java OOP செய்முறைக் கையேடுகள், வினா-விடைத் தொகுப்புகள் மற்றும் கணினி அறிவியல் அடிப்படைக் குறிப்புகளை (OS, CPU, Linux, Networking) உருவாக்கியுள்ளேன்.",
+      },
+    },
+    {
+      badge: { en: "Assessment Authoring", ta: "வினாத்தாள் வடிவமைப்பு" },
+      title: {
+        en: "Bilingual School & Early-Childhood Exam Papers + Marking Schemes",
+        ta: "இருமொழி பாடசாலை & முன்பள்ளி வினாத்தாள்கள் + மதிப்பீட்டுத் திட்டங்கள்",
+      },
+      summary: {
+        en: "Designed print-ready Tamil & English term exam papers and marking schemes across early-childhood (Ages 3–5), primary grades (Grade 1–2), and Grade 10 multi-subject archives powering Z-EXAM.",
+        ta: "முன்பள்ளி (வயது 3–5), ஆரம்பப் பிரிவு (தரம் 1–2) மற்றும் தரம் 10 பல-பாடத் தேர்வுகளுக்கான அச்சுக்குத் தயாரான தமிழ்/ஆங்கில வினாத்தாள்கள் & மதிப்பீட்டுத் திட்டங்கள்.",
+      },
+    },
+  ],
   disclaimer: {
     en: "All teaching activities are conducted as independent tutoring and personalized educational support — not institutional employment.",
     ta: "அனைத்து கற்பித்தல் நடவடிக்கைகளும் சுயாதீன ஆசிரியர் சேவை மற்றும் தனிப்பயன் கல்வி ஆதரவாக வழங்கப்படுகின்றன.",
@@ -404,13 +439,64 @@ export const KDP_PUBLISHING = {
     { en: "Exploring product presentation, market research, and self-publishing workflows", ta: "தயாரிப்பு விளக்கம், சந்தை ஆய்வு & சுய-பதிப்பு பணிப்பாய்வுகள்" },
   ] satisfies LocalizedText[],
   catalogNote: {
-    en: "Verified published titles under zynor kids can be linked here as catalog entries are formally added — no fabricated sales figures, rankings, or titles are shown.",
-    ta: "zynor kids பெயரில் வெளியிடப்படும் சரிபார்க்கப்பட்ட புத்தகப் பட்டியல்கள் மட்டுமே இங்கு சேர்க்கப்படும் — கற்பனையான விற்பனை எண்களோ தரவரிசைகளோ காட்டப்படாது.",
+    en: "All 6 children's titles below are verified completed KDP book packages (print-ready covers, interiors, and QC checks) created under zynor kids — no fabricated sales figures, rankings, or unverified Amazon links are displayed.",
+    ta: "கீழே காட்டப்பட்டுள்ள 6 புத்தகங்களும் zynor kids பெயரில் முழுமையாக வடிவமைக்கப்பட்ட அச்சுக்குத் தயாரான KDP தொகுப்புகள் ஆகும் — கற்பனையான விற்பனை எண்களோ தரவரிசைகளோ காட்டப்படாது.",
   },
-  publishedBooks: [] as {
-    title: string;
-    subtitle?: string;
-    amazonUrl: string;
-    format: string;
-  }[],
+  publishedBooks: [
+    {
+      title: "My First Animals Coloring Book",
+      subtitle: {
+        en: "50 Cute & Easy Animal Coloring Pages · Ages 3–8",
+        ta: "50 எளிய விலங்கு வண்ணம் தீட்டும் பக்கங்கள் · வயது 3–8",
+      },
+      status: { en: "Print-Ready KDP Edition", ta: "அச்சுக்குத் தயாரான KDP பதிப்பு" },
+      format: "8.5 × 11 in · Paperback Interior + Full Wrap Cover + QC",
+      coverImage: "/assets/kdp-animals-cover.jpg",
+    },
+    {
+      title: "My First ABC Coloring Book",
+      subtitle: {
+        en: "Early Alphabet Recognition & Coloring Edition",
+        ta: "ஆரம்ப ஆங்கில எழுத்து அறிமுகம் & வண்ணப் புத்தகம்",
+      },
+      status: { en: "Print-Ready KDP Edition", ta: "அச்சுக்குத் தயாரான KDP பதிப்பு" },
+      format: "Paperback Interior + Cover + KDP Publishing Info & QC",
+    },
+    {
+      title: "My First Numbers Coloring Book",
+      subtitle: {
+        en: "Foundational Number Learning & Coloring Edition",
+        ta: "எண்கள் கற்றல் & வண்ணம் தீட்டும் பயிற்சிப் புத்தகம்",
+      },
+      status: { en: "Print-Ready KDP Edition", ta: "அச்சுக்குத் தயாரான KDP பதிப்பு" },
+      format: "Paperback Interior + Cover + Metadata & QC Report",
+    },
+    {
+      title: "ZYNOR Kids Alphabet Workbook",
+      subtitle: {
+        en: "Guided Letter Tracing & Early Literacy Practice",
+        ta: "ஆங்கில எழுத்துப் பயிற்சி & வாசிப்பு அடிப்படை ஏடு",
+      },
+      status: { en: "Print-Ready KDP Edition", ta: "அச்சுக்குத் தயாரான KDP பதிப்பு" },
+      format: "Activity Workbook · Cover + Print-Ready Interior PDF",
+    },
+    {
+      title: "ZYNOR Kids Math Workbook",
+      subtitle: {
+        en: "Early Numeracy, Counting & Arithmetic Exercises",
+        ta: "ஆரம்ப கணிதம், எண்ணுதல் & கூட்டல்-கழித்தல் பயிற்சி ஏடு",
+      },
+      status: { en: "Print-Ready KDP Edition", ta: "அச்சுக்குத் தயாரான KDP பதிப்பு" },
+      format: "Activity Workbook · Cover + Print-Ready Interior PDF",
+    },
+    {
+      title: "ZYNOR Kids Handwriting Workbook",
+      subtitle: {
+        en: "Structured Penmanship & Guided Writing Practice",
+        ta: "அழகான கையெழுத்துப் பயிற்சி ஏடு",
+      },
+      status: { en: "Print-Ready KDP Edition", ta: "அச்சுக்குத் தயாரான KDP பதிப்பு" },
+      format: "Activity Workbook · Cover + Print-Ready Interior PDF",
+    },
+  ],
 };

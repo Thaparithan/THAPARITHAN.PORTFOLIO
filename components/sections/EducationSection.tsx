@@ -16,6 +16,7 @@ import {
   ACADEMIC_VISION_STEPS,
   ACHIEVEMENT_ITEMS,
   EDUCATION_TIMELINE,
+  HND_CURRICULUM_SEMESTERS,
   LEADERSHIP_ITEMS,
 } from "@/data/education";
 import { useLocale } from "@/hooks/useLocale";
@@ -117,6 +118,39 @@ export function EducationSection() {
                           {tr(hl)}
                         </span>
                       ))}
+                    </div>
+                  )}
+
+                  {edu.id === "hnd-se" && (
+                    <div className="mt-6 border-t border-[var(--border-subtle)] pt-5">
+                      <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#059669] dark:text-[#10B981]">
+                        16 / 16 Completed HND Modules · 4 Semesters
+                      </p>
+                      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        {HND_CURRICULUM_SEMESTERS.map((sem) => (
+                          <div
+                            key={sem.semester}
+                            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/45 p-3.5"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-mono text-[10px] font-bold tracking-[0.2em] text-[#0095B3] dark:text-[#00E5FF]">
+                                {sem.semester}
+                              </span>
+                            </div>
+                            <p className="mt-1 font-display text-xs font-bold text-[var(--text-heading)]">
+                              {tr(sem.title)}
+                            </p>
+                            <ul className="mt-2 space-y-1 text-[11px] leading-snug text-[var(--text-body)]">
+                              {sem.modules.map((mod) => (
+                                <li key={mod} className="flex items-start gap-1.5">
+                                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#10B981]" />
+                                  <span>{mod}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </TiltSpotlightCard>

@@ -1,0 +1,40 @@
+---
+title: "Engineering a BYOK Multi-Provider AI SaaS with Smart Failover & AES-256-GCM"
+excerpt: "Architectural lessons from building ZYNOR-HUMANIZE: how Bring-Your-Own-API-Key encryption, automatic failover routing across OpenRouter, Gemini & Claude, and Free-Only safeguards keep AI SaaS reliable."
+date: "2026-12-14"
+category: "AI"
+tags: ["AI Architecture", "BYOK", "Node.js", "Firebase", "Security", "ZYNOR"]
+language: "en"
+featured: true
+author: "Thangavel Thaparithan"
+---
+
+## Why Bring-Your-Own-API-Key (BYOK) Changes AI Software Design
+
+When building **ZYNOR-HUMANIZE**, I wanted to create a transparent AI writing improvement studio for students, creators, and professionals without forcing users into opaque markup subscriptions or a single fragile AI provider.
+
+A **Bring-Your-Own-API-Key (BYOK)** architecture solves that problem cleanly — users plug in their own keys across **OpenRouter**, **Google Gemini**, and **Anthropic Claude** — but it immediately raises two serious engineering requirements: **key security** and **failover resilience**.
+
+## 1. Zero-Trust Key Security (AES-256-GCM + Ephemeral Mode)
+
+Storing user API keys carelessly is unacceptable in production software. In ZYNOR-HUMANIZE, every key lifecycle follows strict defense-in-depth rules:
+
+- **Versioned AES-256-GCM Encryption:** Keys persisted on the server are encrypted using versioned AES-256-GCM vaults rather than plaintext database fields.
+- **Optional Session-Only Ephemeral Mode:** Security-conscious users can run keys strictly in session memory without database storage.
+- **Zero-Trust Firestore Rules & Pino Redaction:** Cloud Firestore rules deny unauthorized reads/writes at the collection level, while Pino structured logging automatically redacts Authorization headers and API key fields before logs are ever emitted.
+- **TOTP 2FA:** Optional user two-factor authentication and mandatory owner-only admin TOTP 2FA with backup recovery codes.
+
+## 2. Smart AI Routing & Automatic Failover
+
+Anyone who builds with free-tier or multi-provider LLM APIs quickly runs into `429 Too Many Requests`, temporary `5xx` outages, or model deprecations.
+
+To handle this gracefully, I engineered a **Smart AI Routing Engine** inside the Node.js/Express backend:
+
+1. **Drag-and-Drop Provider Priority:** Users rank their preferred providers and keys visually.
+2. **Error Classification & Cooldowns:** Distinguishes retryable rate limits (`429`) and provider outages (`5xx`) from invalid credentials (`401`/`403`), placing failing routes into timed cooldown windows with exponential backoff.
+3. **Idempotency-Key Protection:** Prevents duplicate upstream token charges if a browser retries an in-flight request.
+4. **Free-Only Safety by Default:** `FREE MODE ONLY` stays enabled by default, and paid-model fallback stays strictly off unless the user gives explicit consent.
+
+## Key Engineering Takeaway
+
+Building full-stack AI tools is only 20% prompt engineering — the remaining 80% is **security, state integrity, clean error classification, automated testing, and predictable cost safeguards**.

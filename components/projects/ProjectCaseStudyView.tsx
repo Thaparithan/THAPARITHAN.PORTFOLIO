@@ -7,7 +7,9 @@ import {
   ArrowLeft,
   CheckCircle2,
   Clock,
+  Download,
   ExternalLink,
+  FileImage,
   GitBranch,
   Layers,
   ShieldAlert,
@@ -49,6 +51,14 @@ export function ProjectCaseStudyView({ project }: { project: Project }) {
               {ui.projects.collaborativeBadge}
             </span>
           )}
+          {project.platformBadges?.map((badge) => (
+            <span
+              key={badge}
+              className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 font-mono text-[11px] font-medium text-[var(--text-heading)]"
+            >
+              {badge}
+            </span>
+          ))}
         </div>
 
         <h1 className="mt-4 font-syne text-3xl font-extrabold tracking-tight text-[var(--text-heading)] sm:text-5xl">
@@ -245,6 +255,73 @@ export function ProjectCaseStudyView({ project }: { project: Project }) {
                 ))}
               </div>
             </section>
+
+            {/* Authentic Project Deliverables Gallery (Real Dashboards, Posters, UML, Admin UI) */}
+            {project.deliverables && project.deliverables.length > 0 && (
+              <section className="glass-panel rounded-2xl p-6 sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#0095B3] dark:text-[#00E5FF]">
+                    <FileImage className="h-4 w-4" />
+                    {locale === "ta"
+                      ? "உண்மையான திட்ட ஆவணங்கள் & காட்சி ஆதாரங்கள்"
+                      : "Authentic Project Deliverables & Visual Proofs"}
+                  </h2>
+                </div>
+
+                <div className="mt-5 space-y-6">
+                  {project.deliverables.map((item) => (
+                    <div
+                      key={item.src}
+                      className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-5 py-3.5">
+                        <div>
+                          <h3 className="font-display text-base font-bold text-[var(--text-heading)]">
+                            {tr(item.title)}
+                          </h3>
+                          <p className="mt-0.5 text-xs text-[var(--text-body)]">
+                            {tr(item.caption)}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <a
+                            href={item.src}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" />
+                            <span>{locale === "ta" ? "முழு அளவில் பார்" : "Open Full Size"}</span>
+                          </a>
+                          {item.pdfUrl && (
+                            <a
+                              href={item.pdfUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              download
+                              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#00E5FF] to-[#7C3AED] px-4 py-1.5 font-mono text-[11px] font-bold text-[#050814] transition hover:brightness-110"
+                            >
+                              <Download className="h-3.5 w-3.5" />
+                              <span>{locale === "ta" ? "A3 சுவரொட்டி PDF" : "Download Poster PDF"}</span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="bg-[#050814]/80 p-3 sm:p-5">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={item.src}
+                          alt={item.title.en}
+                          loading="lazy"
+                          className="mx-auto max-h-[680px] w-auto rounded-xl border border-white/10 object-contain shadow-2xl"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Challenges & Solutions */}
             <div className="grid gap-6 md:grid-cols-2">
