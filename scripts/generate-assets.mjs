@@ -784,8 +784,13 @@ async function main() {
   await generateDubaiVisionImage();
   console.log("Generating project architectural visuals...");
   await generateProjectVisuals();
-  console.log("Generating verified CV PDF...");
-  await generateVerifiedCvPdf();
+  const cvPath = path.join(ASSETS_DIR, "Thangavel-Thaparithan-CV.pdf");
+  if (!fs.existsSync(cvPath)) {
+    console.log("Generating fallback verified CV PDF...");
+    await generateVerifiedCvPdf();
+  } else {
+    console.log("Preserving existing real CV PDF at public/assets/Thangavel-Thaparithan-CV.pdf");
+  }
   console.log("All portfolio assets generated successfully.");
 }
 
