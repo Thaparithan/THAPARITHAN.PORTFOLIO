@@ -24,22 +24,22 @@ export default function FreelanceBookingPage() {
           ta: "கற்பித்தல் முன்பதிவுக்குச் செல்க →",
         }}
         eyebrow={{
-          en: "DIRECT FREELANCE SERVICE CONNECT",
-          ta: "நேரடி சுயாதீன சேவைத் தொடர்பு",
+          en: "Freelance Inquiry",
+          ta: "சுயாதீன சேவை விசாரணை",
         }}
         title={{
           en: "Freelance & Digital Services",
           ta: "சுயாதீன & டிஜிட்டல் சேவைகள்",
         }}
         description={{
-          en: "Select your digital service category and reach out directly via WhatsApp (0759596420) or email (zynor.tta29@gmail.com) — AI-assisted projects, responsive websites, graphic design, MS Office work, or ethical formatting guidance.",
-          ta: "உங்கள் டிஜிட்டல் சேவையைத் தேர்ந்தெடுத்து WhatsApp (0759596420) அல்லது மின்னஞ்சல் (zynor.tta29@gmail.com) மூலம் உடனடியாகத் தொடர்பு கொள்ளுங்கள்.",
+          en: "Pick a service category to open a pre-filled WhatsApp (0759596420) or email (zynor.tta29@gmail.com) draft — websites, AI-assisted tools, graphics, MS Office work, or document formatting.",
+          ta: "உங்கள் சேவைப் பிரிவைத் தேர்ந்தெடுத்து WhatsApp (0759596420) அல்லது மின்னஞ்சல் (zynor.tta29@gmail.com) வரைவைத் திறக்கவும்.",
         }}
         accent="emerald"
         icon="freelance"
       />
 
-      <div className="glass-panel rounded-2xl p-6 sm:p-8">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-7">
         <FreelanceDirectConnect />
       </div>
     </div>

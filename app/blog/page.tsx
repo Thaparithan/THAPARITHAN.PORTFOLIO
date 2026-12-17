@@ -29,12 +29,12 @@ export default function BlogIndexPage() {
         backHref="/"
         backLabel={{ en: "Back to Portfolio", ta: "முகப்புக்குத் திரும்புக" }}
         eyebrow={{
-          en: "MDX PUBLISHING PLATFORM · EN & தமிழ்",
-          ta: "MDX கட்டுரை தளம் · ஆங்கிலம் & தமிழ்",
+          en: "Writing · English & Tamil",
+          ta: "கட்டுரைகள் · ஆங்கிலம் & தமிழ்",
         }}
         title={{
-          en: "Technical Blog & Articles",
-          ta: "தொழில்நுட்ப வலைப்பதிவு & கட்டுரைகள்",
+          en: "Notes & Articles",
+          ta: "குறிப்புகள் & கட்டுரைகள்",
         }}
         description={{
           en: "Engineering notes, tutorials, and perspectives in English and Tamil across Software Engineering, AI, Data Science, Android, Web Development, Cybersecurity, Education, and Entrepreneurship.",

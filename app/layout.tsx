@@ -1,34 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Inter,
-  JetBrains_Mono,
-  Space_Grotesk,
-  Syne,
-} from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { PROFILE } from "@/data/profile";
 import { getSiteUrl } from "@/lib/utils";
 import { Providers } from "@/components/Providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollAmbientAura } from "@/components/3d/ScrollAmbientAura";
-import { CursorGlow } from "@/components/ui/CursorGlow";
-import { InitialLoader } from "@/components/ui/InitialLoader";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
+import { SkipLink } from "@/components/ui/SkipLink";
 import { PrivacyAnalytics } from "@/components/Analytics";
 import "./globals.css";
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const syne = Syne({
-  subsets: ["latin"],
-  variable: "--font-syne",
-  weight: ["600", "700", "800"],
-  display: "swap",
-});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -46,8 +27,8 @@ const siteUrl = getSiteUrl();
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#050814" },
-    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
+    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -56,17 +37,16 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Thangavel Thaparithan (Zynor) — Interactive 3D Developer Portfolio",
+    default: "Thangavel Thaparithan — Software Engineer & Full-Stack Developer",
     template: "%s | Thangavel Thaparithan",
   },
   description:
-    "Interactive 3D software engineering portfolio of Thangavel Thaparithan (Zynor) — HND in Software Engineering Completed (Waiting for Final Results). Full-Stack Web, Native Android (Kotlin/Jetpack Compose), AI Tools & Quantitative Research. Creator of ZYNOR-humanize, Z-editz, Z Scan & Z-EXAM.",
+    "Software engineering portfolio of Thangavel Thaparithan (Zynor). HND in Software Engineering completed (awaiting final results). Full-stack web applications, native Android apps in Kotlin and Jetpack Compose, applied AI tools, and quantitative SPSS security research.",
   keywords: [
     "Thangavel Thaparithan",
     "T. Thaparithan",
     "Zynor",
     "ZYNOR CREATION",
-    "ZYNOR TECH",
     "Software Engineer Sri Lanka",
     "Batticaloa Software Developer",
     "Android Kotlin Jetpack Compose Developer",
@@ -85,16 +65,16 @@ export const metadata: Metadata = {
     locale: "en_US",
     alternateLocale: ["ta_LK"],
     url: siteUrl,
-    siteName: "Thangavel Thaparithan — ZYNOR",
-    title: "Thangavel Thaparithan (Zynor) — Interactive 3D Developer Portfolio",
+    siteName: "Thangavel Thaparithan",
+    title: "Thangavel Thaparithan — Software Engineer & Full-Stack Developer",
     description:
-      "Full-Stack Software Engineer, Android & AI Tool Builder — ZYNOR-humanize, Z-editz, Z Scan, Z-EXAM & Quantitative Security Research.",
+      "Full-stack web platforms, offline-first Kotlin/Compose Android apps, applied AI tools, and quantitative research.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Thangavel Thaparithan (Zynor) — Interactive 3D Developer Portfolio",
+    title: "Thangavel Thaparithan — Software Engineer & Full-Stack Developer",
     description:
-      "Full-Stack Software Engineer, Android (Kotlin/Compose) & AI Tool Builder. HND Completed (Waiting for Final Results).",
+      "Full-stack web, native Android (Kotlin/Compose), and applied AI engineering. HND completed (awaiting final results).",
   },
   robots: {
     index: true,
@@ -174,7 +154,7 @@ const personJsonLd = {
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Thangavel Thaparithan (Zynor) Portfolio",
+  name: "Thangavel Thaparithan — Software Engineer",
   url: siteUrl,
   inLanguage: ["en", "ta"],
   author: {
@@ -191,7 +171,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${spaceGrotesk.variable} ${syne.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -231,17 +211,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="min-h-screen font-sans antialiased selection:bg-cyan-500/25">
+      <body className="min-h-screen font-sans antialiased selection:bg-blue-500/20">
         <Providers>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-lg focus:bg-[#00E5FF] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-[#050814]"
-          >
-            Skip to main content
-          </a>
+          <SkipLink />
           <ScrollProgressBar />
-          <InitialLoader />
-          <CursorGlow />
           <ScrollAmbientAura />
           <Navbar />
           <main id="main-content" className="relative z-10">

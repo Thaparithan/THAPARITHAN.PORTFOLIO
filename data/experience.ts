@@ -351,8 +351,8 @@ export const TEACHING_SECTION = {
     },
   ],
   disclaimer: {
-    en: "All teaching activities are conducted as independent tutoring and personalized educational support — not institutional employment.",
-    ta: "அனைத்து கற்பித்தல் நடவடிக்கைகளும் சுயாதீன ஆசிரியர் சேவை மற்றும் தனிப்பயன் கல்வி ஆதரவாக வழங்கப்படுகின்றன.",
+    en: "Independent private tutoring.",
+    ta: "சுயாதீன தனிப்பட்ட கற்பித்தல்.",
   },
 };
 
@@ -400,8 +400,8 @@ export const FREELANCING_SECTION = {
       ta: "Scholar Desk என்பது பல்கலைக்கழகம் சார்ந்த கல்வி ஆதரவு மற்றும் டிஜிட்டல் சேவைகளை ஒழுங்கமைத்து வழங்க, எனது நண்பருடன் இணைந்து நான் உருவாக்கி நிர்வகிக்கும் இணையத் தளமாகும். முன்னர் சுயாதீனமாக வழங்கி வந்த சேவைகளை முறையான இணையப் பணிப்பாய்வாக மேம்படுத்தும் அடுத்த கட்ட முயற்சி இதுவாகும்.",
     },
     note: {
-      en: "Collaborative initiative co-managed with a friend — not presented as an individually owned company.",
-      ta: "நண்பருடன் இணைந்து நிர்வகிக்கப்படும் கூட்டு முயற்சி — தனிநபர் நிறுவனமாக அல்ல.",
+      en: "Co-built and managed with a friend.",
+      ta: "நண்பருடன் இணைந்து உருவாக்கி நிர்வகிக்கப்படுகிறது.",
     },
   },
   demonstratedSkills: [
@@ -422,13 +422,13 @@ export const KDP_PUBLISHING = {
     ta: "Amazon KDP — சுயாதீன நூல் பதிப்பு",
   },
   badge: {
-    en: "Independent Publishing Initiative · Separate From Software Projects",
-    ta: "சுயாதீன பதிப்பு முயற்சி · மென்பொருள் திட்டங்களிலிருந்து தனித்து",
+    en: "Independent Publishing · Side Project",
+    ta: "சுயாதீன பதிப்பு · பக்க முயற்சி",
   },
   authorName: "zynor kids",
   intro: {
-    en: "Alongside software engineering, I explore independent digital publishing and creative product creation through Amazon Kindle Direct Publishing (KDP) under the author name zynor kids — reflecting my interest in digital entrepreneurship and building independent creative products.",
-    ta: "மென்பொருள் பொறியியலுடன் இணைந்து, zynor kids என்ற எழுத்தாளர் பெயரில் Amazon Kindle Direct Publishing (KDP) மூலம் டிஜிட்டல் பதிப்பு மற்றும் குழந்தைகள் கல்விப் புத்தக உருவாக்கத்தில் ஈடுபட்டு வருகிறேன்.",
+    en: "Alongside software development, I design and prepare children's educational coloring books and activity workbooks for Amazon Kindle Direct Publishing (KDP) under the author name zynor kids.",
+    ta: "மென்பொருள் உருவாக்கத்துடன் இணைந்து, zynor kids என்ற எழுத்தாளர் பெயரில் Amazon KDP-க்கான குழந்தைகள் கல்வி மற்றும் பயிற்சிப் புத்தகங்களை வடிவமைத்து வருகிறேன்.",
   },
   activities: [
     { en: "Developing book concepts and educational content ideas", ta: "புத்தகக் கருத்தாக்கங்கள் & கல்வி உள்ளடக்கங்களை உருவாக்குதல்" },
@@ -439,8 +439,8 @@ export const KDP_PUBLISHING = {
     { en: "Exploring product presentation, market research, and self-publishing workflows", ta: "தயாரிப்பு விளக்கம், சந்தை ஆய்வு & சுய-பதிப்பு பணிப்பாய்வுகள்" },
   ] satisfies LocalizedText[],
   catalogNote: {
-    en: "All 6 children's titles below are verified completed KDP book packages (print-ready covers, interiors, and QC checks) created under zynor kids — no fabricated sales figures, rankings, or unverified Amazon links are displayed.",
-    ta: "கீழே காட்டப்பட்டுள்ள 6 புத்தகங்களும் zynor kids பெயரில் முழுமையாக வடிவமைக்கப்பட்ட அச்சுக்குத் தயாரான KDP தொகுப்புகள் ஆகும் — கற்பனையான விற்பனை எண்களோ தரவரிசைகளோ காட்டப்படாது.",
+    en: "Completed print-ready KDP editions (interiors, full wrap covers, and QC checks) prepared under zynor kids.",
+    ta: "zynor kids பெயரில் அச்சுக்குத் தயாராக வடிவமைக்கப்பட்ட 6 KDP புத்தகத் தொகுப்புகள்.",
   },
   publishedBooks: [
     {

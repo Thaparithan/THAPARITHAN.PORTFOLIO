@@ -456,8 +456,8 @@ export const MANUAL_PROJECTS: Project[] = [
     slug: "zynor-humanize",
     title: "ZYNOR-humanize",
     tagline: {
-      en: "Commercial-Grade BYOK Multi-Provider AI Writing SaaS (33 Routes · Docker · Firebase · AES-256-GCM)",
-      ta: "வணிகத் தர BYOK பல-AI எழுத்து மேம்பாட்டு SaaS தளம் (33 Routes · Docker · Firebase · AES-256-GCM)",
+      en: "BYOK multi-provider AI writing SaaS — 33 routes, Docker, AES-256-GCM key vault",
+      ta: "BYOK பல-வழங்குநர் AI எழுத்து SaaS — 33 பாதைகள், Docker, AES-256-GCM பாதுகாப்பு",
     },
     description: {
       en: "A full-stack Bring-Your-Own-API-Key (BYOK) AI writing improvement SaaS built with React 19, Node.js 24/Express, Docker, and Firebase Firestore — featuring a Smart AI Failover Router across OpenRouter, Google Gemini, and Anthropic Claude, AES-256-GCM server-side key encryption, TOTP 2FA, multilingual EN/TA/SI studio, and automated backend/frontend test suites.",
@@ -485,7 +485,7 @@ export const MANUAL_PROJECTS: Project[] = [
     origin: "manual",
     caseStudy: {
       overview: {
-        en: "ZYNOR HUMANIZE v1.0.0 is an end-to-end commercial-grade BYOK AI SaaS architecture built under ZYNOR CREATION. Rather than sharing one central key or claiming detector bypass, it empowers users to bring their own OpenRouter, Google Gemini, and Anthropic Claude keys safely under AES-256-GCM encryption and intelligent automatic failover routing across 33 complete SaaS routes.",
+        en: "ZYNOR HUMANIZE v1.0.0 is a full-stack BYOK AI writing SaaS built under ZYNOR CREATION. Rather than sharing one central key, it lets users bring their own OpenRouter, Google Gemini, and Anthropic Claude keys under AES-256-GCM server-side encryption and automatic failover routing across 33 routes.",
         ta: "ZYNOR HUMANIZE v1.0.0 என்பது பயனர்கள் தங்கள் சொந்த OpenRouter, Gemini மற்றும் Claude API விசைகளை AES-256-GCM பாதுகாப்பு மற்றும் Smart AI Failover Routing மூலம் பயன்படுத்தும் 33-route முழுமையான SaaS மென்பொருள் கட்டமைப்பாகும்.",
       },
       problem: {

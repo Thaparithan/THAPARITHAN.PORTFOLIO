@@ -2,7 +2,8 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calendar, Clock, Search, Sparkles, Tag } from "lucide-react";
+import { ArrowRight, Calendar, Clock, Search, Tag } from "lucide-react";
+import { BLOG_CATEGORY_LABELS } from "@/data/i18n";
 import { useLocale } from "@/hooks/useLocale";
 import { TiltSpotlightCard } from "@/components/ui/TiltSpotlightCard";
 import { cn, formatDate } from "@/lib/utils";
@@ -58,7 +59,7 @@ export function BlogListClient({ posts }: { posts: BlogPostMeta[] }) {
   return (
     <div>
       {/* Search + Language Filter */}
-      <div className="glass-panel rounded-2xl p-4 sm:p-5">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
@@ -68,15 +69,15 @@ export function BlogListClient({ posts }: { posts: BlogPostMeta[] }) {
               onChange={(e) => setSearch(e.target.value)}
               placeholder={ui.blog.searchPlaceholder}
               aria-label={ui.blog.searchPlaceholder}
-              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 py-2.5 pr-4 pl-10 text-sm text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:border-[#00E5FF] focus:outline-none"
+              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] py-2 pr-4 pl-10 text-sm text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
             />
           </div>
 
-          <div className="inline-flex shrink-0 items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 p-1">
+          <div className="inline-flex shrink-0 items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-0.5">
             {(
               [
                 { id: "all", label: ui.blog.allLanguages },
-                { id: "en", label: "English" },
+                { id: "en", label: locale === "ta" ? "ஆங்கிலம்" : "English" },
                 { id: "ta", label: "தமிழ்" },
               ] as const
             ).map((opt) => (
@@ -85,9 +86,9 @@ export function BlogListClient({ posts }: { posts: BlogPostMeta[] }) {
                 type="button"
                 onClick={() => setSelectedLang(opt.id)}
                 className={cn(
-                  "rounded-lg px-3 py-1.5 text-xs font-semibold transition",
+                  "rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
                   selectedLang === opt.id
-                    ? "bg-[#00E5FF] text-[#050814]"
+                    ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
                     : "text-[var(--text-body)] hover:text-[var(--text-heading)]"
                 )}
               >
@@ -97,28 +98,28 @@ export function BlogListClient({ posts }: { posts: BlogPostMeta[] }) {
           </div>
         </div>
 
-        {/* Category Pills */}
-        <div className="mt-4 flex flex-wrap gap-2">
+        {/* Localized Category Pills */}
+        <div className="mt-4 flex flex-wrap gap-1.5">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
               className={cn(
-                "rounded-full border px-3.5 py-1.5 text-xs font-medium transition",
+                "min-h-[34px] rounded-lg border px-3 py-1 text-xs font-medium transition-colors",
                 selectedCategory === cat
-                  ? "border-cyan-400 bg-[#00E5FF] font-semibold text-[#050814]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-primary)]/40 text-[var(--text-body)] hover:border-cyan-400/40 hover:text-[var(--text-heading)]"
+                  ? "border-zinc-950 bg-zinc-950 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-body)] hover:border-[var(--border-glow)] hover:text-[var(--text-heading)]"
               )}
             >
-              {cat === "All" ? ui.blog.allCategories : cat}
+              {cat === "All" ? ui.blog.allCategories : BLOG_CATEGORY_LABELS[locale][cat]}
             </button>
           ))}
         </div>
 
         {/* Tag Filter Row */}
         {allTags.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--border-subtle)] pt-3">
+          <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-[var(--border-subtle)] pt-3.5">
             <Tag className="mr-1 h-3.5 w-3.5 text-[var(--text-muted)]" />
             {allTags.map((tag) => (
               <button
@@ -126,9 +127,9 @@ export function BlogListClient({ posts }: { posts: BlogPostMeta[] }) {
                 type="button"
                 onClick={() => setSelectedTag((prev) => (prev === tag ? null : tag))}
                 className={cn(
-                  "min-h-[34px] rounded-md border px-2.5 py-1 font-mono text-xs transition",
+                  "min-h-[32px] rounded-md border px-2.5 py-1 font-mono text-xs transition-colors",
                   selectedTag === tag
-                    ? "border-violet-400 bg-violet-500/25 text-[var(--text-heading)]"
+                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]"
                     : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-heading)]"
                 )}
               >
@@ -141,65 +142,55 @@ export function BlogListClient({ posts }: { posts: BlogPostMeta[] }) {
 
       {/* Articles Grid */}
       {filtered.length === 0 ? (
-        <div className="glass-panel mt-8 rounded-2xl p-12 text-center text-sm text-[var(--text-muted)]">
+        <div className="mt-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-12 text-center text-sm text-[var(--text-muted)]">
           {ui.blog.noResults}
         </div>
       ) : (
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="block h-full">
-              <TiltSpotlightCard
-                accent={post.language === "ta" ? "emerald" : "cyan"}
-                className="group flex h-full flex-col justify-between p-6"
-              >
+              <TiltSpotlightCard className="group flex h-full flex-col justify-between p-5 sm:p-6">
                 <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-violet-500/35 bg-violet-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#6D28D9] dark:text-[#A78BFA]">
-                      {post.category}
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--text-muted)]">
+                    <span className="text-[var(--accent-primary)]">
+                      {BLOG_CATEGORY_LABELS[locale][post.category]}
                     </span>
-                    <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#0095B3] dark:text-[#00E5FF]">
-                      {post.language === "ta" ? "தமிழ்" : "EN"}
-                    </span>
-                    {post.featured && (
-                      <span className="inline-flex items-center gap-1 font-mono text-[10px] text-amber-500">
-                        <Sparkles className="h-3 w-3" />
-                        {ui.blog.featured}
-                      </span>
-                    )}
+                    <span aria-hidden="true">·</span>
+                    <span>{post.language === "ta" ? "தமிழ்" : "EN"}</span>
                   </div>
 
-                  <h2 className="mt-4 font-display text-xl font-bold leading-snug text-[var(--text-heading)] transition group-hover:text-[#00E5FF]">
+                  <h2 className="mt-2.5 text-lg font-semibold leading-snug tracking-[-0.02em] text-[var(--text-heading)] transition-colors group-hover:text-[var(--accent-primary)]">
                     {post.title}
                   </h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-body)]">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-body)]">
                     {post.excerpt}
                   </p>
                 </div>
 
-                <div className="mt-6">
+                <div className="mt-5">
                   <div className="flex flex-wrap gap-1.5">
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-muted)]"
+                        className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)]"
                       >
                         #{tag}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4 font-mono text-[11px] text-[var(--text-muted)]">
+                  <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5 font-mono text-[11px] text-[var(--text-muted)]">
                     <div className="flex items-center gap-3">
                       <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5" />
+                        <Calendar className="h-3 w-3" />
                         {formatDate(post.date, locale)}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="h-3.5 w-3.5 text-[#00E5FF]" />
+                        <Clock className="h-3 w-3" />
                         {post.readingTimeMinutes} {ui.blog.minRead}
                       </span>
                     </div>
-                    <ArrowRight className="h-4 w-4 text-[#00E5FF] transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--text-heading)]" />
                   </div>
                 </div>
               </TiltSpotlightCard>

@@ -2,104 +2,20 @@
 
 import React, { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Float, Html } from "@react-three/drei";
+import { Float } from "@react-three/drei";
 import * as THREE from "three";
 import { ZYNOR_Z_CONTOURS } from "./zynorLogoContours";
 
-interface QuantumCoreProps {
+interface SculpturalZProps {
   isDark: boolean;
   isMobile: boolean;
   isHovered: boolean;
   scrollProgress: React.MutableRefObject<number>;
 }
 
-const DOMAIN_NODES = [
-  { label: "AI & Data", orbitIndex: 0, phase: 0.35, color: "#22D3EE", latOffset: 0.12 },
-  { label: "Cloud", orbitIndex: 1, phase: 1.55, color: "#E2E8F0", latOffset: -0.1 },
-  { label: "Security", orbitIndex: 2, phase: 2.65, color: "#8B5CF6", latOffset: 0.14 },
-  { label: "Engineering", orbitIndex: 0, phase: 3.55, color: "#22D3EE", latOffset: -0.14 },
-  { label: "SaaS", orbitIndex: 1, phase: 4.75, color: "#38BDF8", latOffset: 0.1 },
-  { label: "Future Tech", orbitIndex: 2, phase: 5.75, color: "#A78BFA", latOffset: -0.12 },
-] as const;
-
-interface OrbitConfig {
-  radius: number;
-  tilt: [number, number, number];
-  speed: number;
-  ringColor: string;
-  pulseColor: string;
-  tubeRadius: number;
-  hasTicks?: boolean;
-}
-
-const ORBIT_CONFIGS: OrbitConfig[] = [
-  {
-    radius: 2.02,
-    tilt: [1.14, 0.3, 0.16],
-    speed: 0.22,
-    ringColor: "#22D3EE",
-    pulseColor: "#E0F9FF",
-    tubeRadius: 0.0085,
-  },
-  {
-    radius: 2.42,
-    tilt: [-0.84, 0.56, -0.24],
-    speed: -0.16,
-    ringColor: "#CBD5E1",
-    pulseColor: "#22D3EE",
-    tubeRadius: 0.0075,
-    hasTicks: true,
-  },
-  {
-    radius: 2.82,
-    tilt: [0.62, -0.74, 0.34],
-    speed: 0.13,
-    ringColor: "#8B5CF6",
-    pulseColor: "#C4B5FD",
-    tubeRadius: 0.008,
-  },
-];
-
-/** Sample a closed 2D polyline uniformly by arc length t in [0, 1) */
-interface TrackSampler {
-  pts: [number, number][];
-  cumLen: number[];
-  totalLen: number;
-}
-
-function createTrackSampler(pts: [number, number][]): TrackSampler {
-  const cumLen = [0];
-  let total = 0;
-  for (let i = 0; i < pts.length; i++) {
-    const a = pts[i];
-    const b = pts[(i + 1) % pts.length];
-    total += Math.hypot(b[0] - a[0], b[1] - a[1]);
-    cumLen.push(total);
-  }
-  return { pts, cumLen, totalLen: Math.max(total, 1e-4) };
-}
-
-function sampleTrack(sampler: TrackSampler, u: number, out: THREE.Vector3, z: number) {
-  const target = (((u % 1) + 1) % 1) * sampler.totalLen;
-  const { pts, cumLen } = sampler;
-  let lo = 0;
-  let hi = pts.length - 1;
-  while (lo < hi) {
-    const mid = (lo + hi + 1) >> 1;
-    if (cumLen[mid] <= target) lo = mid;
-    else hi = mid - 1;
-  }
-  const segLen = Math.max(cumLen[lo + 1] - cumLen[lo], 1e-6);
-  const f = (target - cumLen[lo]) / segLen;
-  const a = pts[lo];
-  const b = pts[(lo + 1) % pts.length];
-  out.set(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, z);
-}
-
 /**
- * Precision-engineered 3D Architectural ZYNOR Emblem
- * Matte dark obsidian/carbon glass body + crisp white/cyan/violet rim traces
- * + kinetic light pulses traveling along the twin parallel tracks
+ * Minimal, sculptural extruded 3D Z emblem in brushed dark graphite / silver
+ * with crisp neutral hairline edge traces and studio lighting.
  */
 function ZynorEmblem3D({
   isDark,
@@ -109,50 +25,42 @@ function ZynorEmblem3D({
   hoverRef: React.MutableRefObject<number>;
 }) {
   const DEPTH = 0.24;
-  const BEVEL_THICKNESS = 0.036;
-  const BEVEL_SIZE = 0.022;
-  const FRONT_Z = DEPTH / 2 + BEVEL_THICKNESS + 0.005;
+  const BEVEL_THICKNESS = 0.032;
+  const BEVEL_SIZE = 0.02;
+  const FRONT_Z = DEPTH / 2 + BEVEL_THICKNESS + 0.004;
 
-  const obsidianMat = useMemo(
+  const graphiteMat = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color(isDark ? "#0A1020" : "#111827"),
-        metalness: 0.82,
-        roughness: 0.22,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.08,
-        reflectivity: 1.0,
-        sheen: 0.7,
-        sheenRoughness: 0.35,
-        sheenColor: new THREE.Color("#22D3EE"),
-        emissive: new THREE.Color("#102542"),
-        emissiveIntensity: 0.18,
+        color: new THREE.Color(isDark ? "#232329" : "#27272A"),
+        metalness: 0.86,
+        roughness: 0.28,
+        clearcoat: 0.55,
+        clearcoatRoughness: 0.18,
+        reflectivity: 0.85,
+        emissive: new THREE.Color(isDark ? "#18181B" : "#09090B"),
+        emissiveIntensity: 0.12,
       }),
     [isDark]
   );
 
   const outerRimMatRef = useRef<THREE.LineBasicMaterial>(null);
   const innerRimMatRef = useRef<THREE.LineBasicMaterial>(null);
-  const trackPulseGroupRef = useRef<THREE.Group>(null);
-  const pulsePhaseRef = useRef(0);
-  const scratchVec = useMemo(() => new THREE.Vector3(), []);
 
-  // Build extruded geometries + crisp front/back hairline rim traces + track samplers
   const built = useMemo(() => {
     const geometries: THREE.ExtrudeGeometry[] = [];
     const outerLines: THREE.LineLoop[] = [];
     const innerLines: THREE.LineLoop[] = [];
-    const samplers: TrackSampler[] = [];
 
     const outerMat = new THREE.LineBasicMaterial({
-      color: new THREE.Color("#E0F7FF"),
+      color: new THREE.Color(isDark ? "#D4D4D8" : "#52525B"),
       transparent: true,
-      opacity: 0.78,
+      opacity: isDark ? 0.52 : 0.45,
     });
     const innerMat = new THREE.LineBasicMaterial({
-      color: new THREE.Color("#22D3EE"),
+      color: new THREE.Color(isDark ? "#71717A" : "#A1A1AA"),
       transparent: true,
-      opacity: 0.56,
+      opacity: isDark ? 0.38 : 0.35,
     });
 
     const makeLoopGeo = (pts: [number, number][], z: number) => {
@@ -184,7 +92,6 @@ function ZynorEmblem3D({
         hole.closePath();
         shape.holes.push(hole);
 
-        // Inner parallel track rim lines (front + back)
         innerLines.push(new THREE.LineLoop(makeLoopGeo(holePts, FRONT_Z), innerMat));
         innerLines.push(new THREE.LineLoop(makeLoopGeo(holePts, -FRONT_Z), innerMat));
       });
@@ -202,16 +109,12 @@ function ZynorEmblem3D({
       geo.computeVertexNormals();
       geometries.push(geo);
 
-      // Crisp outer rim traces (front + back)
       outerLines.push(new THREE.LineLoop(makeLoopGeo(contour.outer, FRONT_Z), outerMat));
       outerLines.push(new THREE.LineLoop(makeLoopGeo(contour.outer, -FRONT_Z), outerMat));
-
-      // Sampler for signal pulses tracing this piece's parallel track contour
-      samplers.push(createTrackSampler(contour.outer));
     });
 
-    return { geometries, outerLines, innerLines, outerMat, innerMat, samplers };
-  }, [FRONT_Z]);
+    return { geometries, outerLines, innerLines, outerMat, innerMat };
+  }, [FRONT_Z, isDark]);
 
   useEffect(() => {
     outerRimMatRef.current = built.outerMat;
@@ -227,473 +130,156 @@ function ZynorEmblem3D({
 
   useEffect(() => {
     return () => {
-      obsidianMat.dispose();
+      graphiteMat.dispose();
     };
-  }, [obsidianMat]);
+  }, [graphiteMat]);
 
-  // 2 signal pulses per contour piece (front + opposite phase on back/front) = 8 crisp light pulses tracing the Z
-  const trackPulses = useMemo(
-    () => [
-      { piece: 0, offset: 0.0, speed: 0.19, zSign: 1, color: "#FFFFFF" },
-      { piece: 0, offset: 0.52, speed: 0.19, zSign: -1, color: "#22D3EE" },
-      { piece: 1, offset: 0.22, speed: -0.23, zSign: 1, color: "#22D3EE" },
-      { piece: 1, offset: 0.72, speed: -0.23, zSign: -1, color: "#A78BFA" },
-      { piece: 2, offset: 0.14, speed: 0.23, zSign: 1, color: "#22D3EE" },
-      { piece: 2, offset: 0.64, speed: 0.23, zSign: -1, color: "#A78BFA" },
-      { piece: 3, offset: 0.36, speed: -0.19, zSign: 1, color: "#FFFFFF" },
-      { piece: 3, offset: 0.86, speed: -0.19, zSign: -1, color: "#22D3EE" },
-    ],
-    []
-  );
-
-  useFrame((_, delta) => {
-    const dt = Math.min(delta, 0.05);
+  useFrame(() => {
     const h = hoverRef.current;
-
-    // Smoothly accelerate Z-track signal pulses on hover
-    pulsePhaseRef.current += dt * (1 + h * 1.1);
-    const t = pulsePhaseRef.current;
-
-    obsidianMat.emissiveIntensity = THREE.MathUtils.lerp(0.14, 0.44, h);
-    obsidianMat.clearcoatRoughness = THREE.MathUtils.lerp(0.1, 0.03, h);
+    graphiteMat.clearcoatRoughness = THREE.MathUtils.lerp(0.2, 0.08, h);
     if (outerRimMatRef.current) {
-      outerRimMatRef.current.opacity = THREE.MathUtils.lerp(isDark ? 0.72 : 0.62, 1.0, h);
-    }
-    if (innerRimMatRef.current) {
-      innerRimMatRef.current.opacity = THREE.MathUtils.lerp(isDark ? 0.5 : 0.42, 0.92, h);
-    }
-
-    if (trackPulseGroupRef.current) {
-      const children = trackPulseGroupRef.current.children;
-      trackPulses.forEach((cfg, idx) => {
-        const mesh = children[idx];
-        const sampler = built.samplers[cfg.piece];
-        if (!mesh || !sampler) return;
-        const u = t * cfg.speed + cfg.offset;
-        sampleTrack(sampler, u, scratchVec, cfg.zSign * (FRONT_Z + 0.012));
-        mesh.position.copy(scratchVec);
-        const s = 0.85 + h * 0.35;
-        mesh.scale.setScalar(s);
-      });
+      outerRimMatRef.current.opacity = THREE.MathUtils.lerp(
+        isDark ? 0.5 : 0.44,
+        isDark ? 0.8 : 0.72,
+        h
+      );
     }
   });
 
   return (
-    <group scale={0.94}>
-      {/* Extruded 3D Obsidian / Carbon-Glass ZYNOR Emblem Pieces (1 shared physical material) */}
+    <group scale={0.96}>
       {built.geometries.map((geo, idx) => (
-        <mesh key={idx} geometry={geo} material={obsidianMat} />
+        <mesh key={idx} geometry={geo} material={graphiteMat} />
       ))}
-
-      {/* Crisp Luminous Front & Back Outer Rim Lines */}
       {built.outerLines.map((lineObj, idx) => (
         <primitive key={`outer-${idx}`} object={lineObj} />
       ))}
-
-      {/* Subtle Electric Cyan Inner Parallel Track Highlights */}
       {built.innerLines.map((lineObj, idx) => (
         <primitive key={`inner-${idx}`} object={lineObj} />
       ))}
+    </group>
+  );
+}
 
-      {/* Subtle Central Ambient Specular Core Halo inside the Z Diagonal Cross-Gap */}
-      <mesh position={[0, 0, 0]}>
-        <sphereGeometry args={[0.1, 20, 20]} />
-        <meshBasicMaterial color="#22D3EE" transparent opacity={isDark ? 0.22 : 0.14} />
+/**
+ * Two understated architectural hairline rings rotating slowly in monochrome silver.
+ */
+function HairlineRings({ isDark }: { isDark: boolean }) {
+  const ring1Ref = useRef<THREE.Mesh>(null);
+  const ring2Ref = useRef<THREE.Mesh>(null);
+
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    if (ring1Ref.current) ring1Ref.current.rotation.z += dt * 0.09;
+    if (ring2Ref.current) ring2Ref.current.rotation.z -= dt * 0.06;
+  });
+
+  const ringColor = isDark ? "#71717A" : "#A1A1AA";
+
+  return (
+    <>
+      <mesh ref={ring1Ref} rotation={[1.18, 0.34, 0.12]}>
+        <torusGeometry args={[2.06, 0.006, 10, 140]} />
+        <meshStandardMaterial
+          color={ringColor}
+          metalness={0.7}
+          roughness={0.35}
+          transparent
+          opacity={isDark ? 0.3 : 0.38}
+        />
       </mesh>
-
-      {/* Light Pulses Tracing the Exact Parallel Tracks of the Z Emblem */}
-      <group ref={trackPulseGroupRef}>
-        {trackPulses.map((cfg, idx) => (
-          <group key={idx}>
-            <mesh>
-              <sphereGeometry args={[0.026, 12, 12]} />
-              <meshBasicMaterial color={cfg.color} />
-            </mesh>
-            <mesh>
-              <sphereGeometry args={[0.062, 12, 12]} />
-              <meshBasicMaterial color="#22D3EE" transparent opacity={0.28} />
-            </mesh>
-          </group>
-        ))}
-      </group>
-    </group>
+      <mesh ref={ring2Ref} rotation={[-0.78, 0.52, -0.22]}>
+        <torusGeometry args={[2.46, 0.005, 10, 140]} />
+        <meshStandardMaterial
+          color={ringColor}
+          metalness={0.7}
+          roughness={0.35}
+          transparent
+          opacity={isDark ? 0.18 : 0.25}
+        />
+      </mesh>
+    </>
   );
 }
 
-/**
- * Precision Gyroscopic Orbital Ring + Comet Signal Pulses + Optional Swiss Micro-Ticks
- */
-function GyroOrbitRing({
-  config,
-  isDark,
-  hoverRef,
-}: {
-  config: OrbitConfig;
-  isDark: boolean;
-  hoverRef: React.MutableRefObject<number>;
-}) {
-  const ringGroupRef = useRef<THREE.Group>(null);
-  const pulse1Ref = useRef<THREE.Group>(null);
-  const pulse2Ref = useRef<THREE.Group>(null);
-  const angleRef = useRef(0);
-
-  // Subtle architectural degree ticks along the middle ring (Apple/Stripe hardware keynote polish)
-  const tickLines = useMemo(() => {
-    if (!config.hasTicks) return null;
-    const count = 48;
-    const positions = new Float32Array(count * 2 * 3);
-    for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2;
-      const major = i % 6 === 0;
-      const rIn = config.radius - (major ? 0.055 : 0.025);
-      const rOut = config.radius + (major ? 0.055 : 0.025);
-      positions[i * 6] = Math.cos(a) * rIn;
-      positions[i * 6 + 1] = Math.sin(a) * rIn;
-      positions[i * 6 + 2] = 0;
-      positions[i * 6 + 3] = Math.cos(a) * rOut;
-      positions[i * 6 + 4] = Math.sin(a) * rOut;
-      positions[i * 6 + 5] = 0;
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    const mat = new THREE.LineBasicMaterial({
-      color: isDark ? "#94A3B8" : "#64748B",
-      transparent: true,
-      opacity: isDark ? 0.24 : 0.2,
-    });
-    return new THREE.LineSegments(geo, mat);
-  }, [config.hasTicks, config.radius, isDark]);
-
-  useEffect(() => {
-    return () => {
-      if (tickLines) {
-        tickLines.geometry.dispose();
-        (tickLines.material as THREE.Material).dispose();
-      }
-    };
-  }, [tickLines]);
-
-  const trailOffsets = useMemo(() => [0, -0.055, -0.11, -0.165], []);
-
-  useFrame((_, delta) => {
-    const dt = Math.min(delta, 0.05);
-    const h = hoverRef.current;
-    const speedMult = 1 + h * 1.15;
-
-    angleRef.current += dt * config.speed * speedMult;
-
-    if (ringGroupRef.current) {
-      ringGroupRef.current.rotation.z = angleRef.current * 0.35;
-    }
-
-    const pulseSpeed = config.speed * 3.1;
-    const dir = Math.sign(config.speed) || 1;
-    const a1 = angleRef.current * (pulseSpeed / config.speed);
-    const a2 = a1 + Math.PI;
-
-    const placeComet = (grp: THREE.Group | null, headAngle: number) => {
-      if (!grp) return;
-      grp.children.forEach((child, idx) => {
-        const a = headAngle + dir * trailOffsets[idx];
-        child.position.set(Math.cos(a) * config.radius, Math.sin(a) * config.radius, 0);
-      });
-    };
-
-    placeComet(pulse1Ref.current, a1);
-    placeComet(pulse2Ref.current, a2);
-  });
-
-  return (
-    <group rotation={config.tilt}>
-      <group ref={ringGroupRef}>
-        {/* Ultra-thin precision machined orbital hairline ring */}
-        <mesh>
-          <torusGeometry args={[config.radius, config.tubeRadius, 12, 160]} />
-          <meshStandardMaterial
-            color={config.ringColor}
-            emissive={config.ringColor}
-            emissiveIntensity={isDark ? 0.65 : 0.45}
-            metalness={0.85}
-            roughness={0.2}
-            transparent
-            opacity={isDark ? 0.46 : 0.36}
-          />
-        </mesh>
-
-        {/* Precision chronograph ticks on middle ring */}
-        {tickLines && <primitive object={tickLines} />}
-
-        {/* Signal Pulse Comet 1 */}
-        <group ref={pulse1Ref}>
-          {trailOffsets.map((_, i) => (
-            <mesh key={i}>
-              <sphereGeometry args={[0.036 * (1 - i * 0.2), 12, 12]} />
-              <meshBasicMaterial
-                color={i === 0 ? "#FFFFFF" : config.pulseColor}
-                transparent
-                opacity={1 - i * 0.24}
-              />
-            </mesh>
-          ))}
-        </group>
-
-        {/* Signal Pulse Comet 2 (antipodal) */}
-        <group ref={pulse2Ref}>
-          {trailOffsets.map((_, i) => (
-            <mesh key={i}>
-              <sphereGeometry args={[0.028 * (1 - i * 0.2), 10, 10]} />
-              <meshBasicMaterial
-                color={i === 0 ? "#E0F7FF" : config.ringColor}
-                transparent
-                opacity={0.88 - i * 0.22}
-              />
-            </mesh>
-          ))}
-        </group>
-      </group>
-    </group>
-  );
-}
-
-/**
- * 6 Minimal Glassmorphic Domain Micro-Nodes + Subtle HUD Data Tags
- */
-function DomainMicroNodes({
-  isDark,
-  isMobile,
-  hoverRef,
-}: {
-  isDark: boolean;
-  isMobile: boolean;
-  hoverRef: React.MutableRefObject<number>;
-}) {
-  const nodesRef = useRef<THREE.Group>(null);
-  const phaseRef = useRef(0);
-
-  // Precompute Euler matrices matching the 3 precision gyroscopic planes
-  const planeEulers = useMemo(
-    () => ORBIT_CONFIGS.map((o) => new THREE.Euler(o.tilt[0], o.tilt[1], o.tilt[2])),
-    []
-  );
-  const scratchPos = useMemo(() => new THREE.Vector3(), []);
-
-  useFrame((_, delta) => {
-    const dt = Math.min(delta, 0.05);
-    const h = hoverRef.current;
-    phaseRef.current += dt * (0.2 + h * 0.14);
-
-    if (!nodesRef.current) return;
-    DOMAIN_NODES.forEach((node, idx) => {
-      const child = nodesRef.current?.children[idx];
-      if (!child) return;
-      const orbit = ORBIT_CONFIGS[node.orbitIndex];
-      const dir = Math.sign(orbit.speed);
-      const angle = node.phase + phaseRef.current * dir * (0.9 + node.orbitIndex * 0.1);
-      const r = orbit.radius + 0.04;
-
-      scratchPos.set(Math.cos(angle) * r, Math.sin(angle) * r, node.latOffset);
-      scratchPos.applyEuler(planeEulers[node.orbitIndex]);
-      child.position.copy(scratchPos);
-    });
-  });
-
-  return (
-    <group ref={nodesRef}>
-      {DOMAIN_NODES.map((node) => (
-        <group key={node.label}>
-          {/* Minimal dark-glass precision micro-beacon */}
-          <mesh>
-            <octahedronGeometry args={[0.055, 0]} />
-            <meshPhysicalMaterial
-              color="#0B1224"
-              emissive={node.color}
-              emissiveIntensity={1.4}
-              metalness={0.85}
-              roughness={0.15}
-              clearcoat={1}
-            />
-          </mesh>
-
-          {/* Whisper-thin halo ring around the beacon */}
-          <mesh>
-            <sphereGeometry args={[0.095, 14, 14]} />
-            <meshBasicMaterial color={node.color} transparent opacity={0.18} />
-          </mesh>
-
-          {/* Subtle Executive Glassmorphic HUD Tag (Desktop & Tablet) */}
-          {!isMobile && (
-            <Html
-              position={[0.14, 0.12, 0]}
-              center
-              distanceFactor={10.5}
-              zIndexRange={[10, 0]}
-              style={{ pointerEvents: "none", userSelect: "none" }}
-            >
-              <div
-                className={`flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-[0.14em] uppercase backdrop-blur-md transition-opacity ${
-                  isDark
-                    ? "border-white/12 bg-[#060913]/75 text-slate-200 shadow-[0_4px_20px_rgba(0,0,0,0.45)]"
-                    : "border-slate-900/12 bg-white/82 text-slate-800 shadow-[0_4px_16px_rgba(15,23,42,0.12)]"
-                }`}
-              >
-                <span
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{
-                    backgroundColor: node.color,
-                    boxShadow: `0 0 8px ${node.color}`,
-                  }}
-                />
-                <span>{node.label}</span>
-              </div>
-            </Html>
-          )}
-        </group>
-      ))}
-    </group>
-  );
-}
-
-/**
- * Main ZYNOR Quantum Core 3D Scene
- */
-function ZynorQuantumCore({ isDark, isMobile, isHovered, scrollProgress }: QuantumCoreProps) {
+function SculpturalZScene({ isDark, isMobile, isHovered, scrollProgress }: SculpturalZProps) {
   const rootGroup = useRef<THREE.Group>(null);
-  const dustRef = useRef<THREE.Points>(null);
-  const cyanRimRef = useRef<THREE.PointLight>(null);
-  const whiteKeyRef = useRef<THREE.DirectionalLight>(null);
+  const keyLightRef = useRef<THREE.DirectionalLight>(null);
   const hoverRef = useRef(0);
   const { camera, pointer } = useThree();
-
-  // Ultra-refined minimal ambient micro-dust (sparse, high-taste, zero visual clutter)
-  const dustPositions = useMemo(() => {
-    const count = isMobile ? 55 : 110;
-    const arr = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      const r = 3.1 + Math.random() * 4.2;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      arr[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      arr[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.78;
-      arr[i * 3 + 2] = r * Math.cos(phi) - 1.2;
-    }
-    return arr;
-  }, [isMobile]);
 
   useFrame((state, delta) => {
     const t = state.clock.getElapsedTime();
     const dt = Math.min(delta, 0.05);
     const scroll = scrollProgress.current;
 
-    // Smooth hover state interpolation
-    const targetHover = isHovered ? 1 : 0;
     hoverRef.current = THREE.MathUtils.lerp(
       hoverRef.current,
-      targetHover,
-      1 - Math.exp(-5.0 * dt)
+      isHovered ? 1 : 0,
+      1 - Math.exp(-4.5 * dt)
     );
     const h = hoverRef.current;
 
-    // Effortless damped camera orbit tracking with mouse pointer inertia
-    const targetCamX = pointer.x * (isMobile ? 0.25 : 0.92);
-    const targetCamY = 0.08 + pointer.y * (isMobile ? 0.2 : 0.62) - scroll * 0.3;
-    const baseZ = isMobile ? 7.6 : 6.65;
-    const targetCamZ = baseZ - h * 0.22 + scroll * 1.15;
+    const targetCamX = pointer.x * (isMobile ? 0.18 : 0.55);
+    const targetCamY = 0.05 + pointer.y * (isMobile ? 0.14 : 0.38) - scroll * 0.2;
+    const baseZ = isMobile ? 6.8 : 5.95;
+    const targetCamZ = baseZ - h * 0.15 + scroll * 0.85;
 
-    const damp = 1 - Math.exp(-3.2 * dt);
+    const damp = 1 - Math.exp(-3.0 * dt);
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetCamX, damp);
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetCamY, damp);
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetCamZ, damp);
     camera.lookAt(0, 0, 0);
 
-    // Smooth damped 3D tilt & subtle continuous sculptural breathing on the core assembly
     if (rootGroup.current) {
-      const idleYaw = Math.sin(t * 0.34) * 0.24;
-      const idlePitch = Math.cos(t * 0.26) * 0.08;
+      const idleYaw = Math.sin(t * 0.28) * 0.22;
+      const idlePitch = Math.cos(t * 0.22) * 0.06;
       rootGroup.current.rotation.y = THREE.MathUtils.lerp(
         rootGroup.current.rotation.y,
-        pointer.x * 0.56 + idleYaw + scroll * 0.65,
-        1 - Math.exp(-3.6 * dt)
+        pointer.x * 0.38 + idleYaw + scroll * 0.45,
+        1 - Math.exp(-3.2 * dt)
       );
       rootGroup.current.rotation.x = THREE.MathUtils.lerp(
         rootGroup.current.rotation.x,
-        -pointer.y * 0.34 + idlePitch + scroll * 0.18,
-        1 - Math.exp(-3.6 * dt)
+        -pointer.y * 0.24 + idlePitch + scroll * 0.12,
+        1 - Math.exp(-3.2 * dt)
       );
     }
 
-    // Dynamic rim lighting brightening on hover for crisp obsidian specular highlights
-    if (cyanRimRef.current) {
-      cyanRimRef.current.intensity = THREE.MathUtils.lerp(3.4, 5.4, h);
-    }
-    if (whiteKeyRef.current) {
-      whiteKeyRef.current.intensity = THREE.MathUtils.lerp(isDark ? 1.85 : 2.1, isDark ? 2.7 : 2.8, h);
-    }
-
-    if (dustRef.current) {
-      dustRef.current.rotation.y = t * 0.022;
+    if (keyLightRef.current) {
+      keyLightRef.current.intensity = THREE.MathUtils.lerp(
+        isDark ? 2.4 : 2.6,
+        isDark ? 3.1 : 3.2,
+        h
+      );
     }
   });
 
   return (
     <>
-      {/* Precision Studio Keynote Lighting: Crisp White Key + Electric Cyan & Subtle Violet Rim */}
-      <ambientLight intensity={isDark ? 0.45 : 0.85} />
+      {/* Neutral studio lighting — white key, cool silver rim, soft neutral fill */}
+      <ambientLight intensity={isDark ? 0.6 : 0.95} color="#F4F4F5" />
       <directionalLight
-        ref={whiteKeyRef}
+        ref={keyLightRef}
         position={[4.5, 5.5, 5.5]}
-        intensity={isDark ? 1.85 : 2.1}
-        color="#F8FAFC"
+        intensity={isDark ? 2.4 : 2.6}
+        color="#FFFFFF"
       />
-      <directionalLight position={[-4.5, 2.0, -3.5]} intensity={1.35} color="#FFFFFF" />
+      <directionalLight position={[-4.5, 2.0, -3.5]} intensity={1.5} color="#E4E4E7" />
+      <directionalLight position={[0, -4.0, 3.0]} intensity={0.7} color="#D4D4D8" />
       <pointLight
-        ref={cyanRimRef}
-        position={[3.2, 2.2, 3.2]}
-        intensity={3.6}
+        position={[3.0, 2.5, 3.0]}
+        intensity={1.6}
         distance={14}
-        color="#22D3EE"
-      />
-      <pointLight
-        position={[-3.4, -2.4, 2.4]}
-        intensity={2.6}
-        distance={14}
-        color="#8B5CF6"
-      />
-      <pointLight
-        position={[0, 3.5, -2.8]}
-        intensity={2.2}
-        distance={12}
-        color="#E0F7FF"
+        color="#E4E4E7"
       />
 
-      {/* Interactive ZYNOR Quantum Core Assembly */}
       <group ref={rootGroup}>
-        {/* Centerpiece: Floating 3D Architectural ZYNOR "Z" Emblem */}
-        <Float speed={1.45} rotationIntensity={0.14} floatIntensity={0.3}>
+        <Float speed={1.1} rotationIntensity={0.08} floatIntensity={0.18}>
           <ZynorEmblem3D isDark={isDark} hoverRef={hoverRef} />
         </Float>
-
-        {/* 3 Ultra-Thin Precision-Tilted Gyroscopic Orbital Rings */}
-        {ORBIT_CONFIGS.map((cfg, idx) => (
-          <GyroOrbitRing key={idx} config={cfg} isDark={isDark} hoverRef={hoverRef} />
-        ))}
-
-        {/* 6 Minimal Glassmorphic Domain Micro-Nodes & Subtle HUD Tags */}
-        <DomainMicroNodes isDark={isDark} isMobile={isMobile} hoverRef={hoverRef} />
+        <HairlineRings isDark={isDark} />
       </group>
-
-      {/* Whisper-Subtle Architectural Ambient Particles */}
-      <points ref={dustRef}>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[dustPositions, 3]} />
-        </bufferGeometry>
-        <pointsMaterial
-          size={isMobile ? 0.022 : 0.028}
-          color={isDark ? "#94A3B8" : "#64748B"}
-          transparent
-          opacity={isDark ? 0.45 : 0.3}
-          sizeAttenuation
-        />
-      </points>
     </>
   );
 }
@@ -725,18 +311,18 @@ export default function HeroCoreScene({
     <Canvas
       dpr={isMobile ? [1, 1.25] : [1, 1.5]}
       frameloop={inView ? "always" : "never"}
-      camera={{ position: [0, 0.08, isMobile ? 7.6 : 6.65], fov: 42 }}
+      camera={{ position: [0, 0.05, isMobile ? 6.8 : 5.95], fov: 40 }}
       gl={{
         antialias: true,
         alpha: true,
         powerPreference: "high-performance",
         toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.12,
+        toneMappingExposure: 1.05,
       }}
       style={{ background: "transparent" }}
       className="h-full w-full"
     >
-      <ZynorQuantumCore
+      <SculpturalZScene
         isDark={isDark}
         isMobile={isMobile}
         isHovered={isHovered}

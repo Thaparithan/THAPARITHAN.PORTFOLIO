@@ -24,22 +24,22 @@ export default function TeachingBookingPage() {
           ta: "சுயாதீன சேவைகளுக்குச் செல்க →",
         }}
         eyebrow={{
-          en: "DIRECT TEACHING BOOKING",
-          ta: "நேரடி கற்பித்தல் முன்பதிவு",
+          en: "Teaching Inquiry",
+          ta: "கற்பித்தல் விசாரணை",
         }}
         title={{
-          en: "Teaching & Tutoring Booking",
-          ta: "கற்பித்தல் & பயிற்சி முன்பதிவு",
+          en: "Teaching & Tutoring",
+          ta: "கற்பித்தல் & பயிற்சி",
         }}
         description={{
-          en: "Choose your subject track and connect immediately via WhatsApp (0762000458) or email — ICT (Grade 6–A/L), Mathematics (Grade 6–11), University ICT, International Tamil classes, or sharing your full subject notes for tailored lessons.",
-          ta: "உங்கள் பாடப் பிரிவைத் தேர்ந்தெடுத்து WhatsApp (0762000458) அல்லது மின்னஞ்சல் வழியாக உடனடியாகத் தொடர்பு கொள்ளுங்கள்.",
+          en: "Pick a subject track to open a pre-filled WhatsApp (0762000458) or email draft — covering school ICT & Maths, university ICT, international Tamil classes, or notes-based lessons.",
+          ta: "உங்கள் பாடப் பிரிவைத் தேர்ந்தெடுத்து WhatsApp (0762000458) அல்லது மின்னஞ்சல் வரைவைத் திறக்கவும்.",
         }}
         accent="violet"
         icon="teaching"
       />
 
-      <div className="glass-panel rounded-2xl p-6 sm:p-8">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-7">
         <TeachingDirectConnect />
       </div>
     </div>

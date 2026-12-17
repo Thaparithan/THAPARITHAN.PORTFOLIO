@@ -5,15 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  Compass,
-  Cpu,
+  ArrowRight,
   ExternalLink,
   Globe2,
   GraduationCap,
   Layers,
   MapPin,
-  Rocket,
-  Sparkles,
 } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { useLocale } from "@/hooks/useLocale";
@@ -22,10 +19,11 @@ import { TiltSpotlightCard } from "@/components/ui/TiltSpotlightCard";
 import { ZynorLogo } from "@/components/ui/ZynorLogo";
 
 export function AboutSection() {
-  const { ui, tr } = useLocale();
+  const { locale, ui, tr } = useLocale();
+  const isTa = locale === "ta";
 
   return (
-    <section id="about" className="relative py-24 sm:py-28">
+    <section id="about" className="relative border-t border-[var(--border-subtle)] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={ui.about.eyebrow}
@@ -34,120 +32,88 @@ export function AboutSection() {
         />
 
         {/* Bento Grid */}
-        <div className="grid gap-5 lg:grid-cols-12">
-          {/* Real Editorial Portrait Card */}
+        <div className="grid gap-4 lg:grid-cols-12">
+          {/* Portrait Card */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4 }}
             className="lg:col-span-4 lg:row-span-2"
           >
-            <TiltSpotlightCard accent="cyan" className="studio-card-rim flex h-full flex-col p-4">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[#050814]">
+            <TiltSpotlightCard className="flex h-full flex-col p-3.5">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
                 <Image
                   src={PROFILE.profileImage}
                   alt={PROFILE.fullName}
                   fill
                   sizes="(max-width: 1024px) 100vw, 33vw"
-                  className="object-cover object-top transition duration-700 hover:scale-[1.03]"
+                  className="object-cover object-top"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050814]/85 via-[#050814]/30 to-transparent" />
-                <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between">
-                  <div>
-                    <p className="font-display text-base font-bold text-white">
-                      {PROFILE.fullName}
-                    </p>
-                    <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#00E5FF]">
-                      {PROFILE.personalIdentity.toUpperCase()}
-                    </p>
-                  </div>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/40 bg-[#050814]/80 p-1.5 backdrop-blur-md">
-                    <ZynorLogo variant="mark" forceDark className="h-5 w-5" />
-                  </span>
-                </div>
               </div>
-              <div className="mt-3 flex items-center justify-between px-1 font-mono text-[11px] text-[var(--text-muted)]">
-                <span>{tr(PROFILE.location)}</span>
-                <span className="text-[#10B981]">● {PROFILE.personalIdentity}</span>
+              <div className="mt-3 flex items-center justify-between px-1">
+                <div>
+                  <p className="text-sm font-semibold tracking-[-0.015em] text-[var(--text-heading)]">
+                    {PROFILE.fullName}
+                  </p>
+                  <p className="font-mono text-xs text-[var(--text-muted)]">
+                    {tr(PROFILE.location)}
+                  </p>
+                </div>
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-1.5">
+                  <ZynorLogo variant="mark" className="h-4 w-4" />
+                </span>
               </div>
             </TiltSpotlightCard>
           </motion.div>
 
-          {/* Professional Biography */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
-            className="lg:col-span-8"
-          >
-            <TiltSpotlightCard accent="violet" className="p-6 sm:p-8">
-              <div className="flex items-center gap-2.5 text-[#6D28D9] dark:text-[#A78BFA]">
-                <Sparkles className="h-4 w-4" />
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em]">
-                  {ui.about.bioTitle}
-                </span>
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-[var(--text-body)] sm:text-base">
+          {/* Biography */}
+          <div className="lg:col-span-8">
+            <TiltSpotlightCard className="p-6 sm:p-7">
+              <p className="font-mono text-xs text-[var(--text-muted)]">{ui.about.bioTitle}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-body)] sm:text-base">
                 {tr(PROFILE.aboutStory.p1)}
               </p>
               <p className="mt-3.5 text-sm leading-relaxed text-[var(--text-body)] sm:text-base">
                 {tr(PROFILE.aboutStory.p2)}
               </p>
             </TiltSpotlightCard>
-          </motion.div>
+          </div>
 
-          {/* Education Status Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-4"
-          >
-            <TiltSpotlightCard accent="emerald" className="flex h-full flex-col justify-between p-6">
+          {/* Academic Standing */}
+          <div className="lg:col-span-4">
+            <TiltSpotlightCard className="flex h-full flex-col justify-between p-6">
               <div>
-                <div className="flex items-center gap-2 text-[#059669] dark:text-[#10B981]">
+                <div className="flex items-center gap-2 text-[var(--text-muted)]">
                   <GraduationCap className="h-4 w-4" />
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em]">
-                    {ui.about.educationCardTitle}
-                  </span>
+                  <span className="font-mono text-xs">{ui.about.educationCardTitle}</span>
                 </div>
-                <h3 className="mt-3 font-display text-lg font-bold text-[var(--text-heading)]">
-                  HND in Software Engineering
+                <h3 className="mt-3 text-base font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
+                  {isTa ? "மென்பொருள் பொறியியல் HND" : "HND in Software Engineering"}
                 </h3>
                 <p className="mt-1 text-xs text-[var(--text-muted)]">
                   ESOFT Metro Campus · Pearson UK
                 </p>
               </div>
-              <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
-                <p className="font-mono text-[11px] font-bold leading-snug text-emerald-700 dark:text-emerald-300">
+              <div className="mt-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-2">
+                <p className="font-mono text-xs text-[var(--text-heading)]">
                   {tr(PROFILE.educationStatusBadge)}
                 </p>
               </div>
             </TiltSpotlightCard>
-          </motion.div>
+          </div>
 
-          {/* Location & Languages Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.14 }}
-            className="lg:col-span-4"
-          >
-            <TiltSpotlightCard accent="cyan" className="flex h-full flex-col justify-between p-6">
+          {/* Location & Languages */}
+          <div className="lg:col-span-4">
+            <TiltSpotlightCard className="flex h-full flex-col justify-between p-6">
               <div>
-                <div className="flex items-center gap-2 text-[#0095B3] dark:text-[#00E5FF]">
+                <div className="flex items-center gap-2 text-[var(--text-muted)]">
                   <Globe2 className="h-4 w-4" />
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em]">
-                    {ui.about.locationTitle}
-                  </span>
+                  <span className="font-mono text-xs">{ui.about.locationTitle}</span>
                 </div>
-                <div className="mt-3 flex items-center gap-2 text-[var(--text-heading)]">
-                  <MapPin className="h-4 w-4 text-[#00E5FF]" />
-                  <span className="font-display text-base font-bold">
+                <div className="mt-3 flex items-center gap-1.5 text-[var(--text-heading)]">
+                  <MapPin className="h-4 w-4 text-[var(--text-muted)]" />
+                  <span className="text-base font-semibold tracking-[-0.02em]">
                     {tr(PROFILE.location)}
                   </span>
                 </div>
@@ -156,81 +122,64 @@ export function AboutSection() {
                 {PROFILE.languages.map((lang) => (
                   <div
                     key={lang.name.en}
-                    className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/40 px-3 py-2 text-xs"
+                    className="flex items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-2 text-xs"
                   >
-                    <span className="font-semibold text-[var(--text-heading)]">
-                      {tr(lang.name)}
-                    </span>
-                    <span className="font-mono text-[11px] text-[var(--text-muted)]">
-                      {tr(lang.level)}
-                    </span>
+                    <span className="font-medium text-[var(--text-heading)]">{tr(lang.name)}</span>
+                    <span className="font-mono text-[var(--text-muted)]">{tr(lang.level)}</span>
                   </div>
                 ))}
               </div>
             </TiltSpotlightCard>
-          </motion.div>
+          </div>
 
-          {/* Technical Interests */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.18 }}
-            className="lg:col-span-12"
-          >
-            <div className="glass-panel rounded-2xl p-6 sm:p-7">
-              <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-                <div className="flex items-center gap-2.5 text-[#0095B3] dark:text-[#00E5FF]">
-                  <Cpu className="h-4 w-4" />
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em]">
-                    {ui.about.interestsTitle}
-                  </span>
-                </div>
-                <span className="font-mono text-xs font-semibold tracking-wider text-[var(--text-muted)]">
+          {/* Focus Areas */}
+          <div className="lg:col-span-12">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-xs text-[var(--text-muted)]">
+                  {ui.about.interestsTitle}
+                </span>
+                <span className="font-mono text-xs text-[var(--text-muted)]">
                   {ui.about.builderCardTitle}: {PROFILE.personalIdentity}
                 </span>
               </div>
-              <div className="mt-4 flex flex-wrap gap-2.5">
+              <div className="mt-3.5 flex flex-wrap gap-2">
                 {PROFILE.interests.map((interest) => (
                   <span
                     key={interest.en}
-                    className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 px-4 py-2 text-xs font-medium text-[var(--text-heading)]"
+                    className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-medium text-[var(--text-heading)]"
                   >
                     {tr(interest)}
                   </span>
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Personal Brand Architecture: ZYNOR CREATION vs ZYNOR TECH */}
-        <div className="mt-14">
-          <div className="mb-6 flex items-center gap-2.5">
-            <Compass className="h-4 w-4 text-[#00E5FF]" />
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[var(--text-heading)]">
-              {ui.about.brandComparisonTitle}
-            </h3>
-          </div>
+        {/* Work & Direction: ZYNOR CREATION vs ZYNOR TECH */}
+        <div className="mt-10">
+          <h3 className="mb-4 font-mono text-xs text-[var(--text-muted)]">
+            {ui.about.brandComparisonTitle}
+          </h3>
 
-          <div className="grid gap-6 lg:grid-cols-2">
-            {/* A. ZYNOR CREATION */}
-            <TiltSpotlightCard accent="cyan" className="p-6 sm:p-8">
+          <div className="grid gap-4 lg:grid-cols-2">
+            <TiltSpotlightCard className="p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/35 bg-cyan-500/10 text-[#00E5FF]">
-                    <Layers className="h-5 w-5" />
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-heading)]">
+                    <Layers className="h-4 w-4" />
                   </span>
                   <div>
-                    <h4 className="font-display text-xl font-bold text-[var(--text-heading)]">
+                    <h4 className="text-base font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
                       {PROFILE.brands.zynorCreation.name}
                     </h4>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#0095B3] dark:text-[#00E5FF]">
+                    <p className="font-mono text-xs text-[var(--text-muted)]">
                       {tr(PROFILE.brands.zynorCreation.status)}
                     </p>
                   </div>
                 </div>
-                <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--accent-primary)]">
                   {ui.about.activeNow}
                 </span>
               </div>
@@ -239,23 +188,24 @@ export function AboutSection() {
                 {tr(PROFILE.brands.zynorCreation.summary)}
               </p>
 
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-1.5">
                 {PROFILE.brands.zynorCreation.domains.map((domain) => (
                   <span
                     key={domain.en}
-                    className="rounded-lg border border-cyan-500/25 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-[var(--text-heading)]"
+                    className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1 text-xs text-[var(--text-body)]"
                   >
                     {tr(domain)}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-3 border-t border-[var(--border-subtle)] pt-4">
+              <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-[var(--border-subtle)] pt-4">
                 <Link
                   href="/#projects"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#0095B3] hover:underline dark:text-[#00E5FF]"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent-primary)] hover:underline"
                 >
-                  {ui.hero.exploreProjects} →
+                  <span>{ui.hero.exploreProjects}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <a
                   href={PROFILE.githubUrl}
@@ -264,29 +214,27 @@ export function AboutSection() {
                   className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)] hover:text-[var(--text-heading)]"
                 >
                   github.com/Thaparithan
-                  <ExternalLink className="h-3.5 w-3.5" />
+                  <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
             </TiltSpotlightCard>
 
-            {/* B. ZYNOR TECH */}
-            <TiltSpotlightCard accent="violet" className="p-6 sm:p-8">
+            <TiltSpotlightCard className="p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-500/35 bg-violet-500/10 p-2">
-                    <ZynorLogo variant="mark" className="h-6 w-6" />
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-1.5">
+                    <ZynorLogo variant="mark" className="h-5 w-5" />
                   </span>
                   <div>
-                    <h4 className="font-display text-xl font-bold text-[var(--text-heading)]">
+                    <h4 className="text-base font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
                       {PROFILE.brands.zynorTech.name}
                     </h4>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
-                      {tr(PROFILE.brands.zynorTech.tagline)}
+                    <p className="font-mono text-xs text-[var(--text-muted)]">
+                      {tr(PROFILE.brands.zynorTech.status)}
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-violet-700 dark:text-violet-300">
-                  <Rocket className="h-3 w-3" />
+                <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-muted)]">
                   {ui.about.futureVision}
                 </span>
               </div>
@@ -295,23 +243,24 @@ export function AboutSection() {
                 {tr(PROFILE.brands.zynorTech.summary)}
               </p>
 
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-1.5">
                 {PROFILE.brands.zynorTech.plannedDomains.map((domain) => (
                   <span
                     key={domain.en}
-                    className="rounded-lg border border-violet-500/25 bg-violet-500/10 px-3 py-1.5 text-xs font-medium text-[var(--text-heading)]"
+                    className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1 text-xs text-[var(--text-body)]"
                   >
                     {tr(domain)}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-6 border-t border-[var(--border-subtle)] pt-4">
+              <div className="mt-5 border-t border-[var(--border-subtle)] pt-4">
                 <Link
                   href="/#journey"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#6D28D9] hover:underline dark:text-[#A78BFA]"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent-primary)] hover:underline"
                 >
-                  {tr(PROFILE.brands.zynorTech.vision)} →
+                  <span>{isTa ? "திட்டமிட்ட வழித்தடத்தைப் பார்க்க" : "View roadmap"}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </TiltSpotlightCard>

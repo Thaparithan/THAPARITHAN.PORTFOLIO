@@ -22,7 +22,7 @@ export function ZynorLogo({
   const lightSrc = variant === "full" ? PROFILE.logos.lightFull : PROFILE.logos.lightMark;
   const width = variant === "full" ? 260 : 44;
   const height = variant === "full" ? 226 : 42;
-  const alt = variant === "full" ? "ZYNOR — Zenith, Yielding, Next-Gen, Optimization, Revolution" : "ZYNOR Logo";
+  const alt = variant === "full" ? "ZYNOR" : "ZYNOR Mark";
 
   if (forceDark) {
     return (

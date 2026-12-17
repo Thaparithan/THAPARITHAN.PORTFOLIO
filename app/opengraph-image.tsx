@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Thangavel Thaparithan (Zynor) — Full-Stack Software Engineer, Android & AI Portfolio";
+  "Thangavel Thaparithan — Software Engineer & Full-Stack Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,15 +15,15 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "52px 66px",
-          backgroundColor: "#050814",
+          padding: "56px 68px",
+          backgroundColor: "#09090B",
           backgroundImage:
-            "radial-gradient(circle at 14% 18%, rgba(0,229,255,0.22), transparent 44%), radial-gradient(circle at 86% 80%, rgba(124,58,237,0.26), transparent 46%), radial-gradient(circle at 60% 10%, rgba(16,185,129,0.12), transparent 38%)",
-          color: "#F8FAFC",
+            "radial-gradient(circle at 50% 0%, rgba(255,255,255,0.05), transparent 55%)",
+          color: "#FAFAFA",
           fontFamily: "sans-serif",
         }}
       >
-        {/* Top Brand + Status Row */}
+        {/* Top Identity & Status Row */}
         <div
           style={{
             display: "flex",
@@ -35,47 +35,46 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "16px",
+              gap: "14px",
             }}
           >
-            {/* Geometric ZYNOR Parallel-Track Emblem */}
             <div
               style={{
-                width: "58px",
-                height: "58px",
-                borderRadius: "15px",
-                border: "1.5px solid rgba(0,229,255,0.5)",
-                background: "rgba(9,14,33,0.9)",
+                width: "52px",
+                height: "52px",
+                borderRadius: "12px",
+                border: "1px solid rgba(255,255,255,0.14)",
+                background: "#141418",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+              <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
                 <path
                   d="M10 12H44C50 12 52 18 48 23L34 37"
-                  stroke="#F8FAFC"
+                  stroke="#FAFAFA"
                   strokeWidth="4.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
                 <path
                   d="M15 20H37L27 30"
-                  stroke="#00E5FF"
+                  stroke="#A1A1AA"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
                 <path
                   d="M54 52H20C14 52 12 46 16 41L30 27"
-                  stroke="#F8FAFC"
+                  stroke="#FAFAFA"
                   strokeWidth="4.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
                 <path
                   d="M49 44H27L37 34"
-                  stroke="#A78BFA"
+                  stroke="#3B82F6"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -86,16 +85,16 @@ export default function OpenGraphImage() {
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span
                 style={{
-                  fontSize: "20px",
-                  letterSpacing: "6px",
-                  color: "#00E5FF",
-                  fontWeight: 800,
+                  fontSize: "18px",
+                  letterSpacing: "1.5px",
+                  color: "#FAFAFA",
+                  fontWeight: 700,
                 }}
               >
-                ZYNOR
+                T. THAPARITHAN
               </span>
-              <span style={{ fontSize: "13px", color: "#94A3B8" }}>
-                Zenith · Yielding · Next-Gen · Optimization · Revolution
+              <span style={{ fontSize: "14px", color: "#7C7C87" }}>
+                Zynor · Software Engineering
               </span>
             </div>
           </div>
@@ -105,34 +104,34 @@ export default function OpenGraphImage() {
               display: "flex",
               alignItems: "center",
               gap: "8px",
-              padding: "10px 20px",
+              padding: "8px 18px",
               borderRadius: "999px",
-              border: "1px solid rgba(16,185,129,0.5)",
-              background: "rgba(16,185,129,0.14)",
-              color: "#6EE7B7",
+              border: "1px solid rgba(255,255,255,0.12)",
+              background: "#141418",
+              color: "#B4B4BD",
               fontSize: "15px",
-              fontWeight: 700,
+              fontWeight: 500,
             }}
           >
             HND Completed · Waiting for Final Results
           </div>
         </div>
 
-        {/* Center Hero Headline */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+        {/* Center Headline */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "64px",
-              fontWeight: 800,
-              letterSpacing: "-2px",
-              lineHeight: 1.04,
-              color: "#F8FAFC",
+              fontSize: "62px",
+              fontWeight: 700,
+              letterSpacing: "-2.2px",
+              lineHeight: 1.06,
+              color: "#FAFAFA",
             }}
           >
-            THANGAVEL THAPARITHAN
+            Thangavel Thaparithan
           </div>
-          <div style={{ fontSize: "27px", color: "#00E5FF", fontWeight: 700 }}>
-            Full-Stack Software Engineer · Android · AI Tools · Data Research
+          <div style={{ fontSize: "26px", color: "#B4B4BD", fontWeight: 500 }}>
+            Software Engineer · Full-Stack Web, Android &amp; Applied AI
           </div>
           <div
             style={{
@@ -152,13 +151,13 @@ export default function OpenGraphImage() {
               <div
                 key={item}
                 style={{
-                  padding: "8px 16px",
-                  borderRadius: "999px",
-                  border: "1px solid rgba(255,255,255,0.14)",
-                  background: "rgba(15,23,42,0.85)",
-                  color: "#E2E8F0",
-                  fontSize: "16px",
-                  fontWeight: 600,
+                  padding: "7px 15px",
+                  borderRadius: "8px",
+                  border: "1px solid rgba(255,255,255,0.1)",
+                  background: "#141418",
+                  color: "#E4E4E7",
+                  fontSize: "15px",
+                  fontWeight: 500,
                 }}
               >
                 {item}
@@ -167,19 +166,19 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        {/* Bottom Metadata Strip */}
+        {/* Bottom Metadata Row */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(255,255,255,0.12)",
-            paddingTop: "20px",
-            fontSize: "17px",
-            color: "#CBD5E1",
+            borderTop: "1px solid rgba(255,255,255,0.08)",
+            paddingTop: "22px",
+            fontSize: "16px",
+            color: "#7C7C87",
           }}
         >
-          <span style={{ color: "#00E5FF", fontWeight: 700 }}>thaparithan.com</span>
+          <span style={{ color: "#3B82F6", fontWeight: 600 }}>thaparithan.com</span>
           <span>Batticaloa, Sri Lanka · github.com/Thaparithan</span>
         </div>
       </div>

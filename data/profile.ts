@@ -53,28 +53,28 @@ export const PROFILE = {
     },
     {
       name: { en: "English", ta: "ஆங்கிலம்" },
-      level: { en: "Good Working Proficiency", ta: "சிறந்த தொழில்முறை திறன்" },
+      level: { en: "Good Working Proficiency", ta: "நல்ல தொழில்முறை திறன்" },
     },
   ],
   headline: {
-    en: "Software Engineering HND Completer | Full-Stack Web, Android & AI Developer",
-    ta: "மென்பொருள் பொறியியல் HND நிறைவு | Full-Stack வலை, Android & AI உருவாக்குநர்",
+    en: "Software Engineer · Full-Stack Web, Android & Applied AI",
+    ta: "மென்பொருள் பொறியாளர் · Full-Stack வலை, Android & AI",
   } satisfies LocalizedText,
   heroTagline: {
-    en: "I build offline-first Android apps, full-stack SaaS platforms, and practical AI tools.",
-    ta: "இணையமில்லா Android செயலிகள், முழு-அடுக்கு SaaS தளங்கள் மற்றும் நடைமுறை AI கருவிகளை உருவாக்குகிறேன்.",
+    en: "I build offline-first Android apps, full-stack web platforms, and practical AI tools.",
+    ta: "இணையமில்லா Android செயலிகள், முழு-அடுக்கு வலை தளங்கள் மற்றும் நடைமுறை AI கருவிகளை உருவாக்குகிறேன்.",
   } satisfies LocalizedText,
   educationStatusBadge: {
-    en: "HND Completed — Waiting for Final Results",
-    ta: "HND நிறைவடைந்தது — இறுதி முடிவுகள் எதிர்பார்க்கப்படுகின்றன",
+    en: "HND in Software Engineering Completed (Waiting for Final Results)",
+    ta: "மென்பொருள் பொறியியல் HND நிறைவு (இறுதி முடிவுகள் எதிர்பார்ப்பு)",
   } satisfies LocalizedText,
   availability: {
-    en: "Open to Software Engineering Internships, Junior Developer Roles, Freelance Projects & Professional Collaborations",
-    ta: "மென்பொருள் பொறியியல் பயிற்சி, இளநிலை உருவாக்குநர் பணிகள், சுயாதீன திட்டங்கள் & தொழில்முறை ஒத்துழைப்புகளுக்கு தயாராக உள்ளேன்",
+    en: "Open to Software Engineering Internships, Junior Developer Roles, and Freelance Projects",
+    ta: "மென்பொருள் பொறியியல் பயிற்சி, இளநிலை உருவாக்குநர் பணிகள் மற்றும் சுயாதீன திட்டங்களுக்குத் தயார்",
   } satisfies LocalizedText,
   introduction: {
-    en: "Software Engineering graduate-level HND completer (16/16 Pearson UK modules, awaiting final results) building production-minded software under ZYNOR CREATION — from Dockerized multi-provider AI SaaS and cross-platform video editors to Kotlin/CameraX Android apps, Power BI dashboards, and IBM SPSS security research.",
-    ta: "Pearson UK மென்பொருள் பொறியியல் HND பாடநெறியை (16/16 பாடங்கள், இறுதி முடிவுகள் எதிர்பார்ப்பு) நிறைவு செய்து, ZYNOR CREATION கீழ் Docker AI SaaS, பல-தள காணொளித் தொகுப்பி, Kotlin/CameraX Android செயலிகள், Power BI & IBM SPSS தரவுப் பகுப்பாய்வுத் தீர்வுகளை உருவாக்கி வருகிறேன்.",
+    en: "I completed my Pearson UK HND in Software Engineering at ESOFT Metro Campus and am waiting for final official results. Under ZYNOR CREATION, I ship Dockerized AI web apps, offline-first Kotlin/Compose Android software, and quantitative data research published openly on GitHub.",
+    ta: "ESOFT Metro Campus-இல் Pearson UK மென்பொருள் பொறியியல் HND பாடநெறியை நிறைவு செய்து, இறுதி முடிவுகளுக்காகக் காத்திருக்கிறேன். ZYNOR CREATION கீழ் Docker AI வலை செயலிகள், Kotlin/Compose Android செயலிகள் மற்றும் தரவு ஆராய்ச்சித் திட்டங்களை உருவாக்கி GitHub-இல் வெளியிடுகிறேன்.",
   } satisfies LocalizedText,
   roles: [
     {
@@ -82,20 +82,16 @@ export const PROFILE = {
       ta: "முழு-அடுக்கு மென்பொருள் பொறியாளர்",
     },
     {
-      en: "Android Application Developer",
-      ta: "Android செயலி உருவாக்குநர்",
+      en: "Android Developer (Kotlin & Compose)",
+      ta: "Android உருவாக்குநர் (Kotlin & Compose)",
     },
     {
-      en: "Web Application Developer",
-      ta: "வலை செயலி உருவாக்குநர்",
+      en: "Applied AI Tool Builder",
+      ta: "நடைமுறை AI கருவி உருவாக்குநர்",
     },
     {
-      en: "AI Tool Builder",
-      ta: "AI கருவி உருவாக்குநர்",
-    },
-    {
-      en: "Aspiring Data Scientist",
-      ta: "வளர்ந்து வரும் தரவு விஞ்ஞானி",
+      en: "Data Analytics & Research Practitioner",
+      ta: "தரவுப் பகுப்பாய்வு & ஆராய்ச்சியாளர்",
     },
   ] satisfies LocalizedText[],
   trustBar: [
@@ -111,10 +107,10 @@ export const PROFILE = {
       },
     },
     {
-      code: "ZYNOR",
+      code: "SHIPPED",
       label: {
-        en: "ZYNOR Software Projects",
-        ta: "ZYNOR மென்பொருள் திட்டங்கள்",
+        en: "ZYNOR Software Builds",
+        ta: "ZYNOR மென்பொருள் படைப்புகள்",
       },
       sub: {
         en: "ZYNOR-humanize · Z-editz · Z Scan · Z-EXAM",
@@ -124,8 +120,8 @@ export const PROFILE = {
     {
       code: "GITHUB",
       label: {
-        en: "GitHub Development",
-        ta: "GitHub திறந்த மூல உருவாக்கம்",
+        en: "Open Source Code",
+        ta: "GitHub திறந்த மூலம்",
       },
       sub: {
         en: "github.com/Thaparithan",
@@ -133,92 +129,70 @@ export const PROFILE = {
       },
     },
     {
-      code: "EDUCATOR",
+      code: "TEACHING",
       label: {
         en: "ICT & Maths Tutor",
         ta: "ICT & கணித ஆசிரியர்",
       },
       sub: {
-        en: "School, University & Global Tamil",
-        ta: "பள்ளி, பல்கலைக்கழகம் & சர்வதேச தமிழ்",
+        en: "School, University & Tamil Learners",
+        ta: "பாடசாலை, பல்கலைக்கழகம் & தமிழ் மாணவர்கள்",
       },
     },
   ],
   aboutStory: {
     p1: {
-      en: "Based in Batticaloa, Sri Lanka, I bridge solid software engineering foundations with practical product building under Zynor. Having completed my Pearson UK Higher National Diploma (HND) in Software Engineering at ESOFT Metro Campus (currently waiting for final official results), I focus on building reliable, real-world software.",
-      ta: "இலங்கையின் மட்டக்களப்பைச் சேர்ந்த நான், முறையான மென்பொருள் பொறியியல் அடித்தளத்தை நடைமுறை தயாரிப்பு உருவாக்கத்துடன் இணைத்து Zynor அடையாளத்தின் கீழ் செயல்படுகிறேன். ESOFT Metro Campus-இல் Pearson UK மென்பொருள் பொறியியல் HND பாடநெறியை நிறைவு செய்து, தற்போது இறுதி அதிகாரப்பூர்வ முடிவுகளுக்காகக் காத்திருக்கிறேன்.",
+      en: "Based in Batticaloa, Sri Lanka, I completed my Pearson UK HND in Software Engineering at ESOFT Metro Campus (final official results awaited) and build practical software independently under Zynor.",
+      ta: "இலங்கையின் மட்டக்களப்பைச் சேர்ந்த நான், ESOFT Metro Campus-இல் Pearson UK மென்பொருள் பொறியியல் HND பாடநெறியை நிறைவு செய்துள்ளேன் (இறுதி முடிவுகள் எதிர்பார்ப்பு), மேலும் Zynor அடையாளத்தின் கீழ் நடைமுறை மென்பொருட்களை உருவாக்குகிறேன்.",
     },
     p2: {
-      en: "My work spans native Android apps with Kotlin, Jetpack Compose, and CameraX, responsive web platforms, Gemini AI workflows, Python tools, and data cleaning & analytics. Alongside engineering, I tutor school, university, and international Tamil-speaking learners by carefully studying their notes and explaining concepts in a way that fits each student, co-manage Scholar Desk with a friend, and explore independent publishing under zynor kids.",
-      ta: "Kotlin, Jetpack Compose, CameraX கொண்ட Android செயலிகள், வலை தளங்கள், Gemini AI கருவிகள், Python பயன்பாடுகள் மற்றும் தரவுப் பகுப்பாய்வு என எனது தொழில்நுட்பப் பணி விரிந்துள்ளது. இதனுடன் மாணவர்களின் குறிப்புகளை முழுமையாகப் படித்து அவர்களுக்குப் பொருத்தமான முறையில் எளிமையாகக் கற்பிப்பதுடன், நண்பருடன் இணைந்து Scholar Desk தளத்தையும் நிர்வகித்து வருகிறேன்.",
+      en: "My engineering work covers native Android apps (Kotlin, Jetpack Compose, CameraX, Room), full-stack TypeScript and Python systems, Gemini AI workflows, Power BI dashboards, and SPSS statistical analysis. Outside software builds, I teach ICT and Mathematics to school, university, and international Tamil learners by studying their full course notes first, co-manage Scholar Desk with a friend, and publish children's workbooks under zynor kids.",
+      ta: "Kotlin, Jetpack Compose, CameraX, Room கொண்ட Android செயலிகள், TypeScript மற்றும் Python முழு-அடுக்கு அமைப்புகள், Gemini AI கருவிகள், Power BI மற்றும் IBM SPSS தரவுப் பகுப்பாய்வு ஆகியவை எனது முதன்மைப் பணிகள். இதனுடன் மாணவர்களின் முழு பாடக் குறிப்புகளையும் படித்து அவர்களுக்கு ஏற்ற வகையில் ICT & கணிதம் கற்பித்தல், நண்பருடன் Scholar Desk நிர்வகித்தல் மற்றும் zynor kids நூல் உருவாக்கம் ஆகியவற்றிலும் ஈடுபடுகிறேன்.",
     },
   },
   interests: [
-    { en: "Offline-First Software Architecture", ta: "இணையமில்லா (Offline-First) மென்பொருள் கட்டமைப்பு" },
-    { en: "Android & Kotlin Engineering", ta: "Android & Kotlin பொறியியல்" },
-    { en: "Applied AI & Gemini Workflows", ta: "நடைமுறை AI & Gemini பணிப்பாய்வுகள்" },
+    { en: "Offline-First Architecture", ta: "இணையமில்லா (Offline-First) கட்டமைப்பு" },
+    { en: "Android & Kotlin", ta: "Android & Kotlin" },
+    { en: "Applied AI Pipelines", ta: "நடைமுறை AI பணிப்பாய்வுகள்" },
     { en: "Data Science & Analytics", ta: "தரவு அறிவியல் & பகுப்பாய்வு" },
-    { en: "Full-Stack Web & SaaS Systems", ta: "Full-Stack வலை & SaaS அமைப்புகள்" },
-    { en: "Student-Tailored ICT Teaching", ta: "மாணவருக்கு ஏற்ற ICT கற்பித்தல்" },
+    { en: "Full-Stack Web Systems", ta: "Full-Stack வலை அமைப்புகள்" },
+    { en: "Technical Teaching", ta: "தொழில்நுட்பக் கற்பித்தல்" },
   ] satisfies LocalizedText[],
   brands: {
     zynorCreation: {
       name: "ZYNOR CREATION",
       status: {
-        en: "Current Development Identity",
-        ta: "தற்போதைய உருவாக்க அடையாளம்",
+        en: "Current Engineering Practice",
+        ta: "தற்போதைய உருவாக்கப் பணி",
       },
       summary: {
-        en: "My active independent software development and creative technology identity — where I engineer practical applications, web platforms, AI tools, digital products, and UI/UX experiments, publishing real code openly on GitHub.",
-        ta: "எனது சுயாதீன மென்பொருள் உருவாக்கம் மற்றும் படைப்புத் தொழில்நுட்ப அடையாளம் — இதன் கீழ் நடைமுறை செயலிகள், வலை தளங்கள், AI கருவிகள் மற்றும் டிஜிட்டல் தயாரிப்புகளை உருவாக்கி GitHub-இல் வெளியிடுகிறேன்.",
+        en: "My active independent development handle where I build Android apps, web platforms, AI utilities, and data projects and publish source code on GitHub.",
+        ta: "Android செயலிகள், வலை தளங்கள், AI கருவிகள் மற்றும் தரவுத் திட்டங்களை உருவாக்கி GitHub-இல் வெளியிடும் எனது சுயாதீன மென்பொருள் உருவாக்க அடையாளம்.",
       },
       domains: [
-        { en: "Android Applications", ta: "Android செயலிகள்" },
-        { en: "Web Applications", ta: "வலை செயலிகள்" },
-        { en: "Software Tools", ta: "மென்பொருள் கருவிகள்" },
-        { en: "AI-Powered Applications", ta: "AI சார்ந்த செயலிகள்" },
-        { en: "Productivity Solutions", ta: "உற்பத்தித்திறன் தீர்வுகள்" },
-        { en: "Digital Products", ta: "டிஜிட்டல் தயாரிப்புகள்" },
-        { en: "UI/UX Experiments", ta: "UI/UX பரிசோதனைகள்" },
+        { en: "Android Apps", ta: "Android செயலிகள்" },
+        { en: "Web Platforms", ta: "வலை தளங்கள்" },
+        { en: "AI Tools", ta: "AI கருவிகள்" },
+        { en: "Desktop Utilities", ta: "கணினிப் பயன்பாடுகள்" },
+        { en: "Data Analytics", ta: "தரவுப் பகுப்பாய்வு" },
       ] satisfies LocalizedText[],
     },
     zynorTech: {
       name: "ZYNOR TECH",
       status: {
-        en: "Future Global Technology Company · Dubai Headquartered Vision",
-        ta: "எதிர்கால உலகளாவிய தொழில்நுட்ப நிறுவனம் · துபாய் தலைமையகக் கனவு",
-      },
-      tagline: {
-        en: "ZYNOR TECH – Engineering the Future.",
-        ta: "ZYNOR TECH – எதிர்காலத்தைப் பொறியியல் செய்கிறோம்.",
-      },
-      vision: {
-        en: "Beyond Technology. Towards Tomorrow.",
-        ta: "தொழில்நுட்பத்திற்கு அப்பால். நாளைய உலகத்தை நோக்கி.",
-      },
-      mission: {
-        en: "Innovate with Purpose. Engineer with Excellence.",
-        ta: "நோக்கத்துடன் புதுமை. சிறப்போடு பொறியியல்.",
+        en: "Planned Future Company · Dubai",
+        ta: "எதிர்கால நிறுவன இலக்கு · துபாய்",
       },
       summary: {
-        en: "My long-term entrepreneurial dream of building a global technology company headquartered in Dubai, with the ambition of expanding worldwide — creating groundbreaking technologies, solving real-world problems, generating employment opportunities, and building a globally respected technology brand.",
-        ta: "துபாயைத் தலைமையிடமாகக் கொண்டு உலகளவில் விரிவடையும் தொழில்நுட்ப நிறுவனத்தை உருவாக்கும் எனது நீண்டகால கனவு — புரட்சிகர தொழில்நுட்பங்கள், நடைமுறைத் தீர்வுகள் மற்றும் வேலைவாய்ப்புகளை உருவாக்கும் உலகளாவிய பிராண்ட்.",
+        en: "My long-term goal after postgraduate study: founding a software engineering and AI company based in Dubai focused on dependable products across web, mobile, cloud, data, and security.",
+        ta: "உயர்கல்விக்குப் பின்னர் துபாயைத் தலைமையிடமாகக் கொண்டு மென்பொருள் பொறியியல், AI, தரவு அறிவியல், மேகக்கணிமை மற்றும் பாதுகாப்புத் தீர்வுகளை உருவாக்கும் நிறுவனத்தை நிறுவுவது எனது நீண்டகால இலக்கு.",
       },
-      acronym: [
-        { letter: "Z", word: "Zenith", desc: { en: "Striving for the peak of engineering quality", ta: "பொறியியல் தரத்தின் உச்சத்தை எட்டுதல்" } },
-        { letter: "Y", word: "Yielding", desc: { en: "Delivering real, measurable, impactful value", ta: "உண்மையான மற்றும் பயனுள்ள மதிப்பை வழங்குதல்" } },
-        { letter: "N", word: "Next-Gen", desc: { en: "Building forward-looking modern platforms", ta: "எதிர்காலத் தலைமுறைத் தளங்களை உருவாக்குதல்" } },
-        { letter: "O", word: "Optimization", desc: { en: "Engineering fast, scalable, refined systems", ta: "வேகமான மற்றும் மேம்படுத்தப்பட்ட அமைப்புகள்" } },
-        { letter: "R", word: "Revolution", desc: { en: "Transforming ideas into meaningful change", ta: "சிந்தனைகளைப் புரட்சிகர மாற்றங்களாக்குதல்" } },
-      ],
       plannedDomains: [
         { en: "Software Engineering", ta: "மென்பொருள் பொறியியல்" },
-        { en: "Web & Mobile App Development", ta: "வலை & மொபைல் செயலி உருவாக்கம்" },
-        { en: "Artificial Intelligence & Data Science", ta: "செயற்கை நுண்ணறிவு & தரவு அறிவியல்" },
+        { en: "Web & Mobile", ta: "வலை & மொபைல்" },
+        { en: "AI & Data Science", ta: "AI & தரவு அறிவியல்" },
         { en: "Cybersecurity", ta: "இணையப் பாதுகாப்பு" },
-        { en: "Cloud Computing", ta: "மேகக்கணிமை (Cloud)" },
-        { en: "SaaS & Future Technologies", ta: "SaaS & எதிர்கால தொழில்நுட்பங்கள்" },
+        { en: "Cloud & SaaS", ta: "Cloud & SaaS" },
       ] satisfies LocalizedText[],
     },
   },

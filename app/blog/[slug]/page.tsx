@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
+import { BLOG_CATEGORY_LABELS } from "@/data/i18n";
 import { getAllBlogSlugs, getBlogPostBySlug } from "@/lib/blog";
 import { formatDate, getSiteUrl } from "@/lib/utils";
 import { ArticleShareBar } from "@/components/blog/ArticleShareBar";
@@ -87,7 +88,7 @@ export default async function BlogArticlePage({
   return (
     <article
       lang={post.language}
-      className="mx-auto max-w-4xl px-4 pt-28 pb-24 sm:px-6 lg:px-8"
+      className="mx-auto max-w-3xl px-4 pt-28 pb-24 sm:px-6 lg:px-8"
     >
       <script
         type="application/ld+json"
@@ -96,61 +97,60 @@ export default async function BlogArticlePage({
 
       <Link
         href="/blog"
-        className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0095B3] hover:underline dark:text-[#00E5FF]"
+        className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text-heading)]"
       >
-        <ArrowLeft className="h-4 w-4" />
-        {post.language === "ta"
-          ? "அனைத்து கட்டுரைகளுக்கும் திரும்புக"
-          : "Back to All Articles"}
+        <ArrowLeft className="h-3.5 w-3.5" />
+        <span>
+          {post.language === "ta"
+            ? "அனைத்துக் கட்டுரைகளுக்கும் திரும்புக"
+            : "Back to Articles"}
+        </span>
       </Link>
 
-      <header className="mt-6 border-b border-[var(--border-subtle)] pb-8">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-violet-500/35 bg-violet-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#6D28D9] dark:text-[#A78BFA]">
-            {post.category}
+      <header className="mt-6 border-b border-[var(--border-subtle)] pb-7">
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
+          <span className="text-[var(--accent-primary)]">
+            {BLOG_CATEGORY_LABELS[post.language][post.category]}
           </span>
-          <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#0095B3] dark:text-[#00E5FF]">
-            {post.language === "ta" ? "தமிழ் · Tamil" : "EN · English"}
-          </span>
+          <span aria-hidden="true">·</span>
+          <span>{post.language === "ta" ? "தமிழ்" : "English"}</span>
         </div>
 
-        <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-[var(--text-heading)] sm:text-4xl lg:text-[2.6rem]">
+        <h1 className="mt-3 font-sans text-3xl font-semibold leading-tight tracking-[-0.03em] text-[var(--text-heading)] sm:text-4xl">
           {post.title}
         </h1>
 
-        <p className="mt-4 text-base leading-relaxed text-[var(--text-body)] sm:text-lg">
+        <p className="mt-3.5 text-base leading-relaxed text-[var(--text-body)]">
           {post.excerpt}
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-5 font-mono text-xs text-[var(--text-muted)]">
+        <div className="mt-5 flex flex-wrap items-center gap-4 font-mono text-xs text-[var(--text-muted)]">
           <span className="inline-flex items-center gap-1.5">
-            <User className="h-3.5 w-3.5 text-[#00E5FF]" />
+            <User className="h-3.5 w-3.5" />
             {post.author}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Calendar className="h-3.5 w-3.5 text-[#A78BFA]" />
+            <Calendar className="h-3.5 w-3.5" />
             {formatDate(post.date, post.language)}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-[#10B981]" />
+            <Clock className="h-3.5 w-3.5" />
             {post.readingTimeMinutes}{" "}
             {post.language === "ta" ? "நிமிட வாசிப்பு" : "min read"}
           </span>
         </div>
       </header>
 
-      {/* Rendered Markdown/MDX Body */}
-      <div className="glass-panel mt-8 rounded-2xl p-6 sm:p-10">
+      <div className="mt-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-9">
         <div className="article-prose">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
         </div>
 
-        {/* Tags */}
-        <div className="mt-10 flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-6">
+        <div className="mt-10 flex flex-wrap gap-1.5 border-t border-[var(--border-subtle)] pt-5">
           {post.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 px-3 py-1 font-mono text-xs text-[var(--text-body)]"
+              className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1 font-mono text-xs text-[var(--text-muted)]"
             >
               #{tag}
             </span>
@@ -158,8 +158,7 @@ export default async function BlogArticlePage({
         </div>
       </div>
 
-      {/* Social Share Bar */}
-      <div className="mt-8">
+      <div className="mt-6">
         <ArticleShareBar title={post.title} url={articleUrl} />
       </div>
     </article>

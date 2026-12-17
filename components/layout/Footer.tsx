@@ -24,26 +24,34 @@ export function Footer() {
 
   const socialItems = [
     { href: PROFILE.socials.github, label: "GitHub", icon: <GitHubBrandIcon className="h-4 w-4" /> },
-    { href: PROFILE.socials.instagram, label: "Instagram", icon: <InstagramIcon className="h-4 w-4" /> },
+    {
+      href: PROFILE.socials.instagram,
+      label: "Instagram",
+      icon: <InstagramIcon className="h-4 w-4" />,
+    },
     { href: PROFILE.socials.x, label: "X", icon: <XSocialIcon className="h-3.5 w-3.5" /> },
-    { href: PROFILE.socials.facebook, label: "Facebook", icon: <FacebookIcon className="h-4 w-4" /> },
+    {
+      href: PROFILE.socials.facebook,
+      label: "Facebook",
+      icon: <FacebookIcon className="h-4 w-4" />,
+    },
   ];
 
   return (
-    <footer className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/70 backdrop-blur-xl">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/50">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Identity */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/35 bg-cyan-500/10 p-1.5">
-                <ZynorLogo variant="mark" className="h-7 w-7" />
+          <div className="space-y-3.5">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5">
+                <ZynorLogo variant="mark" className="h-5 w-5" />
               </span>
               <div>
-                <p className="font-display text-base font-bold text-[var(--text-heading)]">
+                <p className="text-sm font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
                   {PROFILE.signature}
                 </p>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#0095B3] dark:text-[#00E5FF]">
+                <p className="font-mono text-[11px] text-[var(--text-muted)]">
                   {PROFILE.personalIdentity}
                 </p>
               </div>
@@ -51,8 +59,8 @@ export function Footer() {
             <p className="text-sm leading-relaxed text-[var(--text-body)]">
               {ui.footer.tagline}
             </p>
-            <div className="inline-flex items-center gap-2 text-xs text-[var(--text-muted)]">
-              <MapPin className="h-3.5 w-3.5 text-[#10B981]" />
+            <div className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+              <MapPin className="h-3.5 w-3.5" />
               <span>{tr(PROFILE.location)}</span>
             </div>
             <div className="flex items-center gap-2 pt-1">
@@ -63,7 +71,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={item.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-body)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-body)] transition-colors hover:border-[var(--border-glow)] hover:text-[var(--text-heading)]"
                 >
                   {item.icon}
                 </a>
@@ -73,10 +81,10 @@ export function Footer() {
 
           {/* Quick Navigation */}
           <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--text-heading)]">
+            <h3 className="font-mono text-xs font-medium text-[var(--text-heading)]">
               {ui.footer.quickNav}
             </h3>
-            <ul className="mt-4 grid grid-cols-2 gap-2.5 text-sm">
+            <ul className="mt-3.5 grid grid-cols-2 gap-2 text-sm">
               {[
                 { href: "/#home", label: ui.nav.home },
                 { href: "/#about", label: ui.nav.about },
@@ -90,7 +98,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[var(--text-body)] transition hover:text-[#00E5FF]"
+                    className="text-[var(--text-body)] transition-colors hover:text-[var(--text-heading)]"
                   >
                     {item.label}
                   </Link>
@@ -99,21 +107,24 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Platforms & Systems */}
+          {/* Pages */}
           <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--text-heading)]">
+            <h3 className="font-mono text-xs font-medium text-[var(--text-heading)]">
               {ui.footer.initiatives}
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3.5 space-y-2 text-sm">
               <li>
-                <Link href="/blog" className="text-[var(--text-body)] transition hover:text-[#00E5FF]">
+                <Link
+                  href="/blog"
+                  className="text-[var(--text-body)] transition-colors hover:text-[var(--text-heading)]"
+                >
                   {ui.nav.blog}
                 </Link>
               </li>
               <li>
                 <Link
                   href="/booking/teaching"
-                  className="text-[var(--text-body)] transition hover:text-[#00E5FF]"
+                  className="text-[var(--text-body)] transition-colors hover:text-[var(--text-heading)]"
                 >
                   {ui.booking.teachingTab}
                 </Link>
@@ -121,7 +132,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/booking/freelance"
-                  className="text-[var(--text-body)] transition hover:text-[#00E5FF]"
+                  className="text-[var(--text-body)] transition-colors hover:text-[var(--text-heading)]"
                 >
                   {ui.booking.freelanceTab}
                 </Link>
@@ -131,7 +142,7 @@ export function Footer() {
                   href={PROFILE.scholarDeskUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[var(--text-body)] transition hover:text-[#00E5FF]"
+                  className="inline-flex items-center gap-1.5 text-[var(--text-body)] transition-colors hover:text-[var(--text-heading)]"
                 >
                   Scholar Desk
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -142,7 +153,7 @@ export function Footer() {
                   href={PROFILE.cvPath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--text-body)] transition hover:text-[#00E5FF]"
+                  className="text-[var(--text-body)] transition-colors hover:text-[var(--text-heading)]"
                 >
                   {ui.nav.downloadCv}
                 </a>
@@ -150,52 +161,52 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Dedicated Contact Channels */}
+          {/* Direct Channels */}
           <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--text-heading)]">
+            <h3 className="font-mono text-xs font-medium text-[var(--text-heading)]">
               {ui.footer.connect}
             </h3>
-            <div className="mt-4 space-y-3 text-xs">
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
-                  {locale === "ta" ? "கற்பித்தல்" : "Teaching"}
+            <div className="mt-3.5 space-y-2.5 text-xs">
+              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+                <p className="font-mono text-[11px] text-[var(--text-muted)]">
+                  {locale === "ta" ? "கற்பித்தல் & பணிகள்" : "Roles & Teaching"}
                 </p>
                 <a
                   href={PROFILE.contacts.teaching.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 flex items-center gap-2 text-[var(--text-heading)] hover:text-[#10B981]"
+                  className="mt-1.5 flex items-center gap-2 text-[var(--text-heading)] hover:text-[var(--accent-primary)]"
                 >
-                  <WhatsAppBrandIcon className="h-4 w-4" />
+                  <WhatsAppBrandIcon className="h-3.5 w-3.5" />
                   <span>{PROFILE.contacts.teaching.whatsappDisplay}</span>
                 </a>
                 <a
                   href={`mailto:${PROFILE.contacts.teaching.emails[0]}`}
-                  className="mt-1 flex items-center gap-2 text-[var(--text-body)] hover:text-[#00E5FF]"
+                  className="mt-1 flex items-center gap-2 text-[var(--text-body)] hover:text-[var(--accent-primary)]"
                 >
-                  <GmailBrandIcon className="h-4 w-4" />
+                  <GmailBrandIcon className="h-3.5 w-3.5" />
                   <span className="truncate">{PROFILE.contacts.teaching.emails[0]}</span>
                 </a>
               </div>
 
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#059669] dark:text-[#10B981]">
+              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+                <p className="font-mono text-[11px] text-[var(--text-muted)]">
                   {locale === "ta" ? "சுயாதீன சேவைகள்" : "Freelancing"}
                 </p>
                 <a
                   href={PROFILE.contacts.freelance.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 flex items-center gap-2 text-[var(--text-heading)] hover:text-[#10B981]"
+                  className="mt-1.5 flex items-center gap-2 text-[var(--text-heading)] hover:text-[var(--accent-primary)]"
                 >
-                  <WhatsAppBrandIcon className="h-4 w-4" />
+                  <WhatsAppBrandIcon className="h-3.5 w-3.5" />
                   <span>{PROFILE.contacts.freelance.whatsappDisplay}</span>
                 </a>
                 <a
                   href={`mailto:${PROFILE.contacts.freelance.email}`}
-                  className="mt-1 flex items-center gap-2 text-[var(--text-body)] hover:text-[#00E5FF]"
+                  className="mt-1 flex items-center gap-2 text-[var(--text-body)] hover:text-[var(--accent-primary)]"
                 >
-                  <GmailBrandIcon className="h-4 w-4" />
+                  <GmailBrandIcon className="h-3.5 w-3.5" />
                   <span className="truncate">{PROFILE.contacts.freelance.email}</span>
                 </a>
               </div>
@@ -204,18 +215,19 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row">
-          <div className="flex flex-col items-center gap-1 sm:items-start">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <p>{ui.footer.copyright}</p>
+            <span aria-hidden="true">·</span>
             <p className="font-mono text-[11px]">{ui.footer.domainNote}</p>
           </div>
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 font-mono text-xs text-[var(--text-heading)] transition hover:border-cyan-400/50 hover:text-[#00E5FF]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-xs text-[var(--text-body)] transition-colors hover:border-[var(--border-glow)] hover:text-[var(--text-heading)]"
           >
             <ArrowUp className="h-3.5 w-3.5" />
-            {ui.footer.backToTop}
+            <span>{ui.footer.backToTop}</span>
           </button>
         </div>
       </div>

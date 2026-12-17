@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Thangavel Thaparithan (Zynor) — Developer Portfolio",
-    short_name: "Zynor",
+    name: "Thangavel Thaparithan — Software Engineer",
+    short_name: "Thaparithan",
     description:
-      "Full-Stack Software Engineer, Android & AI Tool Developer — ZYNOR CREATION & ZYNOR TECH Vision.",
+      "Software engineering portfolio of Thangavel Thaparithan (Zynor) — full-stack web, native Android, and applied AI tools.",
     start_url: "/",
     display: "standalone",
-    background_color: "#050814",
-    theme_color: "#050814",
+    background_color: "#09090B",
+    theme_color: "#09090B",
     icons: [
       {
         src: "/icon.png",
