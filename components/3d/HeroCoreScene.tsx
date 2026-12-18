@@ -222,7 +222,7 @@ function SculpturalZScene({ isDark, isMobile, isHovered, scrollProgress }: Sculp
 
     const targetCamX = pointer.x * (isMobile ? 0.18 : 0.55);
     const targetCamY = 0.05 + pointer.y * (isMobile ? 0.14 : 0.38) - scroll * 0.2;
-    const baseZ = isMobile ? 6.8 : 5.95;
+    const baseZ = isMobile ? 5.85 : 5.95;
     const targetCamZ = baseZ - h * 0.15 + scroll * 0.85;
 
     const damp = 1 - Math.exp(-3.0 * dt);
@@ -311,7 +311,7 @@ export default function HeroCoreScene({
     <Canvas
       dpr={isMobile ? [1, 1.25] : [1, 1.5]}
       frameloop={inView ? "always" : "never"}
-      camera={{ position: [0, 0.05, isMobile ? 6.8 : 5.95], fov: 40 }}
+      camera={{ position: [0, 0.05, isMobile ? 5.85 : 5.95], fov: 40 }}
       gl={{
         antialias: true,
         alpha: true,

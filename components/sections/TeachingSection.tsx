@@ -23,7 +23,7 @@ export function TeachingSection() {
   return (
     <section
       id="teaching"
-      className="relative border-t border-[var(--border-subtle)] py-20 sm:py-24"
+      className="relative border-t border-[var(--border-subtle)] py-14 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -33,11 +33,11 @@ export function TeachingSection() {
         />
 
         {/* 4 Educational Domain Cards */}
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
           {TEACHING_SECTION.cards.map((card) => {
             const Icon = CARD_ICON[card.id as keyof typeof CARD_ICON] || FileText;
             return (
-              <TiltSpotlightCard key={card.id} className="h-full p-6">
+              <TiltSpotlightCard key={card.id} className="h-full p-4 sm:p-6">
                 <div className="flex items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
                   <Icon className="h-3.5 w-3.5" />
                   <span>{tr(card.badge)}</span>
@@ -76,7 +76,7 @@ export function TeachingSection() {
         </div>
 
         {/* 5-Step Teaching Process */}
-        <div className="mt-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+        <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:mt-6 sm:p-6">
           <h3 className="font-mono text-xs font-medium text-[var(--text-muted)]">
             {ui.teaching.processHeading}
           </h3>
@@ -100,7 +100,7 @@ export function TeachingSection() {
         </div>
 
         {/* Authored Study Guides & Papers */}
-        <div className="mt-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+        <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:mt-6 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-mono text-xs font-medium text-[var(--text-muted)]">
               {locale === "ta"
@@ -135,13 +135,13 @@ export function TeachingSection() {
         </div>
 
         {/* Direct Teaching Contact + Approach */}
-        <div className="mt-6 grid gap-5 lg:grid-cols-12">
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 lg:col-span-7">
+        <div className="mt-5 grid gap-4 sm:mt-6 sm:gap-5 lg:grid-cols-12">
+          <div className="min-w-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 lg:col-span-7">
             <blockquote className="text-base font-medium leading-relaxed text-[var(--text-heading)] sm:text-lg">
               &ldquo;{tr(TEACHING_SECTION.philosophyQuote)}&rdquo;
             </blockquote>
 
-            <div className="mt-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55 p-4">
+            <div className="mt-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55 p-3.5 sm:p-4">
               <p className="font-mono text-[11px] text-[var(--text-muted)]">
                 {ui.teaching.directContactLabel}
               </p>
@@ -150,19 +150,19 @@ export function TeachingSection() {
                   href={PROFILE.contacts.teaching.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[var(--text-heading)] transition-colors hover:border-[var(--border-glow)]"
+                  className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[var(--text-heading)] transition-colors hover:border-[var(--border-glow)]"
                 >
-                  <WhatsAppBrandIcon className="h-3.5 w-3.5" />
-                  <span>{PROFILE.contacts.teaching.whatsappDisplay}</span>
+                  <WhatsAppBrandIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{PROFILE.contacts.teaching.whatsappDisplay}</span>
                 </a>
                 {PROFILE.contacts.teaching.emails.map((email) => (
                   <a
                     key={email}
                     href={`mailto:${email}`}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[var(--text-body)] transition-colors hover:border-[var(--border-glow)] hover:text-[var(--text-heading)]"
+                    className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[var(--text-body)] transition-colors hover:border-[var(--border-glow)] hover:text-[var(--text-heading)]"
                   >
-                    <GmailBrandIcon className="h-3.5 w-3.5" />
-                    <span>{email}</span>
+                    <GmailBrandIcon className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">{email}</span>
                   </a>
                 ))}
               </div>
@@ -180,7 +180,7 @@ export function TeachingSection() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 lg:col-span-5">
+          <div className="flex min-w-0 flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 lg:col-span-5">
             <div>
               <h3 className="font-mono text-xs font-medium text-[var(--text-muted)]">
                 {ui.teaching.strengthsHeading}

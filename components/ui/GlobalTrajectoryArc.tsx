@@ -60,17 +60,17 @@ export function GlobalTrajectoryArc({ caption }: GlobalTrajectoryArcProps) {
   const [focusedNode, setFocusedNode] = useState<MilestoneKey | null>(null);
 
   return (
-    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60 p-4 sm:p-5">
+    <div className="min-w-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60 p-4 sm:p-5">
       <div className="mb-2 flex items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
         <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--accent-primary)]" />
-        <span>{caption}</span>
+        <span className="min-w-0 break-words">{caption}</span>
       </div>
 
       <svg
         viewBox="0 0 960 144"
         role="img"
         aria-label="Planned geographic trajectory from Batticaloa, Sri Lanka to Dubai, UAE and global engineering reach"
-        className="h-24 w-full overflow-visible sm:h-32"
+        className="h-24 w-full overflow-hidden sm:h-32"
       >
         {/* Subtle horizontal reference hairline */}
         <line

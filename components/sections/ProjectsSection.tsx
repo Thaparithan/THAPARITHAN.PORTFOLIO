@@ -67,7 +67,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
   return (
     <section
       id="projects"
-      className="relative border-t border-[var(--border-subtle)] py-20 sm:py-24"
+      className="relative border-t border-[var(--border-subtle)] py-14 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -143,7 +143,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                       />
                     </div>
 
-                    <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                    <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
                       <div>
                         <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--text-muted)]">
                           <span>{ui.projects.categories[project.category]}</span>
@@ -277,7 +277,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                     />
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-5">
+                  <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--text-muted)]">
                         <span>{ui.projects.categories[project.category]}</span>

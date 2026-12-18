@@ -17,7 +17,7 @@ export function FreelancingSection() {
   return (
     <section
       id="services"
-      className="relative border-t border-[var(--border-subtle)] py-20 sm:py-24"
+      className="relative border-t border-[var(--border-subtle)] py-14 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -36,17 +36,17 @@ export function FreelancingSection() {
               href={PROFILE.contacts.freelance.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1 font-mono text-[var(--text-heading)] transition-colors hover:border-[var(--border-glow)]"
+              className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1 font-mono text-[var(--text-heading)] transition-colors hover:border-[var(--border-glow)]"
             >
-              <WhatsAppBrandIcon className="h-3.5 w-3.5" />
-              <span>{PROFILE.contacts.freelance.whatsappDisplay}</span>
+              <WhatsAppBrandIcon className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{PROFILE.contacts.freelance.whatsappDisplay}</span>
             </a>
             <a
               href={`mailto:${PROFILE.contacts.freelance.email}`}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1 font-mono text-[var(--text-body)] transition-colors hover:border-[var(--border-glow)] hover:text-[var(--text-heading)]"
+              className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1 font-mono text-[var(--text-body)] transition-colors hover:border-[var(--border-glow)] hover:text-[var(--text-heading)]"
             >
-              <GmailBrandIcon className="h-3.5 w-3.5" />
-              <span>{PROFILE.contacts.freelance.email}</span>
+              <GmailBrandIcon className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{PROFILE.contacts.freelance.email}</span>
             </a>
           </div>
           <Link
@@ -59,8 +59,8 @@ export function FreelancingSection() {
         </div>
 
         {/* Service Scope Cards */}
-        <div className="grid gap-5 lg:grid-cols-2">
-          <TiltSpotlightCard className="h-full p-6">
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
+          <TiltSpotlightCard className="h-full p-4 sm:p-6">
             <h3 className="text-base font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
               {ui.freelance.aiServicesTitle}
             </h3>
@@ -78,7 +78,7 @@ export function FreelancingSection() {
             </ul>
           </TiltSpotlightCard>
 
-          <TiltSpotlightCard className="flex h-full flex-col justify-between p-6">
+          <TiltSpotlightCard className="flex h-full flex-col justify-between p-4 sm:p-6">
             <div>
               <h3 className="text-base font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
                 {ui.freelance.academicTitle}
@@ -117,7 +117,7 @@ export function FreelancingSection() {
                 />
               </div>
 
-              <div className="p-6 sm:p-7 lg:col-span-7">
+              <div className="min-w-0 p-4 sm:p-7 lg:col-span-7">
                 <p className="font-mono text-xs text-[var(--text-muted)]">
                   {tr(FREELANCING_SECTION.scholarDesk.badge)}
                 </p>

@@ -91,31 +91,31 @@ export function TeachingDirectConnect() {
           </span>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2.5">
+        <div className="mt-4 flex flex-wrap gap-2">
           <a
             href={`${PROFILE.contacts.teaching.whatsappUrl}?text=${waMessage}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-zinc-950 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white sm:text-sm"
+            className="inline-flex max-w-full min-h-[40px] items-center gap-2 rounded-lg bg-zinc-950 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white sm:px-4 sm:text-sm"
           >
-            <WhatsAppBrandIcon className="h-4 w-4" />
-            <span>WhatsApp ({PROFILE.contacts.teaching.whatsappDisplay})</span>
+            <WhatsAppBrandIcon className="h-4 w-4 shrink-0" />
+            <span className="truncate">WhatsApp ({PROFILE.contacts.teaching.whatsappDisplay})</span>
           </a>
 
           <a
             href={`mailto:${PROFILE.contacts.teaching.emails[0]}?subject=${mailSubject}&body=${mailBody}`}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-medium text-[var(--text-heading)] transition-colors hover:border-[var(--border-glow)]"
+            className="inline-flex max-w-full min-h-[40px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium text-[var(--text-heading)] transition-colors hover:border-[var(--border-glow)] sm:px-4"
           >
-            <GmailBrandIcon className="h-3.5 w-3.5" />
-            <span>{PROFILE.contacts.teaching.emails[0]}</span>
+            <GmailBrandIcon className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{PROFILE.contacts.teaching.emails[0]}</span>
           </a>
 
           <a
             href={`mailto:${PROFILE.contacts.teaching.emails[1]}?subject=${mailSubject}&body=${mailBody}`}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-medium text-[var(--text-heading)] transition-colors hover:border-[var(--border-glow)]"
+            className="inline-flex max-w-full min-h-[40px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium text-[var(--text-heading)] transition-colors hover:border-[var(--border-glow)] sm:px-4"
           >
-            <GmailBrandIcon className="h-3.5 w-3.5" />
-            <span>{PROFILE.contacts.teaching.emails[1]}</span>
+            <GmailBrandIcon className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{PROFILE.contacts.teaching.emails[1]}</span>
           </a>
         </div>
 
@@ -130,10 +130,14 @@ export function TeachingDirectConnect() {
               key={item.key}
               type="button"
               onClick={() => copyValue(item.key, item.label)}
-              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs text-[var(--text-body)] transition-colors hover:border-[var(--border-glow)] hover:text-[var(--text-heading)]"
+              className="inline-flex max-w-full min-h-[34px] items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs text-[var(--text-body)] transition-colors hover:border-[var(--border-glow)] hover:text-[var(--text-heading)]"
             >
-              {copied === item.key ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-              <span>{copied === item.key ? ui.contact.copied : item.label}</span>
+              {copied === item.key ? (
+                <Check className="h-3 w-3 shrink-0" />
+              ) : (
+                <Copy className="h-3 w-3 shrink-0" />
+              )}
+              <span className="truncate">{copied === item.key ? ui.contact.copied : item.label}</span>
             </button>
           ))}
         </div>
@@ -223,33 +227,33 @@ export function FreelanceDirectConnect() {
           </span>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2.5">
+        <div className="mt-4 flex flex-wrap gap-2">
           <a
             href={`${PROFILE.contacts.freelance.whatsappUrl}?text=${waMessage}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-zinc-950 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white sm:text-sm"
+            className="inline-flex max-w-full min-h-[40px] items-center gap-2 rounded-lg bg-zinc-950 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white sm:px-4 sm:text-sm"
           >
-            <WhatsAppBrandIcon className="h-4 w-4" />
-            <span>WhatsApp ({PROFILE.contacts.freelance.whatsappDisplay})</span>
+            <WhatsAppBrandIcon className="h-4 w-4 shrink-0" />
+            <span className="truncate">WhatsApp ({PROFILE.contacts.freelance.whatsappDisplay})</span>
           </a>
 
           <a
             href={`mailto:${PROFILE.contacts.freelance.email}?subject=${mailSubject}&body=${mailBody}`}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-medium text-[var(--text-heading)] transition-colors hover:border-[var(--border-glow)]"
+            className="inline-flex max-w-full min-h-[40px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium text-[var(--text-heading)] transition-colors hover:border-[var(--border-glow)] sm:px-4"
           >
-            <GmailBrandIcon className="h-3.5 w-3.5" />
-            <span>{PROFILE.contacts.freelance.email}</span>
+            <GmailBrandIcon className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{PROFILE.contacts.freelance.email}</span>
           </a>
 
           <a
             href={PROFILE.scholarDeskUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-medium text-[var(--accent-primary)] transition-colors hover:border-[var(--border-glow)]"
+            className="inline-flex max-w-full min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium text-[var(--accent-primary)] transition-colors hover:border-[var(--border-glow)] sm:px-4"
           >
             <span>Scholar Desk</span>
-            <ExternalLink className="h-3.5 w-3.5" />
+            <ExternalLink className="h-3.5 w-3.5 shrink-0" />
           </a>
         </div>
 
@@ -263,10 +267,14 @@ export function FreelanceDirectConnect() {
               key={item.key}
               type="button"
               onClick={() => copyValue(item.key, item.label)}
-              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs text-[var(--text-body)] transition-colors hover:border-[var(--border-glow)] hover:text-[var(--text-heading)]"
+              className="inline-flex max-w-full min-h-[34px] items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs text-[var(--text-body)] transition-colors hover:border-[var(--border-glow)] hover:text-[var(--text-heading)]"
             >
-              {copied === item.key ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-              <span>{copied === item.key ? ui.contact.copied : item.label}</span>
+              {copied === item.key ? (
+                <Check className="h-3 w-3 shrink-0" />
+              ) : (
+                <Copy className="h-3 w-3 shrink-0" />
+              )}
+              <span className="truncate">{copied === item.key ? ui.contact.copied : item.label}</span>
             </button>
           ))}
         </div>

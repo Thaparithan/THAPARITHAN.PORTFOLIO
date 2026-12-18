@@ -78,7 +78,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-[var(--border-subtle)] py-20 sm:py-24"
+      className="relative border-t border-[var(--border-subtle)] py-14 sm:py-24"
     >
       <span id="booking" className="block scroll-mt-24" aria-hidden="true" />
       <span id="cv" className="block scroll-mt-24" aria-hidden="true" />
@@ -91,7 +91,7 @@ export function ContactSection() {
         />
 
         {/* Compact 1-Row Resume Bar */}
-        <div className="mb-8 flex flex-col justify-between gap-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-4 sm:flex-row sm:items-center">
+        <div className="mb-6 flex flex-col justify-between gap-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:mb-8 sm:flex-row sm:items-center sm:px-5 sm:py-4">
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-heading)]">
               <FileText className="h-4 w-4" />
@@ -185,15 +185,15 @@ export function ContactSection() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
+          <div className="min-w-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6">
             {activeTab === "teaching" ? <TeachingDirectConnect /> : <FreelanceDirectConnect />}
           </div>
         </div>
 
         {/* Dedicated Contact Cards */}
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
           {/* Card 1: Engineering Roles & Tutoring */}
-          <TiltSpotlightCard className="p-6">
+          <TiltSpotlightCard className="p-4 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[var(--text-muted)]">
               <span>{isTa ? "பணிகள் & கற்பித்தல்" : "Roles & Tutoring"}</span>
               <span className="inline-flex items-center gap-1">
@@ -292,7 +292,7 @@ export function ContactSection() {
           </TiltSpotlightCard>
 
           {/* Card 2: Freelancing & Digital Services */}
-          <TiltSpotlightCard className="p-6">
+          <TiltSpotlightCard className="p-4 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[var(--text-muted)]">
               <span>{isTa ? "சுயாதீன சேவைகள்" : "Freelancing & Services"}</span>
               <span>ZYNOR</span>
@@ -401,7 +401,7 @@ export function ContactSection() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block"
+                className="group block min-w-0"
               >
                 <TiltSpotlightCard className="p-4">
                   <div className="flex items-center justify-between gap-3">

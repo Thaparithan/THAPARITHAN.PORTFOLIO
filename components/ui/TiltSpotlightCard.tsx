@@ -26,7 +26,7 @@ export function TiltSpotlightCard({
   return (
     <div
       className={cn(
-        "relative rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-colors duration-200 hover:border-[var(--border-glow)]",
+        "relative min-w-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-colors duration-200 hover:border-[var(--border-glow)]",
         className
       )}
       {...rest}

@@ -40,6 +40,7 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg-primary);
   color: var(--text-body);
+  overflow-x: clip;
 }
 
 html[lang="ta"] body {
@@ -50,7 +51,7 @@ html[lang="ta"] body {
 body {
   background-color: var(--bg-primary);
   color: var(--text-body);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

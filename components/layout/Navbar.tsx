@@ -94,7 +94,7 @@ export function Navbar() {
         className={cn(
           "fixed top-0 right-0 left-0 z-50 transition-colors duration-200",
           scrolled
-            ? "border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md"
+            ? "border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] md:bg-[var(--bg-primary)]/95 md:backdrop-blur-md"
             : "border-b border-transparent bg-transparent"
         )}
       >

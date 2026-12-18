@@ -23,7 +23,7 @@ export function AboutSection() {
   const isTa = locale === "ta";
 
   return (
-    <section id="about" className="relative border-t border-[var(--border-subtle)] py-20 sm:py-24">
+    <section id="about" className="relative border-t border-[var(--border-subtle)] py-14 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={ui.about.eyebrow}
@@ -39,7 +39,7 @@ export function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.4 }}
-            className="lg:col-span-4 lg:row-span-2"
+            className="mx-auto w-full max-w-[280px] min-w-0 lg:col-span-4 lg:row-span-2 lg:max-w-none"
           >
             <TiltSpotlightCard className="flex h-full flex-col p-3.5">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
@@ -68,8 +68,8 @@ export function AboutSection() {
           </motion.div>
 
           {/* Biography */}
-          <div className="lg:col-span-8">
-            <TiltSpotlightCard className="p-6 sm:p-7">
+          <div className="min-w-0 lg:col-span-8">
+            <TiltSpotlightCard className="p-4 sm:p-7">
               <p className="font-mono text-xs text-[var(--text-muted)]">{ui.about.bioTitle}</p>
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-body)] sm:text-base">
                 {tr(PROFILE.aboutStory.p1)}
@@ -81,8 +81,8 @@ export function AboutSection() {
           </div>
 
           {/* Academic Standing */}
-          <div className="lg:col-span-4">
-            <TiltSpotlightCard className="flex h-full flex-col justify-between p-6">
+          <div className="min-w-0 lg:col-span-4">
+            <TiltSpotlightCard className="flex h-full flex-col justify-between p-4 sm:p-6">
               <div>
                 <div className="flex items-center gap-2 text-[var(--text-muted)]">
                   <GraduationCap className="h-4 w-4" />
@@ -104,15 +104,15 @@ export function AboutSection() {
           </div>
 
           {/* Location & Languages */}
-          <div className="lg:col-span-4">
-            <TiltSpotlightCard className="flex h-full flex-col justify-between p-6">
+          <div className="min-w-0 lg:col-span-4">
+            <TiltSpotlightCard className="flex h-full flex-col justify-between p-4 sm:p-6">
               <div>
                 <div className="flex items-center gap-2 text-[var(--text-muted)]">
                   <Globe2 className="h-4 w-4" />
                   <span className="font-mono text-xs">{ui.about.locationTitle}</span>
                 </div>
                 <div className="mt-3 flex items-center gap-1.5 text-[var(--text-heading)]">
-                  <MapPin className="h-4 w-4 text-[var(--text-muted)]" />
+                  <MapPin className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
                   <span className="text-base font-semibold tracking-[-0.02em]">
                     {tr(PROFILE.location)}
                   </span>
@@ -122,10 +122,12 @@ export function AboutSection() {
                 {PROFILE.languages.map((lang) => (
                   <div
                     key={lang.name.en}
-                    className="flex items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-2 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-2 text-xs"
                   >
                     <span className="font-medium text-[var(--text-heading)]">{tr(lang.name)}</span>
-                    <span className="font-mono text-[var(--text-muted)]">{tr(lang.level)}</span>
+                    <span className="font-mono text-[11px] text-[var(--text-muted)] sm:text-xs">
+                      {tr(lang.level)}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -133,8 +135,8 @@ export function AboutSection() {
           </div>
 
           {/* Focus Areas */}
-          <div className="lg:col-span-12">
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
+          <div className="min-w-0 lg:col-span-12">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs text-[var(--text-muted)]">
                   {ui.about.interestsTitle}
@@ -164,7 +166,7 @@ export function AboutSection() {
           </h3>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <TiltSpotlightCard className="p-6">
+            <TiltSpotlightCard className="p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-heading)]">
@@ -219,7 +221,7 @@ export function AboutSection() {
               </div>
             </TiltSpotlightCard>
 
-            <TiltSpotlightCard className="p-6">
+            <TiltSpotlightCard className="p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-1.5">

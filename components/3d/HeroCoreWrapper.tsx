@@ -14,10 +14,10 @@ const HeroCoreScene = dynamic(() => import("./HeroCoreScene"), {
 function StaticCoreFallback() {
   return (
     <div className="relative flex h-full w-full items-center justify-center">
-      <div className="relative flex h-56 w-56 items-center justify-center sm:h-68 sm:w-68">
+      <div className="relative flex h-44 w-44 items-center justify-center sm:h-64 sm:w-64">
         <div className="absolute inset-0 rounded-full border border-[var(--border-subtle)]" />
-        <div className="absolute inset-6 rounded-full border border-[var(--border-subtle)]" />
-        <ZynorLogo variant="mark" className="h-20 w-20 opacity-90" />
+        <div className="absolute inset-5 rounded-full border border-[var(--border-subtle)]" />
+        <ZynorLogo variant="mark" className="h-16 w-16 opacity-90 sm:h-20 sm:w-20" />
       </div>
     </div>
   );
@@ -71,7 +71,7 @@ export function HeroCoreWrapper() {
       aria-hidden="true"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative h-[300px] w-full sm:h-[380px] lg:h-[460px]"
+      className="relative h-[210px] w-full overflow-hidden sm:h-[360px] lg:h-[460px]"
     >
       {reducedMotion || !webglReady ? (
         <StaticCoreFallback />

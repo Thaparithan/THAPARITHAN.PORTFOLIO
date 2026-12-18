@@ -23,22 +23,22 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[calc(100vh-2rem)] flex-col justify-center pt-24 pb-14 sm:pt-28 lg:pt-30"
+      className="relative flex min-h-[calc(100vh-2rem)] flex-col justify-center overflow-x-clip pt-20 pb-10 sm:pt-28 sm:pb-14 lg:pt-30"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
           {/* Left Identity & Value Proposition Column */}
-          <div className="z-10 lg:col-span-7">
+          <div className="z-10 min-w-0 lg:col-span-7">
             {/* Availability & Portrait Row */}
-            <div className="mb-6 flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1">
+            <div className="mb-5 flex flex-wrap items-center gap-2 sm:mb-6 sm:gap-3">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-primary)]" />
-                <span className="font-mono text-xs text-[var(--text-body)]">
+                <span className="truncate font-mono text-xs text-[var(--text-body)]">
                   {ui.hero.openStatus}
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-1 pr-3 pl-1">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-1 pr-3 pl-1">
                 <div className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full border border-[var(--border-subtle)]">
                   <Image
                     src={PROFILE.profileImage}
@@ -49,7 +49,7 @@ export function HeroSection() {
                     priority
                   />
                 </div>
-                <span className="font-mono text-xs text-[var(--text-muted)]">
+                <span className="truncate font-mono text-xs text-[var(--text-muted)]">
                   {tr(PROFILE.location)}
                 </span>
               </div>
@@ -90,11 +90,11 @@ export function HeroSection() {
               {tr(PROFILE.introduction)}
             </p>
 
-            {/* Primary & Secondary CTAs */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            {/* Primary & Secondary CTAs (Symmetric 1+2 grid on mobile, inline row on sm+) */}
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <Link
                 href="/#projects"
-                className="group inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
+                className="group col-span-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white sm:w-auto"
               >
                 <span>{ui.hero.exploreProjects}</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -102,49 +102,51 @@ export function HeroSection() {
 
               <Link
                 href="/#contact"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-transparent px-5 py-2.5 text-sm font-medium text-[var(--text-heading)] transition-colors hover:bg-[var(--bg-secondary)]"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-transparent px-3.5 py-2.5 text-xs font-medium text-[var(--text-heading)] transition-colors hover:bg-[var(--bg-secondary)] sm:px-5 sm:text-sm"
               >
-                <Mail className="h-4 w-4 text-[var(--text-muted)]" />
-                <span>{ui.hero.getInTouch}</span>
+                <Mail className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+                <span className="truncate">{ui.hero.getInTouch}</span>
               </Link>
 
               <a
                 href={PROFILE.cvPath}
                 download="Thangavel-Thaparithan-CV.pdf"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-transparent px-4 py-2.5 text-sm font-medium text-[var(--text-body)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--text-heading)]"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-transparent px-3.5 py-2.5 text-xs font-medium text-[var(--text-body)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--text-heading)] sm:px-4 sm:text-sm"
               >
-                <Download className="h-4 w-4 text-[var(--text-muted)]" />
-                <span>{ui.hero.downloadCv}</span>
+                <Download className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+                <span className="truncate">{ui.hero.downloadCv}</span>
               </a>
             </div>
           </div>
 
           {/* Right Sculptural 3D Z Column */}
-          <div className="relative lg:col-span-5">
+          <div className="relative min-w-0 lg:col-span-5">
             <HeroCoreWrapper />
           </div>
         </div>
 
-        {/* Verified Summary Strip */}
-        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Verified Summary Strip (2x2 on mobile, 4-col on desktop) */}
+        <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-3 lg:grid-cols-4">
           {PROFILE.trustBar.map((item) => (
             <div
               key={item.code}
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 transition-colors hover:border-[var(--border-glow)]"
+              className="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 transition-colors hover:border-[var(--border-glow)] sm:px-4 sm:py-3.5"
             >
-              <p className="font-mono text-[11px] font-medium text-[var(--text-muted)]">
+              <p className="font-mono text-[10px] font-medium text-[var(--text-muted)] sm:text-[11px]">
                 {item.code}
               </p>
-              <p className="mt-1 text-sm font-semibold tracking-[-0.015em] text-[var(--text-heading)]">
+              <p className="mt-1 text-xs font-semibold leading-snug tracking-[-0.015em] text-[var(--text-heading)] sm:text-sm">
                 {tr(item.label)}
               </p>
-              <p className="mt-0.5 text-xs text-[var(--text-muted)]">{tr(item.sub)}</p>
+              <p className="mt-0.5 text-[11px] leading-snug text-[var(--text-muted)] sm:text-xs">
+                {tr(item.sub)}
+              </p>
             </div>
           ))}
         </div>
 
         {/* Quiet Scroll Link */}
-        <div className="mt-10 flex justify-center">
+        <div className="mt-7 flex justify-center sm:mt-10">
           <Link
             href="/#about"
             className="inline-flex min-h-[36px] items-center gap-1.5 font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text-heading)]"

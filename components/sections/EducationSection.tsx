@@ -19,7 +19,7 @@ export function EducationSection() {
   return (
     <section
       id="education"
-      className="relative border-t border-[var(--border-subtle)] py-20 sm:py-24"
+      className="relative border-t border-[var(--border-subtle)] py-14 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -37,8 +37,8 @@ export function EducationSection() {
 
           <div className="grid gap-4 lg:grid-cols-2">
             {EDUCATION_TIMELINE.map((edu) => (
-              <div key={edu.id}>
-                <TiltSpotlightCard className="h-full p-6">
+              <div key={edu.id} className="min-w-0">
+                <TiltSpotlightCard className="h-full p-4 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
                       className={cn(
@@ -113,7 +113,7 @@ export function EducationSection() {
 
         {/* Leadership & Recognition */}
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="mb-3.5 flex items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
               <Users className="h-4 w-4" />
               <h3>{ui.education.leadershipTitle}</h3>
@@ -135,7 +135,7 @@ export function EducationSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="mb-3.5 flex items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
               <Award className="h-4 w-4" />
               <h3>{ui.education.achievementsTitle}</h3>

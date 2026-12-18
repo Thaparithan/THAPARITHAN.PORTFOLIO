@@ -39,10 +39,10 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/50">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <div className="grid gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Identity */}
-          <div className="space-y-3.5">
+          <div className="min-w-0 space-y-3.5">
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5">
                 <ZynorLogo variant="mark" className="h-5 w-5" />
@@ -80,7 +80,7 @@ export function Footer() {
           </div>
 
           {/* Quick Navigation */}
-          <div>
+          <div className="min-w-0">
             <h3 className="font-mono text-xs font-medium text-[var(--text-heading)]">
               {ui.footer.quickNav}
             </h3>
@@ -108,7 +108,7 @@ export function Footer() {
           </div>
 
           {/* Pages */}
-          <div>
+          <div className="min-w-0">
             <h3 className="font-mono text-xs font-medium text-[var(--text-heading)]">
               {ui.footer.initiatives}
             </h3>
@@ -162,12 +162,12 @@ export function Footer() {
           </div>
 
           {/* Direct Channels */}
-          <div>
+          <div className="min-w-0">
             <h3 className="font-mono text-xs font-medium text-[var(--text-heading)]">
               {ui.footer.connect}
             </h3>
             <div className="mt-3.5 space-y-2.5 text-xs">
-              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+              <div className="min-w-0 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
                 <p className="font-mono text-[11px] text-[var(--text-muted)]">
                   {locale === "ta" ? "கற்பித்தல் & பணிகள்" : "Roles & Teaching"}
                 </p>
@@ -189,7 +189,7 @@ export function Footer() {
                 </a>
               </div>
 
-              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+              <div className="min-w-0 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
                 <p className="font-mono text-[11px] text-[var(--text-muted)]">
                   {locale === "ta" ? "சுயாதீன சேவைகள்" : "Freelancing"}
                 </p>

@@ -35,7 +35,7 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative border-t border-[var(--border-subtle)] py-20 sm:py-24"
+      className="relative border-t border-[var(--border-subtle)] py-14 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -45,7 +45,7 @@ export function SkillsSection() {
         />
 
         {/* Honest AI-Assisted Engineering & Problem Solving Note */}
-        <div className="mb-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60 px-5 py-4">
+        <div className="mb-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60 p-4 sm:px-5 sm:py-4">
           <p className="font-mono text-xs font-medium text-[var(--accent-primary)]">
             {locale === "ta"
               ? "சிக்கல் தீர்க்கும் திறன் & AI உதவியுடன் உருவாக்கம்"
@@ -59,7 +59,7 @@ export function SkillsSection() {
         </div>
 
         {/* Core Production Stack */}
-        <div className="mb-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
+        <div className="mb-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs font-medium text-[var(--text-heading)]">
               {locale === "ta" ? "முதன்மை திறன்கள் & தொழில்நுட்ப அடுக்கு" : "Core Strengths & Stack"}
@@ -122,6 +122,7 @@ export function SkillsSection() {
             <div
               key={category.id}
               className={cn(
+                "min-w-0",
                 visibleCategories.length === 1 && "md:col-span-2",
                 selectedId === "all" &&
                   idx === SKILL_CATEGORIES.length - 1 &&
@@ -129,7 +130,7 @@ export function SkillsSection() {
                   "md:col-span-2"
               )}
             >
-              <TiltSpotlightCard className="h-full p-6">
+              <TiltSpotlightCard className="h-full p-4 sm:p-6">
                 <h3 className="text-base font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
                   {tr(category.title)}
                 </h3>

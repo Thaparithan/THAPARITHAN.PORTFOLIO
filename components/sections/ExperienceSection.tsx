@@ -14,7 +14,7 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="relative border-t border-[var(--border-subtle)] py-20 sm:py-24"
+      className="relative border-t border-[var(--border-subtle)] py-14 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -24,14 +24,14 @@ export function ExperienceSection() {
         />
 
         {/* Clean Vertical Timeline */}
-        <div className="relative space-y-5 border-l border-[var(--border-subtle)] pl-6 sm:pl-8">
+        <div className="relative space-y-4 border-l border-[var(--border-subtle)] pl-5 sm:space-y-5 sm:pl-8">
           {EXPERIENCE_TIMELINE.map((item) => (
-            <div key={item.id} className="relative">
+            <div key={item.id} className="relative min-w-0">
               <span
                 aria-hidden="true"
-                className="absolute top-6 -left-[29px] h-2.5 w-2.5 rounded-full border border-[var(--border-glow)] bg-[var(--bg-primary)] sm:-left-[37px]"
+                className="absolute top-6 -left-[25px] h-2.5 w-2.5 rounded-full border border-[var(--border-glow)] bg-[var(--bg-primary)] sm:-left-[37px]"
               />
-              <TiltSpotlightCard className="p-5 sm:p-6">
+              <TiltSpotlightCard className="p-4 sm:p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
                     <h3 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
@@ -63,8 +63,8 @@ export function ExperienceSection() {
         </div>
 
         {/* Compact Amazon KDP Independent Publishing Block */}
-        <div className="mt-10">
-          <TiltSpotlightCard className="p-5 sm:p-6">
+        <div className="mt-8 sm:mt-10">
+          <TiltSpotlightCard className="p-4 sm:p-6">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
               <div className="flex items-start gap-4">
                 {KDP_PUBLISHING.publishedBooks[0]?.coverImage && (

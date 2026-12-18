@@ -217,7 +217,7 @@ export default function RootLayout({
           <ScrollProgressBar />
           <ScrollAmbientAura />
           <Navbar />
-          <main id="main-content" className="relative z-10">
+          <main id="main-content" className="relative z-10 overflow-x-clip">
             {children}
           </main>
           <Footer />

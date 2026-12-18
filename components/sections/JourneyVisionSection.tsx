@@ -14,7 +14,7 @@ export function JourneyVisionSection() {
   return (
     <section
       id="journey"
-      className="relative border-t border-[var(--border-subtle)] py-20 sm:py-24"
+      className="relative border-t border-[var(--border-subtle)] py-14 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -54,7 +54,7 @@ export function JourneyVisionSection() {
         </div>
 
         {/* Single Grounded Long-Term Direction Card + Subtle Trajectory Arc */}
-        <div className="mt-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-7">
+        <div className="mt-6 min-w-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-7">
           <div className="max-w-3xl">
             <h3 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
               {tr(LEGACY_SECTION.heading)}

@@ -22,7 +22,7 @@ export function BlogPreviewSection({ posts }: { posts: BlogPostMeta[] }) {
   return (
     <section
       id="blog"
-      className="relative border-t border-[var(--border-subtle)] py-20 sm:py-24"
+      className="relative border-t border-[var(--border-subtle)] py-14 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -44,8 +44,8 @@ export function BlogPreviewSection({ posts }: { posts: BlogPostMeta[] }) {
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((post) => (
-            <Link key={post.slug} href={`/blog/${post.slug}`} className="block h-full">
-              <TiltSpotlightCard className="group flex h-full flex-col justify-between p-5 sm:p-6">
+            <Link key={post.slug} href={`/blog/${post.slug}`} className="block h-full min-w-0">
+              <TiltSpotlightCard className="group flex h-full flex-col justify-between p-4 sm:p-6">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--text-muted)]">
                     <span className="text-[var(--accent-primary)]">
