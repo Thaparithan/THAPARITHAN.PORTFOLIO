@@ -269,7 +269,7 @@ export const UI_STRINGS = {
     },
     hero: {
       exploreProjects: "திட்டங்களைப் பார்க்க",
-      getInTouch: "தொடர்பு கொள்ள",
+      getInTouch: "தொடர்பு",
       downloadCv: "CV பதிவிறக்கம்",
       scrollPrompt: "கீழே செல்க",
       openStatus: "பயிற்சி & இளநிலை பணிகளுக்குத் தயார்",

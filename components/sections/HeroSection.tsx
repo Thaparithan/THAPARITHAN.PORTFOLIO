@@ -102,7 +102,7 @@ export function HeroSection() {
 
               <Link
                 href="/#contact"
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-transparent px-3.5 py-2.5 text-xs font-medium text-[var(--text-heading)] transition-colors hover:bg-[var(--bg-secondary)] sm:px-5 sm:text-sm"
+                className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-transparent px-2.5 py-2.5 text-xs font-medium text-[var(--text-heading)] transition-colors hover:bg-[var(--bg-secondary)] sm:gap-2 sm:px-5 sm:text-sm"
               >
                 <Mail className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
                 <span className="truncate">{ui.hero.getInTouch}</span>
@@ -111,7 +111,7 @@ export function HeroSection() {
               <a
                 href={PROFILE.cvPath}
                 download="Thangavel-Thaparithan-CV.pdf"
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-transparent px-3.5 py-2.5 text-xs font-medium text-[var(--text-body)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--text-heading)] sm:px-4 sm:text-sm"
+                className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-transparent px-2.5 py-2.5 text-xs font-medium text-[var(--text-body)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--text-heading)] sm:gap-2 sm:px-4 sm:text-sm"
               >
                 <Download className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
                 <span className="truncate">{ui.hero.downloadCv}</span>

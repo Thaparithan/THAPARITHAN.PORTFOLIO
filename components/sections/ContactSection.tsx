@@ -132,7 +132,7 @@ export function ContactSection() {
             <div
               role="tablist"
               aria-label={isTa ? "விசாரணைப் பிரிவுகள்" : "Inquiry channels"}
-              className="flex w-full flex-wrap rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 sm:inline-flex sm:w-auto sm:flex-nowrap"
+              className="grid w-full grid-cols-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 sm:inline-flex sm:w-auto"
             >
               <button
                 type="button"
@@ -140,7 +140,7 @@ export function ContactSection() {
                 aria-selected={activeTab === "teaching"}
                 onClick={() => setActiveTab("teaching")}
                 className={cn(
-                  "inline-flex min-h-[38px] flex-1 items-center justify-center gap-2 rounded-md px-4 py-1.5 text-xs font-medium transition-colors sm:flex-initial",
+                  "inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-center text-[11px] font-medium leading-tight transition-colors sm:gap-2 sm:px-4 sm:text-xs",
                   activeTab === "teaching"
                     ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
                     : "text-[var(--text-body)] hover:text-[var(--text-heading)]"
@@ -155,7 +155,7 @@ export function ContactSection() {
                 aria-selected={activeTab === "freelance"}
                 onClick={() => setActiveTab("freelance")}
                 className={cn(
-                  "inline-flex min-h-[38px] flex-1 items-center justify-center gap-2 rounded-md px-4 py-1.5 text-xs font-medium transition-colors sm:flex-initial",
+                  "inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-center text-[11px] font-medium leading-tight transition-colors sm:gap-2 sm:px-4 sm:text-xs",
                   activeTab === "freelance"
                     ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
                     : "text-[var(--text-body)] hover:text-[var(--text-heading)]"

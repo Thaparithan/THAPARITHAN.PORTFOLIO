@@ -70,14 +70,14 @@ export function SkillsSection() {
                 : "Used across real builds (with AI-assisted workflows)"}
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5 md:grid-cols-4 lg:grid-cols-6">
             {CORE_PRODUCTION_STACK.map((item) => (
               <div
                 key={item.name}
-                className="flex items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2.5 transition-colors hover:border-[var(--border-glow)]"
+                className="flex min-w-0 items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-2 transition-colors hover:border-[var(--border-glow)] sm:gap-2.5 sm:p-2.5"
               >
                 <TechIcon iconKey={item.iconKey} />
-                <span className="truncate text-xs font-medium text-[var(--text-heading)]">
+                <span className="min-w-0 text-[11px] font-medium leading-tight text-[var(--text-heading)] sm:text-xs">
                   {item.name}
                 </span>
               </div>

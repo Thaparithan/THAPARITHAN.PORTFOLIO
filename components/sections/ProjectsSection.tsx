@@ -126,7 +126,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                 {ui.projects.topThreeTitle}
               </p>
 
-              <div className="grid gap-5 lg:grid-cols-3">
+              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {topThreeProjects.map((project, index) => (
                   <TiltSpotlightCard
                     key={project.slug}
@@ -137,7 +137,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                         src={project.screenshot}
                         alt={project.title}
                         fill
-                        sizes="(max-width: 1024px) 100vw, 33vw"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                         priority={index === 0}
                       />

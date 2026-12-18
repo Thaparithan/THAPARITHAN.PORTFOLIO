@@ -179,7 +179,7 @@ function HairlineRings({ isDark }: { isDark: boolean }) {
   return (
     <>
       <mesh ref={ring1Ref} rotation={[1.18, 0.34, 0.12]}>
-        <torusGeometry args={[2.06, 0.006, 10, 140]} />
+        <torusGeometry args={[1.92, 0.006, 10, 140]} />
         <meshStandardMaterial
           color={ringColor}
           metalness={0.7}
@@ -189,7 +189,7 @@ function HairlineRings({ isDark }: { isDark: boolean }) {
         />
       </mesh>
       <mesh ref={ring2Ref} rotation={[-0.78, 0.52, -0.22]}>
-        <torusGeometry args={[2.46, 0.005, 10, 140]} />
+        <torusGeometry args={[2.22, 0.005, 10, 140]} />
         <meshStandardMaterial
           color={ringColor}
           metalness={0.7}
@@ -206,7 +206,7 @@ function SculpturalZScene({ isDark, isMobile, isHovered, scrollProgress }: Sculp
   const rootGroup = useRef<THREE.Group>(null);
   const keyLightRef = useRef<THREE.DirectionalLight>(null);
   const hoverRef = useRef(0);
-  const { camera, pointer } = useThree();
+  const { camera, pointer, size } = useThree();
 
   useFrame((state, delta) => {
     const t = state.clock.getElapsedTime();
@@ -220,9 +220,11 @@ function SculpturalZScene({ isDark, isMobile, isHovered, scrollProgress }: Sculp
     );
     const h = hoverRef.current;
 
+    const aspect = size.width / Math.max(size.height, 1);
+    const narrowAspectBoost = aspect < 1.12 ? (1.12 - aspect) * 3.2 : 0;
     const targetCamX = pointer.x * (isMobile ? 0.18 : 0.55);
     const targetCamY = 0.05 + pointer.y * (isMobile ? 0.14 : 0.38) - scroll * 0.2;
-    const baseZ = isMobile ? 5.85 : 5.95;
+    const baseZ = (isMobile ? 5.85 : 6.15) + narrowAspectBoost;
     const targetCamZ = baseZ - h * 0.15 + scroll * 0.85;
 
     const damp = 1 - Math.exp(-3.0 * dt);
@@ -311,7 +313,7 @@ export default function HeroCoreScene({
     <Canvas
       dpr={isMobile ? [1, 1.25] : [1, 1.5]}
       frameloop={inView ? "always" : "never"}
-      camera={{ position: [0, 0.05, isMobile ? 5.85 : 5.95], fov: 40 }}
+      camera={{ position: [0, 0.05, isMobile ? 5.85 : 6.25], fov: 40 }}
       gl={{
         antialias: true,
         alpha: true,
