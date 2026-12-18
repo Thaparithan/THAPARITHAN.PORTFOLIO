@@ -3,6 +3,7 @@
 import React from "react";
 
 const VALID_ICON_KEYS = new Set([
+  "problemsolving",
   "kotlin",
   "typescript",
   "javascript",

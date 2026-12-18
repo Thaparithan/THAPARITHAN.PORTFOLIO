@@ -9,6 +9,7 @@ import { TechIcon } from "@/components/ui/TechIcon";
 import { cn } from "@/lib/utils";
 
 const CORE_PRODUCTION_STACK = [
+  { name: "Problem Solving", iconKey: "problemsolving" },
   { name: "TypeScript", iconKey: "typescript" },
   { name: "React", iconKey: "react" },
   { name: "Next.js", iconKey: "nextjs" },
@@ -20,7 +21,6 @@ const CORE_PRODUCTION_STACK = [
   { name: "Supabase", iconKey: "supabase" },
   { name: "Firebase", iconKey: "firebase" },
   { name: "Power BI", iconKey: "powerbi" },
-  { name: "Docker", iconKey: "docker" },
 ];
 
 export function SkillsSection() {
@@ -44,16 +44,30 @@ export function SkillsSection() {
           subtitle={ui.skills.subtitle}
         />
 
+        {/* Honest AI-Assisted Engineering & Problem Solving Note */}
+        <div className="mb-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60 px-5 py-4">
+          <p className="font-mono text-xs font-medium text-[var(--accent-primary)]">
+            {locale === "ta"
+              ? "சிக்கல் தீர்க்கும் திறன் & AI உதவியுடன் உருவாக்கம்"
+              : "Problem Solving & AI-Assisted Delivery"}
+          </p>
+          <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-body)]">
+            {locale === "ta"
+              ? "கீழே உள்ள அனைத்துத் தொழில்நுட்பங்களும் எனக்கு 100% முழுமையாக மனப்பாடமாகத் தெரியாது — ஆனால் எனது முதன்மை வலிமை சிக்கல் தீர்க்கும் திறன் (Problem Solving), திட்டக் கட்டமைப்பைப் புரிந்துகொள்ளுதல் மற்றும் நவீன AI மாதிரிகளின் உதவியுடன் முழுமையான திட்டங்களைத் திறம்பட உருவாக்கி முடிப்பதாகும்."
+              : "I do not claim to know every tool below 100% from memory. My strength is problem solving, breaking down requirements, and working effectively with AI models to build, debug, and deliver complete projects across this stack."}
+          </p>
+        </div>
+
         {/* Core Production Stack */}
         <div className="mb-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs font-medium text-[var(--text-heading)]">
-              {locale === "ta" ? "முதன்மை தொழில்நுட்ப அடுக்கு" : "Core Stack"}
+              {locale === "ta" ? "முதன்மை திறன்கள் & தொழில்நுட்ப அடுக்கு" : "Core Strengths & Stack"}
             </span>
             <span className="font-mono text-xs text-[var(--text-muted)]">
               {locale === "ta"
-                ? "நடைமுறைத் திட்டங்களில் அன்றாடம் பயன்படுத்தப்படுபவை"
-                : "Primary daily engineering tools"}
+                ? "நடைமுறைத் திட்டங்களில் பயன்படுத்துபவை (AI உதவியுடன்)"
+                : "Used across real builds (with AI-assisted workflows)"}
             </span>
           </div>
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">

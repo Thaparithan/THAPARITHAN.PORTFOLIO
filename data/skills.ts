@@ -13,6 +13,11 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     },
     accent: "cyan",
     skills: [
+      {
+        name: "Problem Solving",
+        iconKey: "problemsolving",
+        tag: { en: "Core Strength", ta: "முதன்மை வலிமை" },
+      },
       { name: "Kotlin", iconKey: "kotlin" },
       { name: "TypeScript", iconKey: "typescript" },
       { name: "JavaScript", iconKey: "javascript" },
@@ -50,6 +55,11 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "CameraX", iconKey: "camerax" },
       { name: "Room Database", iconKey: "room" },
       { name: "Gemini AI Integration", iconKey: "gemini" },
+      {
+        name: "AI-Assisted Development",
+        iconKey: "gemini",
+        tag: { en: "LLM Workflows", ta: "AI மாதிரி உதவி" },
+      },
       { name: "Supabase", iconKey: "supabase" },
       { name: "Firebase (Auth · Firestore · Functions)", iconKey: "firebase" },
       { name: "FastAPI", iconKey: "fastapi" },

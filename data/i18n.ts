@@ -112,9 +112,10 @@ export const UI_STRINGS = {
       eyebrow: "Skills",
       heading: "Technical Stack",
       subtitle:
-        "Languages, frameworks, databases, and systems used across production software projects and coursework.",
+        "Technologies I have built real projects with. Rather than memorizing every syntax, I combine problem solving, architecture fundamentals, and AI models to learn quickly and ship reliable software.",
       allAreas: "All Domains",
-      verifiedNote: "Tools and technologies used in shipped projects and completed HND modules.",
+      verifiedNote:
+        "Working stack across shipped projects and HND coursework — built through problem solving and AI-assisted development.",
     },
     experience: {
       eyebrow: "Experience",
@@ -328,9 +329,10 @@ export const UI_STRINGS = {
       eyebrow: "திறன்கள்",
       heading: "தொழில்நுட்ப அடுக்கு",
       subtitle:
-        "நடைமுறை மென்பொருள் திட்டங்கள் மற்றும் HND பாடநெறிகளில் பயன்படுத்திய மொழிகள், கட்டமைப்புகள் மற்றும் கருவிகள்.",
+        "நடைமுறைத் திட்டங்களில் நான் பயன்படுத்திய தொழில்நுட்பங்கள். ஒவ்வொரு தொழில்நுட்பத்தையும் முழுமையாக மனப்பாடம் செய்வதை விட, சிக்கல் தீர்க்கும் திறன் (Problem Solving) மற்றும் AI மாதிரிகளின் உதவியுடன் வேகமாகக் கற்று நம்பகமான தீர்வுகளை உருவாக்குகிறேன்.",
       allAreas: "அனைத்துப் பிரிவுகள்",
-      verifiedNote: "நடைமுறைத் திட்டங்கள் மற்றும் பூர்த்தியான HND பாடங்களில் பயன்படுத்திய கருவிகள்.",
+      verifiedNote:
+        "நடைமுறைத் திட்டங்கள் மற்றும் HND பாடநெறிகளில் பயன்படுத்திய தொழில்நுட்பங்கள் — சிக்கல் தீர்க்கும் திறனும் AI உதவியும் இணைந்த உருவாக்க முறை.",
     },
     experience: {
       eyebrow: "அனுபவம்",
